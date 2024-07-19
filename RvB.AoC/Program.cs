@@ -10,7 +10,7 @@ using RvB.CommandLine;
 namespace RvB.AoC;
 
 internal class Program {
-    private static readonly HandleOutput s_handleOutput = HandleOutput.Validate;
+    private static readonly HandleOutput s_handleOutput = HandleOutput.Save;
 
     private static void Invoke(string name, MethodInfo f, PuzzleInput input) {
         Display(name, ConsoleColor.Yellow);
@@ -24,7 +24,8 @@ internal class Program {
 
     private static void HandleResult(object? result, int year, string day, string part) {
         if (result is not null) {
-            var filename = $@"Assets{year}\Results.txt";
+            var path = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
+            var filename = Path.Combine(path, "Results.txt");
             Dictionary<string, string> results = [];
             var key = $"{day}-{part}";
 

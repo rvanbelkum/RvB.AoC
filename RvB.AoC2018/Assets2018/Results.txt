@@ -1,0 +1,23 @@
+Day01-Part 1	472
+Day01-Part 2	66932
+Day02-Part 1	6448
+Day02-Part 2	evsialkqyiurohzpwucngttmf
+Day03-Part 1	105047
+Day03-Part 2	658
+Day04-Part 1	146622
+Day04-Part 2	31848
+Day05-Part 1	10762
+Day05-Part 2	6946
+Day06-Part 1	6047
+Day06-Part 2	46320
+Day07-Part 1	BFLNGIRUSJXEHKQPVTYOCZDWMA
+Day07-Part 2	880
+Day08-Part 1	36627
+Day08-Part 2	16695
+Day09-Part 1	410375
+Day09-Part 2	3314195047
+Day10-Part 1	_#    #  #       ######    ##    #    #  #####    ####   ######_#    #  #            #   #  #   #   #   #    #  #    #       #_ #  #   #            #  #    #  #  #    #    #  #            #_ #  #   #           #   #    #  # #     #    #  #           # _  ##    #          #    #    #  ##      #####   #          #  _  ##    #         #     ######  ##      #    #  #  ###    #   _ #  #   #        #      #    #  # #     #    #  #    #   #    _ #  #   #       #       #    #  #  #    #    #  #    #  #     _#    #  #       #       #    #  #   #   #    #  #   ##  #     _#    #  ######  ######  #    #  #    #  #####    ### #  ######_
+Day10-Part 2	10656
+Day11-Part 1	21,76
+Day11-Part 2	Max power level 160 at (234,108,16)
+Day12-Part 1	3798

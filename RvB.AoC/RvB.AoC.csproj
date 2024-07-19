@@ -11,6 +11,7 @@
     <ProjectReference Include="..\..\RvB.Common\RvB.CommandLine\RvB.CommandLine.csproj" />
     <ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
     <ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+    <ProjectReference Include="..\RvB.AoC2018\RvB.AoC2018.csproj" />
     <ProjectReference Include="..\RvB.AoC2020\RvB.AoC2020.csproj" />
     <ProjectReference Include="..\RvB.AoC2021\RvB.AoC2021.csproj" />
     <ProjectReference Include="..\RvB.AoC2022\RvB.AoC2022.csproj" />
