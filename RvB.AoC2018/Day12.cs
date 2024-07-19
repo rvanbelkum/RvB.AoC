@@ -75,7 +75,9 @@ class Day12 : AoCDay {
                         break;
                     }
                 }
-                if (!found) { newState += "."; }
+                if (!found) {
+                    newState += ".";
+                }
             }
             if (newState[newState.Length - 1] == '#')
                 newState += ".";
