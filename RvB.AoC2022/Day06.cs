@@ -1,0 +1,41 @@
+namespace RvB.AoC2022;
+
+public class Day06 : AoCDay {
+    public override object Part1(PuzzleInput input) {
+        long result = 0;
+
+        Queue<char> queue = new();
+        for (int i = 0; i < input.Text.Length; i++) {
+            char c = input.Text[i];
+            if (queue.Count == 4) {
+                queue.Dequeue();
+            }
+            queue.Enqueue(c);
+            if (queue.Distinct().Count() == 4) {
+                result = i + 1;
+                break;
+            }
+        }
+
+        return result;
+    }
+
+    public override object Part2(PuzzleInput input) {
+        long result = 0;
+
+        Queue<char> queue = new();
+        for (int i = 0; i < input.Text.Length; i++) {
+            char c = input.Text[i];
+            if (queue.Count == 14) {
+                queue.Dequeue();
+            }
+            queue.Enqueue(c);
+            if (queue.Distinct().Count() == 14) {
+                result = i + 1;
+                break;
+            }
+        }
+
+        return result;
+    }
+}
