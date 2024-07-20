@@ -22,8 +22,8 @@ public class PuzzleInput {
     public SpanCharSplitStringEnumerable GetLinesAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
         => Text.AsSpan().SplitAny(new string[] { "\r\n", "\n" }, splitOptions);
 
-    public SpanCharSplitCharEnumerable GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
-        => Text.AsSpan().Split("\r\n\r\n", splitOptions);
+    public SpanCharSplitStringEnumerable GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
+        => Text.AsSpan().SplitAny(new string[] { "\r\n\r\n", "\n\n" }, splitOptions);
 
     public PuzzleInput[] AsSplitEmptyLines {
         get {
