@@ -121,7 +121,7 @@ class Day16 : AoCDay {
                 i++;
             }
         }
-        return $"Samples with 3 or more matches: {TotalMatches} (out of {Total})";
+        return TotalMatches;
     }
 
     public override object Part2(PuzzleInput input) {
@@ -171,7 +171,7 @@ class Day16 : AoCDay {
             if (items[itemNr].Length > 0) {
                 int[] oper = items[itemNr].Split(" ").Select(x => int.Parse(x)).ToArray();
                 comp.Execute(comp.Opcodes[map[oper[0]]], oper[1], oper[2], oper[3]);
-                Console.WriteLine($"Registers: {string.Join(", ", comp.Register)}");
+                //Console.WriteLine($"Registers: {string.Join(", ", comp.Register)}");
             }
             itemNr++;
         }
