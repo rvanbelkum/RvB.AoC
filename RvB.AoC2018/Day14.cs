@@ -1,66 +1,62 @@
 ﻿namespace RvB.AoC2018;
 
 class Day14 : AoCDay {
-    LinkedListNode<int> Move(LinkedList<int> recipes, LinkedListNode<int> recipe) {
-        int nrOfSteps = recipe.Value + 1;
-        while (nrOfSteps > 0) {
-            if (recipe.Next != null) {
-                recipe = recipe.Next;
-            } else {
-                recipe = recipes.First;
-            }
-            nrOfSteps--;
-        }
-        return recipe;
-    }
-
     public override object Part1(PuzzleInput input) {
-        int warmup = 554401;
+        int warmup = int.Parse(input.Text);
 
-        var recipes = new LinkedList<int>();
-        var e1 = recipes.AddFirst(3);
-        var e2 = recipes.AddAfter(e1, 7);
-        while (recipes.Count < warmup + 10) {
-            int nextScore = e1.Value + e2.Value;
+        var recipes = new byte[warmup + 11];
+        var recipeCount = 0;
+        var e1 = recipeCount++; recipes[e1] = 3;
+        var e2 = recipeCount++; recipes[e2] = 7;
+        while (recipeCount < warmup + 10) {
+            var nextScore = recipes[e1] + recipes[e2];
             if (nextScore >= 10) {
-                recipes.AddLast(1);
+                recipes[recipeCount++] = 1;
                 nextScore -= 10;
             }
-            recipes.AddLast(nextScore);
-            e1 = Move(recipes, e1);
-            e2 = Move(recipes, e2);
+            recipes[recipeCount++] = (byte)nextScore;
+            e1 = (e1 + 1 + recipes[e1]) % recipeCount;
+            e2 = (e2 + 1 + recipes[e2]) % recipeCount;
         }
-        var recipe = recipes.First;
-        for (int i = 0; i < warmup; ++i) {
-            recipe = recipe.Next;
-        }
-        string recipes10 = "";
-        for (int i = 0; i < 10; ++i) {
-            recipes10 += $"{recipe.Value}";
-            recipe = recipe.Next;
-        }
-        return recipes10;
+        return string.Join("", recipes.Skip(warmup).Take(10));
     }
 
     public override object Part2(PuzzleInput input) {
-        int[] sequence = new int[] { 5, 5, 4, 4, 0, 1 };
+        var endSequence = input.Text.Select(c => c - '0').ToArray();
         int sequenceNr = 0;
 
-        var recipes = new LinkedList<int>();
-        var e1 = recipes.AddFirst(3);
-        var e2 = recipes.AddAfter(e1, 7);
+        var recipes = new int[int.Parse(input.Text)];
+        var recipeCount = 0;
+
+        bool AddRecipe(int recipe) {
+            if (recipeCount == recipes.Length) {
+                Array.Resize(ref recipes, 2 * recipeCount);
+            }
+            recipes[recipeCount++] = recipe;
+            if (endSequence[sequenceNr] == recipe) {
+                sequenceNr++;
+                if (sequenceNr == endSequence.Length)
+                    return true;
+            } else {
+                sequenceNr = 0;
+            }
+            return false;
+        }
+
+        var e1 = recipeCount++; recipes[e1] = 3;
+        var e2 = recipeCount++; recipes[e2] = 7;
         while (true) {
-            int nextScore = e1.Value + e2.Value;
+            var nextScore = recipes[e1] + recipes[e2];
             if (nextScore >= 10) {
-                recipes.AddLast(1);
-                if (sequence[sequenceNr] == 1) { sequenceNr++; if (sequenceNr == sequence.Length) break; } else { sequenceNr = 0; }
+                if (AddRecipe(1))
+                    break;
                 nextScore -= 10;
             }
-            recipes.AddLast(nextScore);
-            if (sequence[sequenceNr] == nextScore) { sequenceNr++; if (sequenceNr == sequence.Length) break; } else { sequenceNr = 0; }
-            e1 = Move(recipes, e1);
-            e2 = Move(recipes, e2);
+            if (AddRecipe(nextScore))
+                break;
+            e1 = (e1 + 1 + recipes[e1]) % recipeCount;
+            e2 = (e2 + 1 + recipes[e2]) % recipeCount;
         }
-        return recipes.Count - sequence.Length;
+        return recipeCount - endSequence.Length;
     }
 }
