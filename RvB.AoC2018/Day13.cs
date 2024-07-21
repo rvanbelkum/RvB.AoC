@@ -1,202 +1,100 @@
-﻿using System.Drawing;
-
-namespace RvB.AoC2018;
+﻿namespace RvB.AoC2018;
 
 class Day13 : AoCDay {
-
     class Cart {
-        public Point Position;
-        public char Direction;
-        public int NextIntersection = 0;
-        public Cart(Point position, char direction) {
+        private static readonly Dictionary<char, (int X, int Y)> s_moves = new() {
+            { '^', ( 0, -1) },
+            { 'v', ( 0,  1) },
+            { '<', (-1,  0) },
+            { '>', ( 1,  0) },
+        };
+        private static readonly Dictionary<(char, char), char> s_directionChanges = new() {
+            { ('^', '/'), '>' },
+            { ('^', '\\'), '<' },
+            { ('v', '/'), '<' },
+            { ('v', '\\'), '>' },
+            { ('<', '/'), 'v' },
+            { ('<', '\\'), '^' },
+            { ('>', '/'), '^' },
+            { ('>', '\\'), 'v' },
+        };
+        private static readonly Dictionary<char, char[]> s_intersectionChanges = new() {
+            { '^', ['<', '^', '>'] },
+            { 'v', ['>', 'v', '<'] },
+            { '<', ['v', '<', '^'] },
+            { '>', ['^', '>', 'v'] },
+        };
+
+        private char _direction;
+        private int _nextIntersection = 0;
+
+        public char Direction => _direction;
+        public (int X, int Y) Position;
+
+        public Cart((int X, int Y) position, char direction) {
             Position = position;
-            Direction = direction;
+            _direction = direction;
+        }
+
+        public void Move(List<string> grid) {
+            var (x, y) = s_moves[_direction];
+            Position = (Position.X + x, Position.Y + y);
+            if (s_directionChanges.TryGetValue((_direction, grid[Position.Y][Position.X]), out var newDirection)) {
+                _direction = newDirection;
+            } else if (grid[Position.Y][Position.X] == '+') {
+                _direction = s_intersectionChanges[_direction][_nextIntersection];
+                _nextIntersection = (_nextIntersection + 1) % 3;
+            }
         }
     }
+
     class Map {
         public List<Cart> Carts = [];
         public List<string> Grid = [];
-        char[] intersections = { 'L', 'S', 'R' };
-        Dictionary<string, Cart> CartPos = [];
-
-        public void Init() {
-            CartPos.Clear();
-            foreach (var c in Carts) {
-                CartPos.Add($"{c.Position.X},{c.Position.Y}", c);
-            }
-        }
+        public (int X, int Y) LastCrashLocation = (-1, -1);
 
         public void SortCarts() {
-            Carts.Sort(delegate (Cart c, Cart d) { if (c.Position.Y < d.Position.Y) return -1; if (c.Position.Y == d.Position.Y && c.Position.X < d.Position.X) return -1; return 1; });
+            Carts.Sort((cart1, cart2) => {
+                if (cart1.Position.Y < cart2.Position.Y)
+                    return -1;
+                if (cart1.Position.Y == cart2.Position.Y && cart1.Position.X < cart2.Position.X)
+                    return -1;
+                return 1;
+            });
         }
 
-        public bool MoveCarts() {
+        public bool NextTick(bool removeCrashed) {
             bool crash = false;
             SortCarts();
-            Init();
-            foreach (var c in Carts) {
-                string key = $"{c.Position.X},{c.Position.Y}";
-                CartPos.Remove(key);
-                switch (c.Direction) {
-                    case '^': {
-                        c.Position.Y--;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '>';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '<';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '<'; break; }
-                                case 'R': { c.Direction = '>'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                    case 'v': {
-                        c.Position.Y++;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '<';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '>';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '>'; break; }
-                                case 'R': { c.Direction = '<'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                    case '<': {
-                        c.Position.X--;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = 'v';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '^';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = 'v'; break; }
-                                case 'R': { c.Direction = '^'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                    case '>': {
-                        c.Position.X++;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '^';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = 'v';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '^'; break; }
-                                case 'R': { c.Direction = 'v'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                }
-                key = $"{c.Position.X},{c.Position.Y}";
-                if (CartPos.ContainsKey(key)) {
-                    crash = true;
-                } else {
-                    CartPos.Add(key, c);
-                }
-            }
-            SortCarts();
-            return !crash;
-        }
-        public bool MoveCarts2() {
-            bool crash = false;
-            SortCarts();
-            Init();
+
+            Dictionary<(int X, int Y), Cart> cartPositions = [];
+            Carts.ForEach(c => cartPositions.Add(c.Position, c));
 
             int cartNr = 0;
             while (cartNr < Carts.Count) {
-                var c = Carts[cartNr];
-                string key = $"{c.Position.X},{c.Position.Y}";
-                CartPos.Remove(key);
-                switch (c.Direction) {
-                    case '^': {
-                        c.Position.Y--;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '>';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '<';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '<'; break; }
-                                case 'R': { c.Direction = '>'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
+                var cart = Carts[cartNr];
+                cartPositions.Remove((cart.Position.X, cart.Position.Y));
+
+                cart.Move(Grid);
+
+                if (cartPositions.TryGetValue(cart.Position, out var cart2)) {
+                    LastCrashLocation = cart.Position;
+                    if (removeCrashed) {
+                        Carts.Remove(cart);
+                        cartPositions.Remove(cart2.Position);
+                        if (Carts.IndexOf(cart2) < cartNr) {
+                            cartNr -= 1;
                         }
-                        break;
+                        Carts.Remove(cart2);
+                    } else {
+                        return false;
                     }
-                    case 'v': {
-                        c.Position.Y++;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '<';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '>';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '>'; break; }
-                                case 'R': { c.Direction = '<'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                    case '<': {
-                        c.Position.X--;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = 'v';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = '^';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = 'v'; break; }
-                                case 'R': { c.Direction = '^'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                    case '>': {
-                        c.Position.X++;
-                        if (Grid[c.Position.Y][c.Position.X] == '/')
-                            c.Direction = '^';
-                        else if (Grid[c.Position.Y][c.Position.X] == '\\')
-                            c.Direction = 'v';
-                        else if (Grid[c.Position.Y][c.Position.X] == '+') {
-                            switch (intersections[c.NextIntersection]) {
-                                case 'L': { c.Direction = '^'; break; }
-                                case 'R': { c.Direction = 'v'; break; }
-                            }
-                            c.NextIntersection = (c.NextIntersection + 1) % intersections.Length;
-                        }
-                        break;
-                    }
-                }
-                key = $"{c.Position.X},{c.Position.Y}";
-                if (CartPos.ContainsKey(key)) {
-                    Carts.Remove(c);
-                    c = CartPos[key];
-                    CartPos.Remove(key);
-                    if (Carts.IndexOf(c) < cartNr) {
-                        cartNr--;
-                    }
-                    Carts.Remove(c);
                     crash = true;
                 } else {
-                    CartPos.Add(key, c);
-                    cartNr++;
+                    cartPositions.Add(cart.Position, cart);
+                    cartNr += 1;
                 }
             }
-            SortCarts();
             return !crash;
         }
     }
@@ -210,10 +108,10 @@ class Day13 : AoCDay {
             for (int x = 0; x < line.Length; ++x) {
                 if ("<>".Contains(line[x])) {
                     l += '-';
-                    map.Carts.Add(new Cart(new Point(x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), line[x]));
                 } else if ("^v".Contains(line[x])) {
                     l += '|';
-                    map.Carts.Add(new Cart(new Point(x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), line[x]));
                 } else {
                     l += line[x];
                 }
@@ -221,17 +119,10 @@ class Day13 : AoCDay {
             map.Grid.Add(l);
         }
 
-        while (map.MoveCarts()) { }
-        foreach (var cart in map.Carts) {
-            Console.WriteLine($"({cart.Position.X},{cart.Position.Y}):{cart.Direction}");
+        while (map.NextTick(false)) {
+            ;
         }
-        var result = string.Empty;
-        for (int c = 1; c < map.Carts.Count; c++) {
-            if (map.Carts[c].Position.X == map.Carts[c - 1].Position.X && map.Carts[c].Position.Y == map.Carts[c - 1].Position.Y) {
-                result = $"Clash at ({map.Carts[c].Position.X},{map.Carts[c].Position.Y})";
-                break;
-            }
-        }
+        var result = map.LastCrashLocation;
         return result;
     }
 
@@ -244,37 +135,22 @@ class Day13 : AoCDay {
             for (int x = 0; x < line.Length; ++x) {
                 if ("<>".Contains(line[x])) {
                     l += '-';
-                    map.Carts.Add(new Cart(new Point(x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), line[x]));
                 } else if ("^v".Contains(line[x])) {
                     l += '|';
-                    map.Carts.Add(new Cart(new Point(x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), line[x]));
                 } else {
                     l += line[x];
                 }
             }
             map.Grid.Add(l);
         }
-        var result = string.Empty;
-        while (true) {
-            while (map.MoveCarts2()) { };
-            /*map.SortCarts();
-            int c = map.Carts.Count - 1;
-            while (c > 0) { 
-                if (map.Carts[c].Position.X == map.Carts[c - 1].Position.X && map.Carts[c].Position.Y == map.Carts[c - 1].Position.Y) {
-                    map.Carts.RemoveAt(c);
-                    map.Carts.RemoveAt(c - 1);
-                    c -= 2;
-                } else {
-                    c--;
-                }
-            }*/
-            if (map.Carts.Count == 0) {
-                result = "No last cart";
-                break;
-            } else if (map.Carts.Count == 1) {
-                result = $"Last cart at ({map.Carts[0].Position.X},{map.Carts[0].Position.Y})";
-                break;
-            }
+        var result = (0, 0);
+        while (map.Carts.Count > 1) {
+            map.NextTick(true);
+        }
+        if (map.Carts.Count == 1) {
+            result = (map.Carts[0].Position.X, map.Carts[0].Position.Y);
         }
         return result;
     }
