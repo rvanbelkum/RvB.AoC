@@ -1,4 +1,6 @@
-﻿namespace RvB.AoC2018;
+﻿using System.Text;
+
+namespace RvB.AoC2018;
 
 class Day18 : AoCDay {
     void DisplayGrid(char[,] grid, int width, int height) {
@@ -44,17 +46,43 @@ class Day18 : AoCDay {
                         }
                     }
                     switch (grid[x, y]) {
-                        case '.': { if (trees >= 3) newGrid[x, y] = '|'; break; }
-                        case '|': { if (lumberyards >= 3) newGrid[x, y] = '#'; break; }
-                        case '#': { if (lumberyards == 0 || trees == 0) newGrid[x, y] = '.'; break; }
+                        case '.':
+                            if (trees >= 3) {
+                                newGrid[x, y] = '|';
+                            }
+                            break;
+                        case '|':
+                            if (lumberyards >= 3) {
+                                newGrid[x, y] = '#';
+                            }
+                            break;
+                        case '#':
+                            if (lumberyards == 0 || trees == 0) {
+                                newGrid[x, y] = '.';
+                            }
+                            break;
                     }
                 }
             }
             grid = newGrid;
-            DisplayGrid(grid, width, height);
-            Console.WriteLine();
+            //DisplayGrid(grid, width, height); Console.WriteLine();
         }
-        return 0;
+        int result = 0;
+        {
+            int newLumberyards = 0;
+            int newTrees = 0;
+            for (int y = 0; y < height; ++y) {
+                for (int x = 0; x < width; ++x) {
+                    if (grid[x, y] == '#') {
+                        newLumberyards += 1;
+                    } else if (grid[x, y] == '|') {
+                        newTrees += 1;
+                    }
+                }
+            }
+            result = newTrees * newLumberyards;
+        }
+        return result;
     }
 
     public override object Part2(PuzzleInput input) {
@@ -67,7 +95,11 @@ class Day18 : AoCDay {
                 grid[x, y] = items[y][x];
             }
         }
-        for (int s = 0; s < 1000000000; ++s) {
+        
+        Dictionary<string, (int Step, int Result)> cache = [];
+        int result = 0;
+        for (int s = 0; s < 1_000_000_000; ++s) {
+            StringBuilder idBuilder = new();
             char[,] newGrid = (char[,])grid.Clone();
             int openGroundTotal = 0, lumberyardsTotal = 0, treesTotal = 0;
             for (int y = 0; y < height; ++y) {
@@ -85,16 +117,48 @@ class Day18 : AoCDay {
                         }
                     }
                     switch (grid[x, y]) {
-                        case '.': { if (trees >= 3) { newGrid[x, y] = '|'; treesTotal++; } else openGroundTotal++; break; }
-                        case '|': { if (lumberyards >= 3) { newGrid[x, y] = '#'; lumberyardsTotal++; } else treesTotal++; break; }
-                        case '#': { if (lumberyards == 0 || trees == 0) { newGrid[x, y] = '.'; openGroundTotal++; } else lumberyardsTotal++; break; }
+                        case '.': {
+                            if (trees >= 3) {
+                                newGrid[x, y] = '|';
+                                treesTotal++;
+                            } else
+                                openGroundTotal++;
+                            break;
+                        }
+                        case '|': {
+                            if (lumberyards >= 3) {
+                                newGrid[x, y] = '#';
+                                lumberyardsTotal++;
+                            } else
+                                treesTotal++;
+                            break;
+                        }
+                        case '#': {
+                            if (lumberyards == 0 || trees == 0) {
+                                newGrid[x, y] = '.';
+                                openGroundTotal++;
+                            } else
+                                lumberyardsTotal++;
+                            break;
+                        }
                     }
+                    idBuilder.Append(grid[x, y]);
                 }
             }
             grid = newGrid;
-            Console.WriteLine($"Min: {s}; Score: {treesTotal * lumberyardsTotal}");
-            // A pattern will emerge. In my case, with a cyclicity of 28. Answer = 219919
+            var id = idBuilder.ToString();
+            if (cache.TryGetValue(id, out var prev)) {
+                // A pattern will emerge. In my case, with a cyclicity of 28
+                var (prevStep, _) = prev;
+                var cycleLength = s - prevStep;
+                var answerStep = prevStep + (1_000_000_000 - prevStep) % 28 - 1;
+                result = cache.Values.Where(v => v.Step == answerStep).Select(v => v.Result).First();
+                break;
+
+            } else {
+                cache[id] = (s, treesTotal * lumberyardsTotal);
+            }
         }
-        return 0;
+        return result;
     }
 }
