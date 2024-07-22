@@ -34,3 +34,5 @@ Day17-Part 1	30635
 Day17-Part 2	25094
 Day18-Part 1	483840
 Day18-Part 2	219919
+Day19-Part 1	1764
+Day19-Part 2	18992484
