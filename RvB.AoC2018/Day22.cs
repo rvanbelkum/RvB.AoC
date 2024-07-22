@@ -1,5 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
+﻿using System.Drawing;
 
 namespace RvB.AoC2018;
 
@@ -32,36 +31,19 @@ class Day22 : AoCDay {
         return types[1] + 2 * types[2];
     }
 
-    class Path : IComparer<Path> {
-        public Point Coord;
-        public int Payload;
-        public int Dist;
-        public Path? Prev;
-        public string Key { get { return $"({Coord.X},{Coord.Y}):{Payload}"; } }
-        public Path(Point coord, int payload, int dist) {
+    class Path {
+        public Point Coord { get; }
+        public int Payload { get; }
+        public Path? Prev { get; }
+        public (int, int, int) Key => (Coord.X, Coord.Y, Payload);
+        public Path(Point coord, int payload) {
             Coord = coord;
             Payload = payload;
-            Dist = dist;
         }
-        public Path(Path prev, Point coord, int payload, int dist) {
+        public Path(Path prev, Point coord, int payload) {
             Prev = prev;
             Coord = coord;
             Payload = payload;
-            Dist = dist;
-        }
-
-        public int Compare(Path? x, Path? y) {
-            if (x == null) {
-                if (y == null) {
-                    return 0;
-                }
-                return -1;
-            } else {
-                if (y == null) {
-                    return -1;
-                }
-                return x.Dist.CompareTo(y.Dist);
-            }
         }
     }
 
@@ -72,22 +54,6 @@ class Day22 : AoCDay {
             yield return new Point(p.X - 1, p.Y);
         if (p.Y > 0)
             yield return new Point(p.X, p.Y - 1);
-    }
-
-    class PathCompare : IComparer<Path> {
-        public int Compare([AllowNull] Path x, [AllowNull] Path y) {
-            if (x == null) {
-                if (y == null) {
-                    return 0;
-                }
-                return -1;
-            } else {
-                if (y == null) {
-                    return -1;
-                }
-                return x.Dist.CompareTo(y.Dist);
-            }
-        }
     }
 
     public override object Part2(PuzzleInput input) {
@@ -126,27 +92,17 @@ class Day22 : AoCDay {
         const int climbinggear = 2;
 
         var paths = new PriorityQueue<Path, int>();
-        paths.Enqueue(new Path(start, torch, 0), 0);
+        paths.Enqueue(new Path(start, torch), 0);
 
-        var visited = new HashSet<string>();
+        var visited = new HashSet<(int, int, int)>();
         int minDist = int.MaxValue;
-        while (paths.Count > 0) {
-            Path path = paths.Dequeue();
-            if (visited.Contains(path.Key))
+        while (paths.TryDequeue(out var path, out var dist)) {
+            if (!visited.Add(path.Key))
                 continue;
-            visited.Add(path.Key);
 
-            int dist = path.Dist;
             if (dist >= minDist)
                 continue;
             if (path.Coord == target) {
-                var p = path;
-                string s = "";
-                while (p != null) {
-                    s = $"({p.Coord.X},{p.Coord.Y}):{p.Dist}[{p.Payload}]\r\n" + s;
-                    p = p.Prev;
-                }
-                Console.WriteLine(s);
                 if (path.Payload != torch)
                     dist += 7;
                 minDist = Math.Min(minDist, dist);
@@ -158,34 +114,34 @@ class Day22 : AoCDay {
                 switch (grid[q.X, q.Y] % 3) {
                     case rocky: {
                         if (sourceType != wet) {
-                            var newDist = path.Dist + 1 + (path.Payload == torch ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, torch, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == torch ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, torch), newDist);
                         }
                         if (sourceType != narrow) {
-                            var newDist = path.Dist + 1 + (path.Payload == climbinggear ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, climbinggear, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == climbinggear ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, climbinggear), newDist);
                         }
                         break;
                     }
                     case wet: {
                         if (sourceType != rocky) {
-                            var newDist = path.Dist + 1 + (path.Payload == neither ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, neither, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == neither ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, neither), newDist);
                         }
                         if (sourceType != narrow) {
-                            var newDist = path.Dist + 1 + (path.Payload == climbinggear ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, climbinggear, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == climbinggear ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, climbinggear), newDist);
                         }
                         break;
                     }
                     case narrow: {
                         if (sourceType != rocky) {
-                            var newDist = path.Dist + 1 + (path.Payload == neither ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, neither, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == neither ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, neither), newDist);
                         }
                         if (sourceType != wet) {
-                            var newDist = path.Dist + 1 + (path.Payload == torch ? 0 : 7);
-                            paths.Enqueue(new Path(path, q, torch, newDist), newDist);
+                            var newDist = dist + 1 + (path.Payload == torch ? 0 : 7);
+                            paths.Enqueue(new Path(path, q, torch), newDist);
                         }
                         break;
                     }
