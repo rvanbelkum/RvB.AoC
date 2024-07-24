@@ -1,6 +1,6 @@
-﻿namespace RvB.AoC;
+﻿namespace RvB.AoC$year;
 
-public class Day00 : AoCDay {
+public class Day$day : AoCDay {
     public override object? Part1(PuzzleInput input) {
         return null;
     }

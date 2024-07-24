@@ -8,6 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Day00.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Day00.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\RvB.Common\RvB.CommandLine\RvB.CommandLine.csproj" />
     <ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
     <ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
