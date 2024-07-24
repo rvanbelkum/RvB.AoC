@@ -42,3 +42,5 @@ Day21-Part 1	11592302
 Day21-Part 2	313035
 Day22-Part 1	7743
 Day22-Part 2	1029
+Day23-Part 1	599
+Day23-Part 2	94481130
