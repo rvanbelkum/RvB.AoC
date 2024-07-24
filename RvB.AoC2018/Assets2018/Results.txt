@@ -44,3 +44,5 @@ Day22-Part 1	7743
 Day22-Part 2	1029
 Day23-Part 1	599
 Day23-Part 2	94481130
+Day24-Part 1	26277
+Day24-Part 2	8812
