@@ -59,7 +59,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         _outputChannel = Channel.CreateBounded<T>(10);
     }
 
-    public IntcodeInterpreter(T[] intcode, int currentAddress, Channel<T> inputChannel, Channel<T> outputChannel) {
+    public IntcodeInterpreter(T[] intcode, Channel<T> inputChannel, Channel<T> outputChannel, int currentAddress = 0) {
         Intcode = (T[])intcode.Clone();
         _currentAddress = currentAddress;
         _inputChannel = inputChannel;

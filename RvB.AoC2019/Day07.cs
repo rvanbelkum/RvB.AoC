@@ -33,7 +33,7 @@ public class Day07 : AoCDay {
                 channels[amp] = Channel.CreateBounded<int>(10);
             }
             for (var amp = 0; amp < 5; ++amp) {
-                amps[amp] = new IntcodeInterpreter(code, 0, channels[amp], channels[(amp + 1) % 5]);
+                amps[amp] = new IntcodeInterpreter(code, channels[amp], channels[(amp + 1) % 5]);
                 amps[amp].Input.TryWrite(phaseSettings[amp]);
             }
 
