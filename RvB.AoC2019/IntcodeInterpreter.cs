@@ -1,4 +1,5 @@
 ﻿global using IntcodeInterpreter = RvB.AoC2019.IntcodeInterpreter<int>;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading.Channels;
 
@@ -33,12 +34,15 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
 
     private Dictionary<int, T> _data = [];
 
-    private readonly Channel<T> _inputChannel;
-    private readonly Channel<T> _outputChannel;
+    private readonly Channel<T>? _inputChannel;
+    private readonly Channel<T>? _outputChannel;
 
-    public ChannelWriter<T> Input => _inputChannel.Writer;
+    public Func<T>? Reader { get; set; }
+    public Action<T>? Writer { get; set; }
 
-    public ChannelReader<T> Output => _outputChannel.Reader;
+    public ChannelWriter<T>? Input => _inputChannel?.Writer;
+
+    public ChannelReader<T>? Output => _outputChannel?.Reader;
 
     private static T _2;
     private static T _3;
@@ -66,11 +70,32 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         _outputChannel = outputChannel;
     }
 
-    private async Task<T> ReadAsync(CancellationToken cancellationToken = default)
-        => await _inputChannel.Reader.ReadAsync(cancellationToken);
+    public IntcodeInterpreter(T[] intcode, Func<T> reader, Action<T> writer, int currentAddress = 0) {
+        Intcode = (T[])intcode.Clone();
+        Reader = reader;
+        Writer = writer;
+        _currentAddress = currentAddress;
+    }
 
-    private async Task WriteAsync(T value, CancellationToken cancellationToken = default)
-        => await _outputChannel.Writer.WriteAsync(value, cancellationToken);
+    private async Task<T> ReadAsync(CancellationToken cancellationToken = default) {
+        if (_inputChannel is not null)
+            return await _inputChannel.Reader.ReadAsync(cancellationToken);
+        if (Reader is not null)
+            return Reader();
+        throw new InvalidOperationException();
+    }
+
+    private async Task WriteAsync(T value, CancellationToken cancellationToken = default) {
+        if (_outputChannel is not null) {
+            await _outputChannel.Writer.WriteAsync(value, cancellationToken);
+            return;
+        }
+        if (Writer is not null) {
+            Writer(value);
+            return;
+        }
+        throw new InvalidOperationException();
+    }
 
     private void SetValue(T index, T value) {
         SetValue(int.CreateChecked(index), value);
@@ -171,7 +196,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
                     break;
                 }
                 case Opcode.Halt:
-                    _outputChannel.Writer.Complete();
+                    _outputChannel?.Writer.Complete();
                     return;
                 default:
                     throw new Exception();
