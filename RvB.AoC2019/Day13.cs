@@ -1,3 +1,5 @@
+//#define ANIMATION
+
 namespace RvB.AoC2019;
 
 using Position = (int X, int Y);
@@ -32,11 +34,11 @@ public class Day13 : AoCDay {
         var code = input.AsSpan().Split(",").ToNumberArray<long>();
 
         var seq = 0;
+        var (cursorLeft, cursorTop) = (Console.CursorLeft, Console.CursorTop);
         Position lastPosition = (0, 0);
         Position ball = default;
         Position paddle = default;
         int score = 0;
-        int blockCount = 0;
         code[0] = 2;
         var comp = new IntcodeInterpreter<long>(code, Reader, Writer);
         comp.Execute();
@@ -57,17 +59,35 @@ public class Day13 : AoCDay {
             } else if (lastPosition == (-1, 0)) {
                 score = (int)value;
             } else {
-                if (value == 2) {
-                    blockCount += 1;
-                } else if (value == 3) {
-                    // paddle
-                    paddle = lastPosition;
-                } else if (value == 4) {
-                    // ball
-                    ball = lastPosition;
+                switch (value) {
+                    case 0:
+                        Display(lastPosition, ' ');
+                        break;
+                    case 1:
+                        Display(lastPosition, '#');
+                        break;
+                    case 2:
+                        Display(lastPosition, '$');
+                        break;
+                    case 3:
+                        paddle = lastPosition;
+                        Display(lastPosition, '-');
+                        break;
+                    case 4:
+                        ball = lastPosition;
+                        Display(lastPosition, 'O');
+                        break;
                 }
             }
             seq = (seq + 1) % 3;
+        }
+        void Display(Position p, char c) {
+#if ANIMATION
+            (Console.CursorLeft, Console.CursorTop) = (p.X + cursorLeft, p.Y + cursorTop);
+            Console.Write(c);
+            Console.CursorVisible = false;
+            Task.Delay(1).Wait();
+#endif
         }
     }
 }
