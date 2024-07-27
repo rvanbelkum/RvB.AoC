@@ -13,8 +13,8 @@ public class Day07 : AoCDay {
             for (var amp = 0; amp < 5; ++amp) {
                 int read = 0;
                 int phaseSettingsAmp = phaseSettings[amp];
-                var comp = new IntcodeInterpreter(code, Reader, Writer);
-                comp.Execute();
+                var comp = new IntcodeInterpreter(code);
+                comp.Execute(Reader, Writer);
 
                 int Reader() {
                     if (read == 0) {
@@ -41,7 +41,7 @@ public class Day07 : AoCDay {
                 channels[amp] = Channel.CreateBounded<int>(10);
             }
             for (var amp = 0; amp < 5; ++amp) {
-                amps[amp] = new IntcodeInterpreter(code, channels[amp], channels[(amp + 1) % 5]);
+                amps[amp] = new IntcodeInterpreter(code);
                 channels[amp].Writer.TryWrite(phaseSettings[amp]);
             }
 
@@ -49,7 +49,7 @@ public class Day07 : AoCDay {
 
             Task[] tasks = new Task[5];
             for (var amp = 0; amp < 5; ++amp) {
-                tasks[amp] = amps[amp].ExecuteAsync();
+                tasks[amp] = amps[amp].ExecuteAsync(channels[amp], channels[(amp + 1) % 5]);
             }
             Task.WaitAll(tasks);
 

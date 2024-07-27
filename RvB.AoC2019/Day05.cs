@@ -4,8 +4,8 @@ public class Day05 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         int result = 0;
         var code = input.AsSpan().Split(",").ToNumberArray<int>();
-        IntcodeInterpreter comp = new(code, Reader, Writer);
-        comp.Execute();
+        IntcodeInterpreter comp = new(code);
+        comp.Execute(Reader, Writer);
         return result;
 
         int Reader() => 1;
@@ -15,8 +15,8 @@ public class Day05 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         int result = 0;
         var code = input.AsSpan().Split(",").ToNumberArray<int>();
-        IntcodeInterpreter comp = new(code, Reader, Writer);
-        comp.Execute();
+        IntcodeInterpreter comp = new(code);
+        comp.Execute(Reader, Writer);
 
         return result;
 

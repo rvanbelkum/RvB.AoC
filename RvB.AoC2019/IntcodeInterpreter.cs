@@ -26,62 +26,43 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
 
     const int MAXPARAMS = 3;
 
-    public readonly T[] Intcode;
-
+    private readonly T[] _intcode;
+    private Dictionary<int, T> _data = [];
     private int _currentAddress;
     private T _relativeBase = T.Zero;
 
-    private Dictionary<int, T> _data = [];
-
-    private readonly Channel<T>? _inputChannel;
-    private readonly Channel<T>? _outputChannel;
-
-    public Func<T>? Reader { get; set; }
-    public Action<T>? Writer { get; set; }
-
-    public ChannelWriter<T>? Input => _inputChannel?.Writer;
-
-    public ChannelReader<T>? Output => _outputChannel?.Reader;
+    public T GetIntcode(int index) => GetValue(index);
 
     public IntcodeInterpreter(T[] intcode, int startAddress = 0) {
-        Intcode = (T[])intcode.Clone();
-        _currentAddress = startAddress;
-        _inputChannel = Channel.CreateBounded<T>(10);
-        _outputChannel = Channel.CreateBounded<T>(10);
-    }
-
-    public IntcodeInterpreter(T[] intcode, Channel<T> inputChannel, Channel<T> outputChannel, int startAddress = 0) {
-        Intcode = (T[])intcode.Clone();
-        _currentAddress = startAddress;
-        _inputChannel = inputChannel;
-        _outputChannel = outputChannel;
-    }
-
-    public IntcodeInterpreter(T[] intcode, Func<T> reader, Action<T> writer, int startAddress = 0) {
-        Intcode = (T[])intcode.Clone();
-        Reader = reader;
-        Writer = writer;
+        _intcode = (T[])intcode.Clone();
         _currentAddress = startAddress;
     }
 
-    private async Task<T> ReadAsync(CancellationToken cancellationToken = default) {
-        if (Reader is not null)
-            return Reader();
-        if (_inputChannel is not null)
-            return await _inputChannel.Reader.ReadAsync(cancellationToken);
+    public Task ExecuteAsync(ChannelReader<T> input, ChannelWriter<T> output, CancellationToken cancellationToken = default) {
+        return ExecuteAsync(input, output, null, null, cancellationToken);
+    }
+
+    public void Execute(Func<T>? input = null, Action<T>? output = null) {
+        ExecuteAsync(null, null, input, output).GetAwaiter().GetResult();
+    }
+
+    private ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<T>? input, CancellationToken cancellationToken = default) {
+        if (input is not null)
+            return ValueTask.FromResult(input());
+        if (inputAsync is not null)
+            return inputAsync.ReadAsync(cancellationToken);
         throw new InvalidOperationException();
     }
 
-    private async Task WriteAsync(T value, CancellationToken cancellationToken = default) {
-        if (Writer is not null) {
-            Writer(value);
-            return;
+    private ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T>? output, CancellationToken cancellationToken = default) {
+        if (output is not null) {
+            output(value);
+            return ValueTask.CompletedTask;
         }
-        if (_outputChannel is not null) {
-            await _outputChannel.Writer.WriteAsync(value, cancellationToken);
-            return;
+        if (outputAsync is not null) {
+            return outputAsync.WriteAsync(value, cancellationToken);
         }
-        throw new InvalidOperationException();
+        return ValueTask.CompletedTask;
     }
 
     private void SetValue(T index, T value) {
@@ -89,8 +70,8 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
     }
 
     private void SetValue(int index, T value) {
-        if ((uint)index < (uint)Intcode.Length) {
-            Intcode[index] = value;
+        if ((uint)index < (uint)_intcode.Length) {
+            _intcode[index] = value;
             return;
         }
         ArgumentOutOfRangeException.ThrowIfNegative(index);
@@ -102,8 +83,8 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
     }
 
     private T GetValue(int index) {
-        if ((uint)index < (uint)Intcode.Length) {
-            return Intcode[index];
+        if ((uint)index < (uint)_intcode.Length) {
+            return _intcode[index];
         }
         ArgumentOutOfRangeException.ThrowIfNegative(index);
         if (_data.TryGetValue(index, out var data)) {
@@ -112,14 +93,14 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         return T.Zero;
     }
 
-    public async Task ExecuteAsync(CancellationToken cancellationToken = default) {
+    private async Task ExecuteAsync(ChannelReader<T>? inputAsync, ChannelWriter<T>? outputAsync, Func<T>? input, Action<T>? output, CancellationToken cancellationToken = default) {
         while (true) {
-            var (q, opcode) = Math.DivRem(int.CreateChecked(Intcode[_currentAddress]), 100);
+            var (modes, opcode) = Math.DivRem(int.CreateChecked(_intcode[_currentAddress]), 100);
             var paramModes = new ParamMode[MAXPARAMS];
             int i = 0;
-            while (i < paramModes.Length && q > 0) {
-                (q, var r) = Math.DivRem(q, 10);
-                paramModes[i++] = (ParamMode)r;
+            while (i < paramModes.Length && modes > 0) {
+                (modes, var paramMode) = Math.DivRem(modes, 10);
+                paramModes[i++] = (ParamMode)paramMode;
             }
             switch ((Opcode)opcode) {
                 case Opcode.Add: {
@@ -133,13 +114,13 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
                     break;
                 }
                 case Opcode.ReadInput: {
-                    var read = await ReadAsync(cancellationToken);
+                    var read = await ReadAsync(inputAsync, input, cancellationToken);
                     SetParamValue(1, read);
                     _currentAddress += 2;
                     break;
                 }
                 case Opcode.WriteOutput: {
-                    await WriteAsync(GetParamValue(1), cancellationToken);
+                    await WriteAsync(GetParamValue(1), outputAsync, output, cancellationToken);
                     _currentAddress += 2;
                     break;
                 }
@@ -183,7 +164,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
                     break;
                 }
                 case Opcode.Halt:
-                    _outputChannel?.Writer.Complete();
+                    outputAsync?.Complete();
                     return;
                 default:
                     throw new Exception();
@@ -212,7 +193,4 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         }
     }
 
-    public void Execute() {
-        ExecuteAsync().GetAwaiter().GetResult();
-    }
 }

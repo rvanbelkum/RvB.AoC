@@ -1,4 +1,4 @@
-//#define ANIMATION
+#define ANIMATION1
 
 namespace RvB.AoC2019;
 
@@ -11,8 +11,8 @@ public class Day13 : AoCDay {
         var seq = 0;
         var (x, y) = (0L, 0L);
         int blockCount = 0;
-        var comp = new IntcodeInterpreter<long>(code, Reader, Writer);
-        comp.Execute();
+        var comp = new IntcodeInterpreter<long>(code);
+        comp.Execute(Reader, Writer);
         return blockCount;
 
         long Reader() => 0;
@@ -35,13 +35,16 @@ public class Day13 : AoCDay {
 
         var seq = 0;
         var (cursorLeft, cursorTop) = (Console.CursorLeft, Console.CursorTop);
+        var nextCursorTop = cursorTop;
         Position lastPosition = (0, 0);
         Position ball = default;
         Position paddle = default;
         int score = 0;
         code[0] = 2;
-        var comp = new IntcodeInterpreter<long>(code, Reader, Writer);
-        comp.Execute();
+        var comp = new IntcodeInterpreter<long>(code);
+        comp.Execute(Reader, Writer);
+
+        (Console.CursorLeft, Console.CursorTop) = (0, nextCursorTop);
         return score;
 
         long Reader() {
@@ -56,6 +59,9 @@ public class Day13 : AoCDay {
                 lastPosition.X = (int)value;
             } else if (seq == 1) {
                 lastPosition.Y = (int)value;
+#if ANIMATION
+                nextCursorTop = Math.Max(nextCursorTop, lastPosition.Y + cursorTop + 1);
+#endif
             } else if (lastPosition == (-1, 0)) {
                 score = (int)value;
             } else {
@@ -86,7 +92,12 @@ public class Day13 : AoCDay {
             (Console.CursorLeft, Console.CursorTop) = (p.X + cursorLeft, p.Y + cursorTop);
             Console.Write(c);
             Console.CursorVisible = false;
-            Task.Delay(1).Wait();
+            var sw = Stopwatch.StartNew();
+            while (sw.Elapsed.TotalMilliseconds < 0.5) {
+                ;
+            }
+            sw.Stop();
+            //Task.Delay(1).Wait();
 #endif
         }
     }

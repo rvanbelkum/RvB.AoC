@@ -10,7 +10,7 @@ public class Day02 : AoCDay {
         var interpreter = new IntcodeInterpreter(intcode);
         interpreter.Execute();
 
-        return interpreter.Intcode[0];
+        return interpreter.GetIntcode(0);
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -24,7 +24,7 @@ public class Day02 : AoCDay {
 
                 var interpreter = new IntcodeInterpreter(intcode);
                 interpreter.Execute();
-                if (interpreter.Intcode[0] == 19690720) {
+                if (interpreter.GetIntcode(0) == 19690720) {
                     result = noun * 100 + verb;
                     break;
                 }
