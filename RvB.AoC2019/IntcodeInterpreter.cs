@@ -63,35 +63,35 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         _outputChannel = Channel.CreateBounded<T>(10);
     }
 
-    public IntcodeInterpreter(T[] intcode, Channel<T> inputChannel, Channel<T> outputChannel, int currentAddress = 0) {
+    public IntcodeInterpreter(T[] intcode, Channel<T> inputChannel, Channel<T> outputChannel, int startAddress = 0) {
         Intcode = (T[])intcode.Clone();
-        _currentAddress = currentAddress;
+        _currentAddress = startAddress;
         _inputChannel = inputChannel;
         _outputChannel = outputChannel;
     }
 
-    public IntcodeInterpreter(T[] intcode, Func<T> reader, Action<T> writer, int currentAddress = 0) {
+    public IntcodeInterpreter(T[] intcode, Func<T> reader, Action<T> writer, int startAddress = 0) {
         Intcode = (T[])intcode.Clone();
         Reader = reader;
         Writer = writer;
-        _currentAddress = currentAddress;
+        _currentAddress = startAddress;
     }
 
     private async Task<T> ReadAsync(CancellationToken cancellationToken = default) {
-        if (_inputChannel is not null)
-            return await _inputChannel.Reader.ReadAsync(cancellationToken);
         if (Reader is not null)
             return Reader();
+        if (_inputChannel is not null)
+            return await _inputChannel.Reader.ReadAsync(cancellationToken);
         throw new InvalidOperationException();
     }
 
     private async Task WriteAsync(T value, CancellationToken cancellationToken = default) {
-        if (_outputChannel is not null) {
-            await _outputChannel.Writer.WriteAsync(value, cancellationToken);
-            return;
-        }
         if (Writer is not null) {
             Writer(value);
+            return;
+        }
+        if (_outputChannel is not null) {
+            await _outputChannel.Writer.WriteAsync(value, cancellationToken);
             return;
         }
         throw new InvalidOperationException();
