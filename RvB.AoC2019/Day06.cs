@@ -7,7 +7,7 @@ public class Day06 : AoCDay {
     class Node {
         public string Name { get; }
         public Node? Center;
-        public List<Node> Orbitors = [];
+        public List<Node> Orbiters = [];
 
         public Node(string name) => Name = name;
     }
@@ -17,18 +17,18 @@ public class Day06 : AoCDay {
         foreach (var line in input.GetLinesAsSpans()) {
             var (c, o) = line.Split(")");
             var center = c.ToString();
-            var orbitor = o.ToString();
+            var orbiter = o.ToString();
 
             if (!nodes.TryGetValue(center, out var centerNode)) {
                 centerNode = new(center);
                 nodes.Add(center, centerNode);
             }
-            if (!nodes.TryGetValue(orbitor, out var orbitorNode)) {
-                orbitorNode = new(orbitor);
-                nodes.Add(orbitor, orbitorNode);
+            if (!nodes.TryGetValue(orbiter, out var orbiterNode)) {
+                orbiterNode = new(orbiter);
+                nodes.Add(orbiter, orbiterNode);
             }
-            orbitorNode.Center = centerNode;
-            centerNode.Orbitors.Add(orbitorNode);
+            orbiterNode.Center = centerNode;
+            centerNode.Orbiters.Add(orbiterNode);
         }
         return nodes;
     }
@@ -40,8 +40,8 @@ public class Day06 : AoCDay {
 
         int Count(Node node, int offset) {
             int count = offset;
-            foreach (var orbitor in node.Orbitors) {
-                count += Count(orbitor, offset + 1);
+            foreach (var orbiter in node.Orbiters) {
+                count += Count(orbiter, offset + 1);
             }
             return count;
         }
@@ -50,13 +50,13 @@ public class Day06 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var nodes = ReadNodes(input);
 
-        var dist = Dijkstra.CalcMinimalDistance(nodes["YOU"], nodes["SAN"], Connected);
-        return dist - 2;
+        var distance = Dijkstra.CalcMinimalDistance(nodes["YOU"], nodes["SAN"], Connected);
+        return distance - 2;
 
         IEnumerable<(Node, int)> Connected(Node n) {
             if (n.Center != null)
                 yield return (n.Center, 1);
-            foreach (var node in n.Orbitors) {
+            foreach (var node in n.Orbiters) {
                 yield return (node, 1);
             }
         }

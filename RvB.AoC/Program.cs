@@ -10,7 +10,7 @@ using RvB.CommandLine;
 namespace RvB.AoC;
 
 internal class Program {
-    private static readonly HandleOutput s_handleOutput = HandleOutput.Validate;
+    private static readonly HandleOutput s_handleOutput = HandleOutput.Save;
 
     private static void Invoke(string name, MethodInfo f, PuzzleInput input) {
         Display(name, ConsoleColor.Yellow);
