@@ -1,5 +1,4 @@
 ﻿global using IntcodeInterpreter = RvB.AoC2019.IntcodeInterpreter<int>;
-using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading.Channels;
 
@@ -43,18 +42,6 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
     public ChannelWriter<T>? Input => _inputChannel?.Writer;
 
     public ChannelReader<T>? Output => _outputChannel?.Reader;
-
-    private static T _2;
-    private static T _3;
-    private static T _10;
-    private static T _100;
-
-    static IntcodeInterpreter() {
-        _2 = T.Parse("2", null);
-        _3 = T.Parse("3", null);
-        _10 = T.Parse("10", null);
-        _100 = T.Parse("100", null);
-    }
 
     public IntcodeInterpreter(T[] intcode, int startAddress = 0) {
         Intcode = (T[])intcode.Clone();
