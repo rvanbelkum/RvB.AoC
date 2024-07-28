@@ -7,7 +7,7 @@ public class Day15 : AoCDay {
         var charGrid = GridFactory.CreateCharGrid(input.AsSpan());
 
         IEnumerable<((int, int), int)> GetNeighbors((int X, int Y) n) {
-            foreach (var (dx, dy) in Neighbors.OrthogonalNeigbors) {
+            foreach (var (dx, dy) in Neighbors.OrthogonalNeighbors) {
                 var x = n.X + dx;
                 var y = n.Y + dy;
                 if (y >= 0 && y < charGrid.Height && x >= 0 && x < charGrid.Width) {
@@ -36,7 +36,7 @@ public class Day15 : AoCDay {
         }
 
         IEnumerable<((int, int), long)> GetNeighbors((int X, int Y) n) {
-            foreach (var (dx, dy) in Neighbors.OrthogonalNeigbors) {
+            foreach (var (dx, dy) in Neighbors.OrthogonalNeighbors) {
                 var x = n.X + dx;
                 var y = n.Y + dy;
                 if (y >= 0 && y < grid.GetLength(0) && x >= 0 && x < grid.GetLength(1)) {
