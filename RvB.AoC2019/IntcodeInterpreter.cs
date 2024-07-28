@@ -1,5 +1,6 @@
 ﻿global using IntcodeInterpreter = RvB.AoC2019.IntcodeInterpreter<int>;
 using System.Numerics;
+using System.Threading;
 using System.Threading.Channels;
 
 namespace RvB.AoC2019;
@@ -42,21 +43,21 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         return ExecuteAsync(input, output, null, null, cancellationToken);
     }
 
-    public void Execute(Func<T>? input = null, Action<T>? output = null) {
-        ExecuteAsync(null, null, input, output).GetAwaiter().GetResult();
+    public void Execute(Func<CancellationToken, T>? input = null, Action<T, CancellationToken>? output = null, CancellationToken cancellationToken = default) {
+        ExecuteAsync(null, null, input, output, cancellationToken).GetAwaiter().GetResult();
     }
 
-    private ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<T>? input, CancellationToken cancellationToken = default) {
+    private ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<CancellationToken, T>? input, CancellationToken cancellationToken) {
         if (input is not null)
-            return ValueTask.FromResult(input());
+            return ValueTask.FromResult(input(cancellationToken));
         if (inputAsync is not null)
             return inputAsync.ReadAsync(cancellationToken);
         throw new InvalidOperationException();
     }
 
-    private ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T>? output, CancellationToken cancellationToken = default) {
+    private ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T, CancellationToken>? output, CancellationToken cancellationToken) {
         if (output is not null) {
-            output(value);
+            output(value, cancellationToken);
             return ValueTask.CompletedTask;
         }
         if (outputAsync is not null) {
@@ -93,8 +94,8 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         return T.Zero;
     }
 
-    private async Task ExecuteAsync(ChannelReader<T>? inputAsync, ChannelWriter<T>? outputAsync, Func<T>? input, Action<T>? output, CancellationToken cancellationToken = default) {
-        while (true) {
+    private async Task ExecuteAsync(ChannelReader<T>? inputAsync, ChannelWriter<T>? outputAsync, Func<CancellationToken, T>? input, Action<T, CancellationToken>? output, CancellationToken cancellationToken = default) {
+        while (!cancellationToken.IsCancellationRequested) {
             var (modes, opcode) = Math.DivRem(int.CreateChecked(_intcode[_currentAddress]), 100);
             var paramModes = new ParamMode[MAXPARAMS];
             int i = 0;

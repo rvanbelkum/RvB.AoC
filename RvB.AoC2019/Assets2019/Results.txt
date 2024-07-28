@@ -26,3 +26,5 @@ Day13-Part 1	301
 Day13-Part 2	14096
 Day14-Part 1	899155
 Day14-Part 2	2390226
+Day15-Part 1	258
+Day15-Part 2	372
