@@ -18,7 +18,8 @@ public class Day15 : AoCDay {
     enum Status {
         HitWall = 0,
         MovedSuccessfully = 1,
-        ArrivedAtDestination = 2
+        ArrivedAtDestination = 2,
+        BacktrackFinished
     }
 
     void Display(Dictionary<Location, (Content Content, Location Previous)> visited, Location currentPosition) {
@@ -103,42 +104,31 @@ public class Day15 : AoCDay {
             return (long)direction;
         }
         void Writer(long value, CancellationToken cancellationToken) {
+            var status = (Status)value;
             if (backtrack.Count > 0) {
                 backtrack.RemoveAt(0);
-                if (backtrack.Count == 0) {
-                    var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.OrthogonalNeighbors)
-                        .Where(neighbor => !visited.ContainsKey(neighbor))
-                        .ToArray();
-                    if (candidates.Length > 0) {
-                        direction = GetDirection(currentPosition, candidates[0]);
-                        return;
-                    }
-                    if (currentPosition == (0, 0) && visited[currentPosition].Content == Content.FreeFullyExplored) {
-                        cancellationTokenSource.Cancel();
-                    }
-                    Backtrack();
+                if (backtrack.Count > 0) {
                     return;
                 }
+                status = Status.BacktrackFinished;
             }
             var nextPosition = GetNextPosition(currentPosition, direction);
-            switch ((Status)value) {
+            switch (status) {
                 case Status.HitWall: {
-                    bool hasNextCandidate = false;
-                    Location nextCandidate = default;
                     if (!visited.ContainsKey(nextPosition)) {
                         visited[nextPosition] = (Content.Wall, currentPosition);
                     }
+                    goto case Status.BacktrackFinished;
+                }
+                case Status.BacktrackFinished: {
                     var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.OrthogonalNeighbors)
-                        .Where(neighbor => !visited.ContainsKey(neighbor))
-                        .ToArray();
-                    if (candidates.Length > 0) {
-                        hasNextCandidate = true;
-                        nextCandidate = candidates[0];
-                    }
-                    if (!hasNextCandidate) {
-                        Backtrack();
+                        .Where(neighbor => !visited.ContainsKey(neighbor));
+                    if (candidates.Any()) {
+                        direction = GetDirection(currentPosition, candidates.First());
+                    } else if (currentPosition == (0, 0) && visited[currentPosition].Content == Content.FreeFullyExplored) {
+                        cancellationTokenSource.Cancel();
                     } else {
-                        direction = GetDirection(currentPosition, nextCandidate);
+                        Backtrack();
                     }
                     break;
                 }
