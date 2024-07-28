@@ -6,7 +6,7 @@ public class Day09 : AoCDay {
 
         long result = 0;
         var comp = new IntcodeInterpreter<long>(code);
-        comp.Execute(() => 1, (v) => result = v);
+        comp.Execute((cancellationToken) => 1, (v, cancellationToken) => result = v);
         return result;
     }
 
@@ -15,7 +15,7 @@ public class Day09 : AoCDay {
 
         long result = 0;
         var comp = new IntcodeInterpreter<long>(code);
-        comp.Execute(() => 2, (v) => result = v);
+        comp.Execute((cancellationToken) => 2, (v, cancellationToken) => result = v);
         return result;
     }
 }

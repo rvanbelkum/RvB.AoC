@@ -8,8 +8,8 @@ public class Day05 : AoCDay {
         comp.Execute(Reader, Writer);
         return result;
 
-        int Reader() => 1;
-        void Writer(int value) => result = value;
+        int Reader(CancellationToken cancellationToken) => 1;
+        void Writer(int value, CancellationToken cancellationToken) => result = value;
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -20,7 +20,7 @@ public class Day05 : AoCDay {
 
         return result;
 
-        int Reader() => 5;
-        void Writer(int value) => result = value;
+        int Reader(CancellationToken cancellationToken) => 5;
+        void Writer(int value, CancellationToken cancellationToken) => result = value;
     }
 }

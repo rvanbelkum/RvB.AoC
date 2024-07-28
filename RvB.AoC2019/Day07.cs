@@ -16,14 +16,14 @@ public class Day07 : AoCDay {
                 var comp = new IntcodeInterpreter(code);
                 comp.Execute(Reader, Writer);
 
-                int Reader() {
+                int Reader(CancellationToken cancellationToken) {
                     if (read == 0) {
                         read += 1;
                         return phaseSettingsAmp;
                     }
                     return ampInputOutput;
                 }
-                void Writer(int value) => ampInputOutput = value;
+                void Writer(int value, CancellationToken cancellationToken) => ampInputOutput = value;
             }
             maxSignal = Math.Max(maxSignal, ampInputOutput);
         }

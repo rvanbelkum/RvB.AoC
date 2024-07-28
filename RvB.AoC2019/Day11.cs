@@ -16,13 +16,13 @@ public class Day11 : AoCDay {
         comp.Execute(Reader, Writer);
         return painted.Count;
 
-        long Reader() {
+        long Reader(CancellationToken cancellationToken) {
             if (!painted.TryGetValue((x, y), out var color)) {
                 color = 0;
             }
             return color;
         }
-        void Writer(long value) {
+        void Writer(long value, CancellationToken cancellationToken) {
             if (phase == 0) {
                 color = value;
             } else {
@@ -72,13 +72,13 @@ public class Day11 : AoCDay {
         }
         return result.ToString();
 
-        long Reader() {
+        long Reader(CancellationToken cancellationToken) {
             if (!painted.TryGetValue(position, out var color)) {
                 color = 0;
             }
             return color;
         }
-        void Writer(long value) {
+        void Writer(long value, CancellationToken cancellationToken) {
             if (phase == 0) {
                 color = (int)value;
             } else {

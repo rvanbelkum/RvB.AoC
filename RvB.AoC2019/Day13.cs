@@ -15,8 +15,8 @@ public class Day13 : AoCDay {
         comp.Execute(Reader, Writer);
         return blockCount;
 
-        long Reader() => 0;
-        void Writer(long value) {
+        long Reader(CancellationToken cancellationToken) => 0;
+        void Writer(long value, CancellationToken cancellationToken) {
             if (seq == 0) {
                 x = value;
             } else if (seq == 1) {
@@ -47,14 +47,14 @@ public class Day13 : AoCDay {
         (Console.CursorLeft, Console.CursorTop) = (0, nextCursorTop);
         return score;
 
-        long Reader() {
+        long Reader(CancellationToken cancellationToken) {
             if (paddle.X > ball.X)
                 return -1;
             if (paddle.X < ball.X)
                 return 1;
             return 0;
         }
-        void Writer(long value) {
+        void Writer(long value, CancellationToken cancellationToken) {
             if (seq == 0) {
                 lastPosition.X = (int)value;
             } else if (seq == 1) {
