@@ -50,7 +50,7 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var offset = int.Parse(input.Text[..7]);
+        var offset = int.Parse(input.Text.AsSpan()[..7]);
         var inputArray = Enumerable.Range(0, 10_000).SelectMany(_ => input.Text.Select(c => c - '0')).Skip(offset).ToArray();
         var outputArray = new int[inputArray.Length];
 
