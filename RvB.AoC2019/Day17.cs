@@ -1,8 +1,5 @@
-using RvB.Collections;
 using RvB.Numerics;
 using System.Buffers;
-using System.Collections.Generic;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using Location = (int X, int Y);
 
 namespace RvB.AoC2019;
