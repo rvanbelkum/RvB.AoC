@@ -30,3 +30,5 @@ Day15-Part 1	258
 Day15-Part 2	372
 Day16-Part 1	68317988
 Day16-Part 2	53850800
+Day17-Part 1	2788
+Day17-Part 2	761085

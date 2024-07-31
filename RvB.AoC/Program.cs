@@ -88,6 +88,9 @@ internal class Program {
         [Option('d', "Days", IsRequired = true, MinValues = 1, MaxValues = 25, Delimiter = ',', SetNames = "Days")]
         public int[] Days { get; set; } = [];
 
+        [Option('l', "Latest", IsRequired = true, IsSwitch = true, SetNames = "Latest")]
+        public bool Latest { get; set; } = false;
+
         [Option('a', "Alldays", IsSwitch = true, IsRequired = true, SetNames = "AllDays")]
         public bool AllDays { get; set; } = false;
     }
@@ -115,7 +118,7 @@ internal class Program {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}")!;
                     timings.Add((year, dayClass.Name, RunDay(year, dayClass)));
                 }
-            } else {
+            } else if (parsedArgs.Latest) {
                 var dayClass = dayClasses.LastOrDefault()!;
                 timings.Add((year, dayClass.Name, RunDay(year, dayClass)));
             }
