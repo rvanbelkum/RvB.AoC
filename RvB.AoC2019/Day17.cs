@@ -1,5 +1,6 @@
 using RvB.Collections;
 using RvB.Numerics;
+using System.Buffers;
 using System.Collections.Generic;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Location = (int X, int Y);
@@ -96,34 +97,54 @@ public class Day17 : AoCDay {
         }
     }
 
-    private static List<string> FindSequences(string text, int count) {
-        var steps = text.Split(',').ToList();
+    private static int SumLength(Span<string> span) {
+        var sum = 0;
+        foreach (var item in span)
+            sum += item.Length;
+        return sum;
+    }
+
+    private static string Join(Span<string> span) {
+        Span<char> buf = stackalloc char[21];
+        int i = 0;
+        foreach (var item in span) {
+            item.CopyTo(buf.Slice(i));
+            i += item.Length;
+            buf[i++] = ',';
+        }
+        return buf[..(i - 1)].ToString();
+    }
+
+    private static bool FindSequences(string text, int count, List<string> sequences) {
+        var steps = text.Split(',').AsSpan();
         for (var seqLength = 10; seqLength >= 2; seqLength -= 1) {
-            for (var k = 0; k < steps.Count - seqLength; k += 1) {
+            for (var k = 0; k < steps.Length - seqLength; k += 1) {
                 var seq = steps.Slice(k, seqLength);
-                var seqStr = string.Join(',', seq);
-                if (seq.Contains("X") || seqStr.Length > 20)
+                if (seq.Contains("X") || SumLength(seq) + seq.Length - 1 > 20)
                     continue;
-                for (var m = k + seqLength; m < steps.Count - seqLength; m += 1) {
+                for (var m = k + seqLength; m < steps.Length - seqLength; m += 1) {
                     var seq2 = steps.Slice(m, seqLength);
-                    if (seq.SequenceEqual(seq2)) {
-                        var replace = text.Replace(seqStr, "X");
-                        if (count > 1) {
-                            var subSeq = FindSequences(replace, count - 1);
-                            if (subSeq.Count > 0) {
-                                subSeq.Add(seqStr);
-                                return subSeq;
-                            }
-                        } else {
-                            if (replace.ContainsOnly("X,") && replace.Length <= 20) {
-                                return [seqStr];
-                            }
+                    if (!seq.SequenceEqual(seq2)) {
+                        continue;
+                    }
+                    var seqStr = Join(seq);
+                    var replace = text.Replace(seqStr, "X");
+                    if (count > 1) {
+                        if (FindSequences(replace, count - 1, sequences)) {
+                            sequences.Add(seqStr);
+                            return true;
+                        }
+                    } else {
+                        if (replace.ContainsOnly("X,") && replace.Length <= 20) {
+                            sequences.Add(seqStr);
+                            return true;
                         }
                     }
+                    break;
                 }
             }
         }
-        return [];
+        return false;
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -172,8 +193,8 @@ public class Day17 : AoCDay {
             robotLocation = nextLocation;
         }
 
-        var movementFunctions = FindSequences(stepSequence, 3);
-        if (movementFunctions.Count == 0) {
+        var movementFunctions = new List<string>();
+        if (!FindSequences(stepSequence, 3, movementFunctions)) {
             throw new Exception();
         }
         var mainMovementRoutine = stepSequence;
