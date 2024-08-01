@@ -1,6 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace RvB.AoC2022;
 
@@ -64,21 +62,6 @@ public class Day22 : AoCDay {
         result = 1000 * (y + 1) + 4 * (x + 1) + dirIndex;
 
         return result;
-    }
-    class Block {
-        public Block(int size) {
-            Size = size;
-            Grid = new char[Size, Size];
-        }
-        public int BlockOffsetX = 0, BlockOffsetY = 0;
-        public int Size;
-        public char[,] Grid;
-        public Func<(int, int, int), (Block, int, int, int)> FNextX;
-        public Func<(int, int, int), (Block, int, int, int)> FPrevX;
-        public Block NextY;
-        public Block NextX;
-        public Block PrevY;
-        public Block PrevX;
     }
 
     public override object Part2(PuzzleInput input) {

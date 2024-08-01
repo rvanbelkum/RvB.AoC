@@ -1,7 +1,3 @@
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Xml.Linq;
-
 namespace RvB.AoC2022;
 
 public class Day20 : AoCDay {
@@ -16,19 +12,19 @@ public class Day20 : AoCDay {
                 list.Remove(nodeArray[i]);
                 n %= list.Count;
                 while (n > 1) {
-                    node = node.Next ?? list.First;
+                    node = node!.Next ?? list.First;
                     n -= 1;
                 }
-                list.AddAfter(node, nodeArray[i]);
+                list.AddAfter(node!, nodeArray[i]);
             } else {
                 node = node.Previous ?? list.Last;
                 list.Remove(nodeArray[i]);
                 n %= list.Count;
                 while (n < -1) {
-                    node = node.Previous ?? list.Last;
+                    node = node!.Previous ?? list.Last;
                     n += 1;
                 }
-                list.AddBefore(node, nodeArray[i]);
+                list.AddBefore(node!, nodeArray[i]);
             }
         }
     }
@@ -38,8 +34,8 @@ public class Day20 : AoCDay {
         var array = input.AsNumberArray;
 
         LinkedList<long> list = new();
-        LinkedListNode<long> zero = null;
-        LinkedListNode<long> node = null;
+        LinkedListNode<long>? zero = null;
+        LinkedListNode<long>? node = null;
 
         var numbers = new LinkedListNode<long>[array.Length];
         int i = 0;
@@ -47,7 +43,7 @@ public class Day20 : AoCDay {
             if (i == 0)
                 node = list.AddFirst(n);
             else
-                node = list.AddAfter(node, n);
+                node = list.AddAfter(node!, n);
             numbers[i] = node;
             if (n == 0)
                 zero = node;
@@ -60,9 +56,9 @@ public class Day20 : AoCDay {
             var f = x % numbers.Length;
             var s = zero;
             for (i = 0; i < f; i++) {
-                s = s.Next ?? list.First;
+                s = s?.Next ?? list.First;
             }
-            Debug.WriteLine($"{f}={s.Value}");
+            Debug.WriteLine($"{f}={s!.Value}");
             result += s.Value;
         }
 
@@ -77,8 +73,8 @@ public class Day20 : AoCDay {
         var array = input.AsNumberArray;
 
         LinkedList<long> list = new();
-        LinkedListNode<long> zero = null;
-        LinkedListNode<long> node = null;
+        LinkedListNode<long>? zero = null;
+        LinkedListNode<long>? node = null;
 
         var number = new LinkedListNode<long>[array.Length];
         int i = 0;
@@ -86,7 +82,7 @@ public class Day20 : AoCDay {
             if (i == 0)
                 node = list.AddFirst(n * decryptionKey);
             else
-                node = list.AddAfter(node, n * decryptionKey);
+                node = list.AddAfter(node!, n * decryptionKey);
             number[i] = node;
             if (n == 0)
                 zero = node;
@@ -101,9 +97,9 @@ public class Day20 : AoCDay {
             var f = x % number.Length;
             var s = zero;
             for (i = 0; i < f; i++) {
-                s = s.Next ?? list.First;
+                s = s!.Next ?? list.First;
             }
-            Debug.WriteLine($"{f}={s.Value}");
+            Debug.WriteLine($"{f}={s!.Value}");
             result += s.Value;
         }
 

@@ -16,18 +16,13 @@ class Day07 : AoCDay {
             //Step F must be finished before step E can begin.
             char stepBefore = line[5];
             char stepAfter = line[36];
-            Node nodeBefore, nodeAfter;
-            if (!nodes.ContainsKey(stepBefore)) {
+            if (!nodes.TryGetValue(stepBefore, out var nodeBefore)) {
                 nodeBefore = new Node(stepBefore);
                 nodes.Add(stepBefore, nodeBefore);
-            } else {
-                nodeBefore = nodes[stepBefore];
             }
-            if (!nodes.ContainsKey(stepAfter)) {
+            if (!nodes.TryGetValue(stepAfter, out var nodeAfter)) {
                 nodeAfter = new Node(stepAfter);
                 nodes.Add(stepAfter, nodeAfter);
-            } else {
-                nodeAfter = nodes[stepAfter];
             }
             nodeBefore.next.Add(nodeAfter);
             nodeAfter.prev.Add(nodeBefore);
@@ -41,9 +36,10 @@ class Day07 : AoCDay {
                 }
             }
             sequence += nodeFound;
-            nodes.Remove(nodeFound, out var node);
-            foreach (char name in nodes.Keys) {
-                nodes[name].prev.Remove(node);
+            if (nodes.Remove(nodeFound, out var node)) {
+                foreach (char name in nodes.Keys) {
+                    nodes[name].prev.Remove(node);
+                }
             }
         }
         return sequence;
@@ -93,11 +89,12 @@ class Day07 : AoCDay {
                 }
                 if (nodeFound == char.MaxValue)
                     break;
-                nodes.Remove(nodeFound, out var node);
-                var worker = new Worker(node);
-                freeCount--;
-                worker.TimeToGo = nodeFound - 'A' + 61;
-                busy.Add(worker);
+                if (nodes.Remove(nodeFound, out var node)) {
+                    var worker = new Worker(node);
+                    freeCount--;
+                    worker.TimeToGo = nodeFound - 'A' + 61;
+                    busy.Add(worker);
+                }
             } while (freeCount > 0);
 
             bool ready = false;

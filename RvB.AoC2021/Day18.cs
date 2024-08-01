@@ -2,12 +2,12 @@
 
 public class Day18 : AoCDay {
     class SnailfishNumber {
-        private SnailfishNumber _parent = null;
-        private SnailfishNumber _left = null;
-        private SnailfishNumber _right = null;
+        private SnailfishNumber? _parent = null;
+        private SnailfishNumber? _left = null;
+        private SnailfishNumber? _right = null;
         private int _number;
 
-        private SnailfishNumber(SnailfishNumber parent) {
+        private SnailfishNumber(SnailfishNumber? parent) {
             _parent = parent;
         }
 
@@ -21,7 +21,7 @@ public class Day18 : AoCDay {
             return clone;
         }
 
-        public static SnailfishNumber Parse(ReadOnlySpan<char> chars, ref int index, SnailfishNumber parent = null) {
+        public static SnailfishNumber Parse(ReadOnlySpan<char> chars, ref int index, SnailfishNumber? parent = null) {
             if (chars[index] != '[') {
                 throw new ArgumentException();
             }
@@ -58,47 +58,47 @@ public class Day18 : AoCDay {
             return sfn;
         }
 
-        private SnailfishNumber FindExplodeCandidate(int depth) {
+        private SnailfishNumber? FindExplodeCandidate(int depth) {
             if (_left == null)
                 return null;
             if (depth == 0) {
                 return this;
             }
-            var candidate = _left.FindExplodeCandidate(depth - 1) ?? _right.FindExplodeCandidate(depth - 1);
+            var candidate = _left.FindExplodeCandidate(depth - 1) ?? _right?.FindExplodeCandidate(depth - 1);
             return candidate;
         }
 
-        private SnailfishNumber FindSplitCandidate() {
+        private SnailfishNumber? FindSplitCandidate() {
             if (_left == null) {
                 if (_number >= 10)
                     return this;
                 return null;
             }
-            var candidate = _left.FindSplitCandidate() ?? _right.FindSplitCandidate();
+            var candidate = _left.FindSplitCandidate() ?? _right?.FindSplitCandidate();
             return candidate;
         }
 
         private SnailfishNumber FindRightMostNumber() {
             if (_left is null)
                 return this;
-            var n = _right.FindRightMostNumber();
+            var n = _right?.FindRightMostNumber();
             if (n == null) {
                 n = _left.FindRightMostNumber();
             }
             return n;
         }
 
-        private SnailfishNumber FindLeftMostNumber() {
+        private SnailfishNumber? FindLeftMostNumber() {
             if (_left is null)
                 return this;
             var n = _left.FindLeftMostNumber();
             if (n == null) {
-                n = _right.FindLeftMostNumber();
+                n = _right?.FindLeftMostNumber();
             }
             return n;
         }
 
-        private SnailfishNumber FindFirstLeftChild(SnailfishNumber child) {
+        private SnailfishNumber? FindFirstLeftChild(SnailfishNumber child) {
             if (_right == child)
                 return _left;
             if (_parent != null)
@@ -106,7 +106,7 @@ public class Day18 : AoCDay {
             return null;
         }
 
-        private SnailfishNumber FindFirstRightChild(SnailfishNumber child) {
+        private SnailfishNumber? FindFirstRightChild(SnailfishNumber child) {
             if (_left == child)
                 return _right;
             if (_parent != null)
@@ -117,18 +117,18 @@ public class Day18 : AoCDay {
         private bool ExplodeOnce() {
             var explode = FindExplodeCandidate(4);
             if (explode != null) {
-                var left = explode._parent.FindFirstLeftChild(explode);
+                var left = explode._parent!.FindFirstLeftChild(explode);
                 if (left != null) {
                     var rmn = left.FindRightMostNumber();
                     if (rmn != null) {
-                        rmn._number += explode._left._number;
+                        rmn._number += explode._left!._number;
                     }
                 }
                 var right = explode._parent.FindFirstRightChild(explode);
                 if (right != null) {
                     var lmn = right.FindLeftMostNumber();
                     if (lmn != null) {
-                        lmn._number += explode._right._number;
+                        lmn._number += explode._right!._number;
                     }
                 }
                 explode._left = null;
@@ -173,7 +173,7 @@ public class Day18 : AoCDay {
                 return _number;
             var mag = 0;
             mag += 3 * _left.Magnitude();
-            mag += 2 * _right.Magnitude();
+            mag += 2 * _right!.Magnitude();
             return mag;
         }
 
@@ -186,9 +186,7 @@ public class Day18 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        SnailfishNumber sum = null;
+        SnailfishNumber? sum = null;
         foreach (var line in input.GetLinesAsSpans()) {
             int index = 0;
             var sfn = SnailfishNumber.Parse(line, ref index);
@@ -199,8 +197,7 @@ public class Day18 : AoCDay {
                 sum.Reduce();
             }
         }
-        result = sum.Magnitude();
-        return result;
+        return sum!.Magnitude();
     }
 
     public override object Part2(PuzzleInput input) {

@@ -27,7 +27,7 @@ public class Day07 : AoCDay {
         long result = 0;
 
         Folder root = new("/");
-        Folder currentFolder = null;
+        Folder? currentFolder = null;
         List<Folder> folders = new() { root };
         foreach (var line in input.AsLineArray) {
             if (line[0] == '$') {
@@ -35,18 +35,18 @@ public class Day07 : AoCDay {
                     if (line[5] == '/')
                         currentFolder = root;
                     else if (line[5..] == "..") {
-                        currentFolder = currentFolder.Parent;
+                        currentFolder = currentFolder?.Parent;
                     } else {
-                        currentFolder = currentFolder.Children[line[5..]];
+                        currentFolder = currentFolder?.Children[line[5..]];
                     }
                 }
             } else {
                 if (line.StartsWith("dir ")) {
-                    var newFolder = new Folder(line[4..], currentFolder);
+                    var newFolder = new Folder(line[4..], currentFolder!);
                     folders.Add(newFolder);
-                    currentFolder.Children.Add(line[4..], newFolder); ;
+                    currentFolder!.Children.Add(line[4..], newFolder); ;
                 } else {
-                    currentFolder.LocalSize += long.Parse(line.Split(' ')[0]);
+                    currentFolder!.LocalSize += long.Parse(line.Split(' ')[0]);
                 }
             }
         }
@@ -59,7 +59,7 @@ public class Day07 : AoCDay {
         long result = 0;
 
         Folder root = new("/");
-        Folder currentFolder = null;
+        Folder? currentFolder = null;
         List<Folder> folders = new() { root };
         foreach (var line in input.AsLineArray) {
             if (line[0] == '$') {
@@ -67,18 +67,18 @@ public class Day07 : AoCDay {
                     if (line[5] == '/')
                         currentFolder = root;
                     else if (line[5..] == "..") {
-                        currentFolder = currentFolder.Parent;
+                        currentFolder = currentFolder?.Parent;
                     } else {
-                        currentFolder = currentFolder.Children[line[5..]];
+                        currentFolder = currentFolder?.Children[line[5..]];
                     }
                 }
             } else {
                 if (line.StartsWith("dir ")) {
-                    var newFolder = new Folder(line[4..], currentFolder);
+                    var newFolder = new Folder(line[4..], currentFolder!);
                     folders.Add(newFolder);
-                    currentFolder.Children.Add(line[4..], newFolder); ;
+                    currentFolder!.Children.Add(line[4..], newFolder); ;
                 } else {
-                    currentFolder.LocalSize += long.Parse(line.Split(' ')[0]);
+                    currentFolder!.LocalSize += long.Parse(line.Split(' ')[0]);
                 }
             }
         }

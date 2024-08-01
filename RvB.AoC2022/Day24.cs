@@ -4,6 +4,9 @@ namespace RvB.AoC2022;
 
 public class Day24 : AoCDay {
     class State : IConnected<State, int> {
+        static readonly (int, int)[] s_directions = [(1, 0), (0, 1), (-1, 0), (0, -1)];
+        static readonly char[] s_chars = ['.', '>', 'v', '2', '<', '2', '2', '3', '^', '2', '2', '3', '2', '3', '3', '4'];
+
         public static int[][] Map;
         public static State StartState;
         public static State EndState;
@@ -15,9 +18,7 @@ public class Day24 : AoCDay {
         public static bool IsStartState(int x, int y) => x == StartState.X && y == StartState.Y;
         public static bool IsEndState(int x, int y) => x == EndState.X && y == EndState.Y;
 
-
-        static readonly (int, int)[] s_directions = [(1, 0), (0, 1), (-1, 0), (0, -1)];
-        static readonly char[] s_chars = ['.', '>', 'v', '2', '<', '2', '2', '3', '^', '2', '2', '3', '2', '3', '3', '4'];
+        public State() { }
 
         static void PrintMap(int[][] map) {
             for (var r = 0; r < map.Length; r++) {
@@ -88,7 +89,7 @@ public class Day24 : AoCDay {
 
         public override int GetHashCode() => HashCode.Combine(X, Y, Distance);
 
-        public override bool Equals(object obj) {
+        public override bool Equals(object? obj) {
             return (obj is not null) && obj is State state && X == state.X && Y == state.Y && Distance == state.Distance;
         }
 

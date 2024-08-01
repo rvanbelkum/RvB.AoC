@@ -33,86 +33,6 @@ public class Day19 : AoCDay {
         new((0, 0, -1), (1, 0, 0), (0, -1, 0))
     ];
 
-    /*
-    readonly struct Point3D {
-        public readonly int X { get => Coords[0]; }
-        public readonly int Y { get => Coords[1]; }
-        public readonly int Z { get => Coords[2]; }
-
-        public readonly int[] Coords { get; }
-
-        public Point3D(int x, int y, int z) {
-            Coords = [x, y, z];
-        }
-
-        static List<List<(int X, int Y, int Z)>> s_rotations = [
-            [ (1, 0, 0), (0, 1, 0), (0, 0, 1) ],
-            [ (1, 0, 0), (0, 0, -1), (0, 1, 0) ],
-            [ (1, 0, 0), (0, -1, 0), (0, 0, -1) ],
-            [ (1, 0, 0), (0, 0, 1), (0, -1, 0) ],
-            [ (0, -1, 0), (1, 0, 0), (0, 0, 1) ],
-            [ (0, 0, 1), (1, 0, 0), (0, 1, 0) ],
-            [ (0, 1, 0), (1, 0, 0), (0, 0, -1) ],
-            [ (0, 0, -1), (1, 0, 0), (0, -1, 0) ],
-            [ (-1, 0, 0), (0, -1, 0), (0, 0, 1) ],
-            [ (-1, 0, 0), (0, 0, -1), (0, -1, 0) ],
-            [ (-1, 0, 0), (0, 1, 0), (0, 0, -1) ],
-            [ (-1, 0, 0), (0, 0, 1), (0, 1, 0) ],
-            [ (0, 1, 0), (-1, 0, 0), (0, 0, 1) ],
-            [ (0, 0, 1), (-1, 0, 0), (0, -1, 0) ],
-            [ (0, -1, 0), (-1, 0, 0), (0, 0, -1) ],
-            [ (0, 0, -1), (-1, 0, 0), (0, 1, 0) ],
-            [ (0, 0, -1), (0, 1, 0), (1, 0, 0) ],
-            [ (0, 1, 0), (0, 0, 1), (1, 0, 0) ],
-            [ (0, 0, 1), (0, -1, 0), (1, 0, 0) ],
-            [ (0, -1, 0), (0, 0, -1), (1, 0, 0) ],
-            [ (0, 0, -1), (0, -1, 0), (-1, 0, 0) ],
-            [ (0, -1, 0), (0, 0, 1), (-1, 0, 0) ],
-            [ (0, 0, 1), (0, 1, 0), (-1, 0, 0) ],
-            [ (0, 1, 0), (0, 0, -1), (-1, 0, 0) ]
-        ];
-
-        public Point3D Rotate(int n) {
-            var r = s_rotations[n];
-            var x = r[0].X * X + r[0].Y * Y + r[0].Z * Z;
-            var y = r[1].X * X + r[1].Y * Y + r[1].Z * Z;
-            var z = r[2].X * X + r[2].Y * Y + r[2].Z * Z;
-            return new(x, y, z);
-        }
-
-        public static bool operator ==(Point3D p, Point3D t)
-            => p.X == t.X && p.Y == t.Y && p.Z == t.Z;
-
-        public static bool operator !=(Point3D p, Point3D t)
-            => !(p == t);
-
-        public static bool operator ==(Point3D p, (int X, int Y, int Z) t)
-            => p.X == t.X && p.Y == t.Y && p.Z == t.Z;
-
-        public static bool operator !=(Point3D p, (int X, int Y, int Z) t)
-            => !(p == t);
-
-        public static Point3D operator +(Point3D left, Point3D right) {
-            return new(left.X + right.X, left.Y + right.Y, left.Z + right.Z);
-        }
-
-        public static Point3D operator -(Point3D left, Point3D right) {
-            return new(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
-        }
-
-        public override string ToString() => $"({X},{Y},{Z})";
-
-        public override bool Equals([NotNullWhen(true)] object obj) {
-            if (obj is Point3D point3d) {
-                return X == point3d.X && Y == point3d.Y && Z == point3d.Z;
-            }
-            return false;
-        }
-
-        public override int GetHashCode() => HashCode.Combine(X, Y, Z);
-    }
-    */
-
     class Scanner {
         public Point3D<int>? Position { get; set; }
 
@@ -205,7 +125,7 @@ public class Day19 : AoCDay {
 
                 var location = ScannerLocation(s1Rotated1, s1Rotated2, s2Rotated1, s2Rotated2);
                 if (location is not null) {
-                    var s2location = location.Value + s1.Position.Value;
+                    var s2location = location.Value + s1.Position!.Value;
 
                     s2.Position = s2location;
                     s2.Rotation = rotation;
@@ -222,7 +142,7 @@ public class Day19 : AoCDay {
         var scanners = ReadAndInitScanners(input);
         var union = scanners[0].Beacons;
         for (int i = 1; i < scanners.Count; i++) {
-            union = union.Union(scanners[i].Beacons.Select(s => s.Transform(scanners[i].Rotation) + scanners[i].Position.Value)).ToList();
+            union = union.Union(scanners[i].Beacons.Select(s => s.Transform(scanners[i].Rotation) + scanners[i].Position!.Value)).ToList();
 
         }
         result = union.Count;

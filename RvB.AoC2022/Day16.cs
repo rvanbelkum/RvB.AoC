@@ -14,6 +14,8 @@ public class Day16 : AoCDay {
         public bool Open = false;
         public Dictionary<Valve, int> Distance = [];
 
+        public Valve(string name) => Name = name;
+
         public void CalcDistances() {
             foreach (var (v, d) in Dijkstra.CalcMinimalDistances(this, u => u.Next.Select(n => (n, 1)))) {
                 Distance.Add(v, d);
@@ -24,7 +26,7 @@ public class Day16 : AoCDay {
             return Next;
         }
 
-        public int CompareTo(Valve other) {
+        public int CompareTo(Valve? other) {
             if (other is null)
                 return 1;
             return Name.CompareTo(other.Name);
@@ -35,9 +37,7 @@ public class Day16 : AoCDay {
 
     static Valve GetOrAddValve(Dictionary<string, Valve> valves, string name, int? rate = null) {
         if (!valves.TryGetValue(name, out var valve)) {
-            valve = new Valve() {
-                Name = name,
-            };
+            valve = new Valve(name);
             valves[name] = valve;
         }
         if (rate is not null)
@@ -83,7 +83,7 @@ public class Day16 : AoCDay {
             var toValve = GetOrAddValve(valves, toName);
             valve.Next.Add(toValve);
             foreach (object c in match.Groups[5].Captures) {
-                toName = c.ToString();
+                toName = c.ToString()!;
                 toValve = GetOrAddValve(valves, toName);
                 valve.Next.Add(toValve);
             }
@@ -179,6 +179,11 @@ public class Day16 : AoCDay {
     class Player {
         public Valve Valve;
         public int TimeToNext;
+
+        public Player(Valve valve, int timeToNext) {
+            Valve = valve;
+            TimeToNext = timeToNext;
+        }
     }
 
     static List<Valve> GetCandidates(Valve valve, List<Valve> remaining) {
@@ -246,8 +251,8 @@ public class Day16 : AoCDay {
                                 ;
                             }
                             var subFlow = SolveNew(
-                                new() { Valve = p1c, TimeToNext = p1.Valve.Distance[p1c] },
-                                new() { Valve = p2c, TimeToNext = p2.Valve.Distance[p2c] },
+                                new(p1c, p1.Valve.Distance[p1c]),
+                                new(p2c, p2.Valve.Distance[p2c]),
                                 timeLeft - 1,
                                 remaining,
                                 currentFlow);
@@ -290,7 +295,7 @@ public class Day16 : AoCDay {
                     foreach (var p1c in p1Candidates) {
                         remaining.Remove(p1c);
                         var subFlow = SolveNew(
-                            new() { Valve = p1c, TimeToNext = p1.Valve.Distance[p1c] },
+                            new(p1c, p1.Valve.Distance[p1c]),
                             p2,
                             timeLeft - 1,
                             remaining,
@@ -320,7 +325,7 @@ public class Day16 : AoCDay {
                         remaining.Remove(p2c);
                         var subFlow = SolveNew(
                             p1,
-                            new() { Valve = p2c, TimeToNext = p2.Valve.Distance[p2c] },
+                            new(p2c, p2.Valve.Distance[p2c]),
                             timeLeft - 1,
                             remaining,
                             currentFlow);
@@ -415,7 +420,7 @@ public class Day16 : AoCDay {
                     p1c = p1;
                 } else {
                     path11.Add(p1vc);
-                    p1c = new() { Valve = p1vc, TimeToNext = p1.Valve.Distance[p1vc] };
+                    p1c = new(p1vc, p1.Valve.Distance[p1vc]);
                 }
 
                 foreach (var p2vc in p2Candidates.Where(c => c != p1vc)) {
@@ -425,7 +430,7 @@ public class Day16 : AoCDay {
                         p2c = p2;
                     } else {
                         path21.Add(p2vc);
-                        p2c = new() { Valve = p2vc, TimeToNext = p2.Valve.Distance[p2vc] };
+                        p2c = new(p2vc, p2.Valve.Distance[p2vc]);
                     }
                     var subFlow = SolveNew2(
                         p1c,
@@ -457,7 +462,7 @@ public class Day16 : AoCDay {
             var valve = GetOrAddValve(valves, match.Groups[1].Value, int.Parse(match.Groups[2].Value));
             valve.Next.Add(GetOrAddValve(valves, match.Groups[3].Value));
             foreach (object c in match.Groups[5].Captures) {
-                valve.Next.Add(GetOrAddValve(valves, c.ToString()));
+                valve.Next.Add(GetOrAddValve(valves, c.ToString()!));
             }
         }
 
@@ -468,8 +473,4 @@ public class Day16 : AoCDay {
         result = Solve2(valves["AA"], valveList.Where(v => v.Rate > 0).ToList(), timeleft);
         return result;
     }
-
-    static bool IsBitSet(int bit, uint state) => (state & (1U << bit)) != 0;
-    static uint SetBit(int bit, uint state) => state |= 1U << bit;
-    static uint ClearBit(int bit, uint state) => state &= ~(1U << bit);
 }

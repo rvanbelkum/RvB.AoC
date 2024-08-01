@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 namespace RvB.AoC2022;
@@ -14,7 +12,7 @@ public class Day15 : AoCDay {
         public long Distance(Position other) => Math.Abs(other.X - X) + Math.Abs(other.Y - Y);
         public long Distance(long y, long x) => Math.Abs(x - X) + Math.Abs(y - Y);
         public override int GetHashCode() => HashCode.Combine(X, Y);
-        public override bool Equals(object obj) => obj is Position position && position.X == X && position.Y == Y;
+        public override bool Equals(object? obj) => obj is Position position && position.X == X && position.Y == Y;
         public override string ToString() {
             return $"({Y},{X})";
         }

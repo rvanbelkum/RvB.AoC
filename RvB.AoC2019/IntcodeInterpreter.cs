@@ -28,7 +28,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
     const int MAXPARAMS = 3;
 
     private readonly T[] _intcode;
-    private Dictionary<int, T> _data = [];
+    private readonly Dictionary<int, T> _data = [];
     private int _currentAddress;
     private T _relativeBase = T.Zero;
 
@@ -47,7 +47,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         ExecuteAsync(null, null, input, output, cancellationToken).GetAwaiter().GetResult();
     }
 
-    private ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<CancellationToken, T>? input, CancellationToken cancellationToken) {
+    private static ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<CancellationToken, T>? input, CancellationToken cancellationToken) {
         if (input is not null)
             return ValueTask.FromResult(input(cancellationToken));
         if (inputAsync is not null)
@@ -55,7 +55,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         throw new InvalidOperationException();
     }
 
-    private ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T, CancellationToken>? output, CancellationToken cancellationToken) {
+    private static ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T, CancellationToken>? output, CancellationToken cancellationToken) {
         if (output is not null) {
             output(value, cancellationToken);
             return ValueTask.CompletedTask;
@@ -115,13 +115,13 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
                     break;
                 }
                 case Opcode.ReadInput: {
-                    var read = await ReadAsync(inputAsync, input, cancellationToken);
+                    var read = await IntcodeInterpreter<T>.ReadAsync(inputAsync, input, cancellationToken);
                     SetParamValue(1, read);
                     _currentAddress += 2;
                     break;
                 }
                 case Opcode.WriteOutput: {
-                    await WriteAsync(GetParamValue(1), outputAsync, output, cancellationToken);
+                    await IntcodeInterpreter<T>.WriteAsync(GetParamValue(1), outputAsync, output, cancellationToken);
                     _currentAddress += 2;
                     break;
                 }

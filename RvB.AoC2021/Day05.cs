@@ -4,53 +4,8 @@ public class Day05 : AoCDay {
     class LineSegment {
         public int x1, y1;
         public int x2, y2;
-
-        public LineSegment Intersection(LineSegment l2) {
-            if (IsSinglePoint && l2.IsSinglePoint) {
-                if (x1 == l2.x1 && y1 == l2.y1)
-                    return this;
-            } else if (IsSinglePoint) {
-                if (l2.x1 == l2.x2) {
-                    if (x1 == l2.x1 && y1 >= Math.Min(l2.y1, l2.y2) && y1 <= Math.Max(l2.y1, l2.y2))
-                        return new LineSegment() { x1 = x1, y1 = y1, x2 = x2, y2 = y2 };
-                } else {
-                    if (y1 == l2.y1 && x1 >= Math.Min(l2.x1, l2.x2) && x1 <= Math.Max(l2.x1, l2.x2))
-                        return new LineSegment() { x1 = x1, y1 = y1, x2 = x2, y2 = y2 };
-                }
-            } else if (l2.IsSinglePoint) {
-                return l2.Intersection(this);
-            } else {
-                var s1x = x2 - x1;
-                var s1y = y2 - y1;
-                var s2x = l2.x2 - l2.x1;
-                var s2y = l2.y2 - l2.y1;
-                var snum = -s1y * (x1 - l2.x1) + s1x * (y1 - l2.y1);
-                var sden = -s2x * s1y + s1x * s2y;
-                var tnum = s2x * (y1 - l2.y1) - s2y * (x1 - l2.x1);
-                var tden = -s2x * s1y + s1x * s2y;
-                if (Math.Sign(snum) * Math.Sign(sden) >= 0 &&
-                    Math.Abs(snum) <= Math.Abs(sden) &&
-                    Math.Sign(tnum) * Math.Sign(tden) >= 0 &&
-                    Math.Abs(tnum) <= Math.Abs(tden)) {
-                    if (tden == 0) {
-                        var minx = Math.Max(Math.Min(x1, x2), Math.Min(l2.x1, l2.x2));
-                        var maxx = Math.Min(Math.Max(x1, x2), Math.Max(l2.x1, l2.x2));
-                        var miny = Math.Max(Math.Min(y1, y2), Math.Min(l2.y1, l2.y2));
-                        var maxy = Math.Min(Math.Max(y1, y2), Math.Max(l2.y1, l2.y2));
-                        return new LineSegment() { x1 = minx, y1 = miny, x2 = maxx, y2 = maxy };
-                    } else {
-                        var x = x1 + tnum * s1x / tden;
-                        var y = y1 + tnum * s1y / tden;
-                        return new LineSegment() { x1 = x, y1 = y, x2 = x, y2 = y };
-                        //Console.WriteLine($"({x},{y})");
-                    }
-                }
-            }
-            return null;
-        }
-        public int Length { get => 1 + Math.Max(Math.Abs(x2 - x1), Math.Abs(y2 - y1)); }
-        public bool IsSinglePoint { get => x1 == x2 && y1 == y2; }
     }
+
     public override object Part1(PuzzleInput input) {
         long result = 0;
         var lineSegments = new List<LineSegment>();

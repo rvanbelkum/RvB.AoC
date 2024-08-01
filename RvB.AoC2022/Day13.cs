@@ -9,30 +9,31 @@ public class Day13 : AoCDay {
         public int Compare(IItem item) {
             if (item is IntItem intItem)
                 return Value - intItem.Value;
-            var intList = new IntList() { Items = new List<IItem>() { new IntItem() { Value = Value } } };
+            var intList = new IntList([new IntItem() { Value = Value }]);
             return intList.Compare(item);
         }
 
-        public int CompareTo(object obj) {
+        public int CompareTo(object? obj) {
             if (obj is not null && obj is IItem item)
                 return Compare(item);
             return 0;
         }
     }
     class IntList : IItem {
+        public IntList(List<IItem> items) => Items = items;
+
         public List<IItem> Items { get; set; }
         public int Compare(IItem item) {
-            IntList intList;
-            if (item is IntItem intItem) {
-                intList = new IntList() { Items = new List<IItem>() { intItem } };
-            } else {
-                intList = item as IntList;
-            }
+            IntList intList = item switch {
+                IntItem intItem => new IntList([intItem]),
+                IntList il => il,
+                _ => throw new InvalidOperationException()
+            };
             for (int i = 0; i < Items.Count; i++) {
                 if (i >= intList.Items.Count)
                     return 1;
                 var result = Items[i].Compare(intList.Items[i]);
-                if (result != 0) 
+                if (result != 0)
                     return result;
             }
             if (Items.Count == intList.Items.Count)
@@ -44,7 +45,7 @@ public class Day13 : AoCDay {
             return x.Compare(y);
         }
 
-        public int CompareTo(object obj) {
+        public int CompareTo(object? obj) {
             if (obj is not null && obj is IItem item)
                 return Compare(item);
             return 0;
@@ -76,7 +77,7 @@ public class Day13 : AoCDay {
             } while (packet[index] == ',');
             index += 1;
         }
-        return new IntList() { Items = items };
+        return new IntList(items);
     }
 
     static IntList ParseList(string packet) {
@@ -116,7 +117,7 @@ public class Day13 : AoCDay {
 
         packetList.Sort();
 
-        var specs = packetList.Select((p,i) => new { p, i }).Where(pi => pi.p.Compare(s1) == 0 || pi.p.Compare(s2) == 0).Select(pi => pi.i + 1).ToArray();
+        var specs = packetList.Select((p, i) => new { p, i }).Where(pi => pi.p.Compare(s1) == 0 || pi.p.Compare(s2) == 0).Select(pi => pi.i + 1).ToArray();
         result = specs[0] * specs[1];
 
         return result;

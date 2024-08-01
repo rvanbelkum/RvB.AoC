@@ -39,7 +39,8 @@ public class Day17 : AoCDay {
         Bottom = 4
     }
     class Area {
-        List<bool[]> _floors = new() { new bool[] { true, true, true, true, true, true, true } };
+        private static readonly bool[] s_item = [true, true, true, true, true, true, true];
+        private List<bool[]> _floors = new() { s_item };
 
         public int Count => _floors.Count;
 
@@ -107,8 +108,6 @@ public class Day17 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
         var winds = input.Text;
         var blocks = new Block[] {
             new("####"),
@@ -152,9 +151,7 @@ public class Day17 : AoCDay {
             }
             blockCount += 1;
         }
-        result = area.Count - 1;
-
-        return result;
+        return area.Count - 1;
     }
     public override object Part2(PuzzleInput input) {
         long result = 0;
