@@ -7,7 +7,7 @@ public class Day16 : AoCDay {
     //Valve AA has flow rate=0; tunnels lead to valves DD, II, BB
     static Regex s_regex = new("Valve (..) has flow rate=(\\d+); tunnel.? lead.? to valve.? (..)(, (..))*", RegexOptions.Compiled);
 
-    class Valve : IConnected<Valve>, IComparable<Valve> {
+    class Valve : IComparable<Valve> {
         public string Name;
         public int Rate;
         public List<Valve> Next = [];
@@ -17,13 +17,9 @@ public class Day16 : AoCDay {
         public Valve(string name) => Name = name;
 
         public void CalcDistances() {
-            foreach (var (v, d) in Dijkstra.CalcMinimalDistances(this, u => u.Next.Select(n => (n, 1)))) {
+            foreach (var (v, d) in Dijkstra.CalcMinimalDistances<Valve, int>(this, u => u.Next)) {
                 Distance.Add(v, d);
             }
-        }
-
-        public IEnumerable<Valve> GetConnectedNodes() {
-            return Next;
         }
 
         public int CompareTo(Valve? other) {

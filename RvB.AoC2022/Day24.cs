@@ -3,7 +3,7 @@ using RvB.Graphs;
 namespace RvB.AoC2022;
 
 public class Day24 : AoCDay {
-    class State : IConnected<State, int> {
+    class State {
         static readonly (int, int)[] s_directions = [(1, 0), (0, 1), (-1, 0), (0, -1)];
         static readonly char[] s_chars = ['.', '>', 'v', '2', '<', '2', '2', '3', '^', '2', '2', '3', '2', '3', '3', '4'];
 

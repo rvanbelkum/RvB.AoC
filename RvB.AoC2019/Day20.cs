@@ -67,7 +67,7 @@ public class Day20 : AoCDay {
 
         public bool Contains(Tile tile)
             => _tiles.Contains(tile);
-      
+
         public bool TryGetPortalName(Tile tile, [NotNullWhen(true)] out string? name) {
             if (_portalsByTile.TryGetValue(tile, out name))
                 return true;
@@ -95,20 +95,20 @@ public class Day20 : AoCDay {
         maze.RemovePortal("AA");
         maze.RemovePortal("ZZ");
 
-        return Dijkstra.CalcMinimalDistance(start, end, GetNeighbors);
+        return Dijkstra.CalcMinimalDistance(start, end, GetNeighbors, 0);
 
-        IEnumerable<(Tile, int)> GetNeighbors(Tile tile) {
+        IEnumerable<Tile> GetNeighbors(Tile tile) {
             if (maze.TryGetPortalName(tile, out var name)) {
                 var tiles = maze.GetPortalTiles(name);
                 if (tiles.Inner == tile) {
-                    yield return (tiles.Outer, 1);
+                    yield return tiles.Outer;
                 } else {
-                    yield return (tiles.Inner, 1);
+                    yield return tiles.Inner;
                 }
             }
             foreach (var neighbor in Neighbors.GetOrthogonalNeighbors(tile)) {
                 if (maze.Contains(neighbor))
-                    yield return (neighbor, 1);
+                    yield return neighbor;
             }
         }
     }
@@ -122,21 +122,21 @@ public class Day20 : AoCDay {
         maze.RemovePortal("AA");
         maze.RemovePortal("ZZ");
 
-        return Dijkstra.CalcMinimalDistance((start, 0), (end, 0), GetNeighbors);
+        return Dijkstra.CalcMinimalDistance<(Tile tile, int Level), int>((start, 0), (end, 0), GetNeighbors);
 
-        IEnumerable<((Tile tile, int Level), int)> GetNeighbors((Tile tile, int Level) vertex) {
+        IEnumerable<(Tile tile, int Level)> GetNeighbors((Tile tile, int Level) vertex) {
             if (maze.TryGetPortalName(vertex.tile, out var name)) {
                 var tiles = maze.GetPortalTiles(name);
                 if (tiles.Outer == vertex.tile) {
                     if (vertex.Level > 0)
-                        yield return ((tiles.Inner, vertex.Level - 1), 1);
+                        yield return (tiles.Inner, vertex.Level - 1);
                 } else {
-                    yield return ((tiles.Outer, vertex.Level + 1), 1);
+                    yield return (tiles.Outer, vertex.Level + 1);
                 }
             }
             foreach (var neighbor in Neighbors.GetOrthogonalNeighbors(vertex.tile)) {
                 if (maze.Contains(neighbor))
-                    yield return ((neighbor, vertex.Level), 1);
+                    yield return (neighbor, vertex.Level);
             }
         }
     }
