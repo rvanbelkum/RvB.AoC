@@ -1,6 +1,5 @@
 ﻿global using IntcodeInterpreter = RvB.AoC2019.IntcodeInterpreter<int>;
 using System.Numerics;
-using System.Threading;
 using System.Threading.Channels;
 
 namespace RvB.AoC2019;
