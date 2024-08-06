@@ -5,7 +5,7 @@ public class Day09 : AoCDay {
         var code = input.AsSpan().Split(",").ToNumberArray<long>();
 
         long result = 0;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute((cancellationToken) => 1, (v, cancellationToken) => result = v);
         return result;
     }
@@ -14,7 +14,7 @@ public class Day09 : AoCDay {
         var code = input.AsSpan().Split(",").ToNumberArray<long>();
 
         long result = 0;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute((cancellationToken) => 2, (v, cancellationToken) => result = v);
         return result;
     }

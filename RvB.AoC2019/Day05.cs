@@ -2,25 +2,28 @@ namespace RvB.AoC2019;
 
 public class Day05 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        int result = 0;
-        var code = input.AsSpan().Split(",").ToNumberArray<int>();
+        long result = 0;
+        var code = input.AsSpan().Split(",").ToNumberArray<long>();
         IntcodeInterpreter comp = new(code);
-        comp.Execute(Reader, Writer);
+        comp.AddInput(1);
+        var intcodeResult = comp.Execute();
+        while (intcodeResult != IntcodeResult.Finished) {
+            intcodeResult = comp.Execute();
+            result = comp.GetOutput();
+        }
         return result;
-
-        int Reader(CancellationToken cancellationToken) => 1;
-        void Writer(int value, CancellationToken cancellationToken) => result = value;
     }
 
     public override object? Part2(PuzzleInput input) {
-        int result = 0;
-        var code = input.AsSpan().Split(",").ToNumberArray<int>();
+        long result = 0;
+        var code = input.AsSpan().Split(",").ToNumberArray<long>();
         IntcodeInterpreter comp = new(code);
-        comp.Execute(Reader, Writer);
-
+        comp.AddInput(5);
+        var intcodeResult = comp.Execute();
+        while (intcodeResult != IntcodeResult.Finished) {
+            intcodeResult = comp.Execute();
+            result = comp.GetOutput();
+        }
         return result;
-
-        int Reader(CancellationToken cancellationToken) => 5;
-        void Writer(int value, CancellationToken cancellationToken) => result = value;
     }
 }

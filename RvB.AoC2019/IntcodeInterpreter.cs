@@ -1,10 +1,16 @@
-﻿global using IntcodeInterpreter = RvB.AoC2019.IntcodeInterpreter<int>;
-using System.Numerics;
+﻿using System.Text;
 using System.Threading.Channels;
 
 namespace RvB.AoC2019;
 
-internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
+public enum IntcodeResult {
+    Finished,
+    Cancelled,
+    InputRequested,
+    OutputProvided
+}
+
+internal class IntcodeInterpreter {
     enum ParamMode {
         Positional,
         Immediate,
@@ -26,27 +32,65 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
 
     const int MAXPARAMS = 3;
 
-    private readonly T[] _intcode;
-    private readonly Dictionary<int, T> _data = [];
-    private int _currentAddress;
-    private T _relativeBase = T.Zero;
+    private readonly long[] _intcode;
+    private readonly Dictionary<long, long> _data = [];
+    private long _currentAddress;
+    private long _relativeBase = 0;
+    private Queue<long> _inputBuffer = [];
+    private Queue<long> _outputBuffer = [];
+    Func<int, long, bool>? _bufferedOutputCondition = null;
 
-    public T GetIntcode(int index) => GetValue(index);
+    public long GetIntcode(int index) => GetValue(index);
 
-    public IntcodeInterpreter(T[] intcode, int startAddress = 0) {
-        _intcode = (T[])intcode.Clone();
+    public IntcodeInterpreter(long[] intcode, int startAddress = 0) {
+        _intcode = (long[])intcode.Clone();
         _currentAddress = startAddress;
     }
 
-    public Task ExecuteAsync(ChannelReader<T> input, ChannelWriter<T> output, CancellationToken cancellationToken = default) {
+    public Task<IntcodeResult> ExecuteAsync(ChannelReader<long> input, ChannelWriter<long> output, CancellationToken cancellationToken = default) {
         return ExecuteAsync(input, output, null, null, cancellationToken);
     }
 
-    public void Execute(Func<CancellationToken, T>? input = null, Action<T, CancellationToken>? output = null, CancellationToken cancellationToken = default) {
-        ExecuteAsync(null, null, input, output, cancellationToken).GetAwaiter().GetResult();
+    public IntcodeResult Execute(Func<CancellationToken, long>? input = null, Action<long, CancellationToken>? output = null, CancellationToken cancellationToken = default) {
+        return ExecuteAsync(null, null, input, output, cancellationToken).GetAwaiter().GetResult();
     }
 
-    private static ValueTask<T> ReadAsync(ChannelReader<T>? inputAsync, Func<CancellationToken, T>? input, CancellationToken cancellationToken) {
+    public IntcodeResult Execute(int outputBufferSize, CancellationToken cancellationToken = default) {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(outputBufferSize, nameof(outputBufferSize));
+        return Execute((count, lastItem) => count == outputBufferSize, cancellationToken);
+    }
+
+    public IntcodeResult Execute(Func<int, long, bool> bufferedOutputCondition, CancellationToken cancellationToken = default) {
+        _bufferedOutputCondition = bufferedOutputCondition;
+        return ExecuteAsync(null, null, null, null, cancellationToken).GetAwaiter().GetResult();
+    }
+
+    public void AddInput(IEnumerable<long> input) {
+        foreach (var item in input)
+            _inputBuffer.Enqueue(item);
+    }
+
+    public void AddInput(long input) {
+        _inputBuffer.Enqueue(input);
+    }
+
+    public long GetOutput() {
+        if (_outputBuffer.TryDequeue(out var item))
+            return item;
+        throw new Exception("Not output available");
+    }
+
+    public string GetOutputAsText() {
+        var text = new StringBuilder();
+        while (_outputBuffer.TryDequeue(out var item))
+            text.Append((char)item);
+        return text.ToString();
+    }
+
+    private ValueTask<long> ReadAsync(ChannelReader<long>? inputAsync, Func<CancellationToken, long>? input, CancellationToken cancellationToken) {
+        if (_inputBuffer.TryDequeue(out var item)) {
+            return ValueTask.FromResult(item);
+        }
         if (input is not null)
             return ValueTask.FromResult(input(cancellationToken));
         if (inputAsync is not null)
@@ -54,7 +98,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         throw new InvalidOperationException();
     }
 
-    private static ValueTask WriteAsync(T value, ChannelWriter<T>? outputAsync, Action<T, CancellationToken>? output, CancellationToken cancellationToken) {
+    private ValueTask WriteAsync(long value, ChannelWriter<long>? outputAsync, Action<long, CancellationToken>? output, CancellationToken cancellationToken) {
         if (output is not null) {
             output(value, cancellationToken);
             return ValueTask.CompletedTask;
@@ -62,14 +106,11 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         if (outputAsync is not null) {
             return outputAsync.WriteAsync(value, cancellationToken);
         }
+        _outputBuffer.Enqueue(value);
         return ValueTask.CompletedTask;
     }
 
-    private void SetValue(T index, T value) {
-        SetValue(int.CreateChecked(index), value);
-    }
-
-    private void SetValue(int index, T value) {
+    private void SetValue(long index, long value) {
         if ((uint)index < (uint)_intcode.Length) {
             _intcode[index] = value;
             return;
@@ -78,11 +119,7 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         _data[index] = value;
     }
 
-    private T GetValue(T index) {
-        return GetValue(int.CreateChecked(index));
-    }
-
-    private T GetValue(int index) {
+    private long GetValue(long index) {
         if ((uint)index < (uint)_intcode.Length) {
             return _intcode[index];
         }
@@ -90,87 +127,107 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
         if (_data.TryGetValue(index, out var data)) {
             return data;
         }
-        return T.Zero;
+        return 0;
     }
 
-    private async Task ExecuteAsync(ChannelReader<T>? inputAsync, ChannelWriter<T>? outputAsync, Func<CancellationToken, T>? input, Action<T, CancellationToken>? output, CancellationToken cancellationToken = default) {
-        while (!cancellationToken.IsCancellationRequested) {
-            var (modes, opcode) = Math.DivRem(int.CreateChecked(_intcode[_currentAddress]), 100);
-            var paramModes = new ParamMode[MAXPARAMS];
-            int i = 0;
-            while (i < paramModes.Length && modes > 0) {
-                (modes, var paramMode) = Math.DivRem(modes, 10);
-                paramModes[i++] = (ParamMode)paramMode;
+    private static readonly ParamMode[][] s_paramModes = new ParamMode[223][];
+
+    static IntcodeInterpreter() {
+        for (var p1 = 0; p1 <= 2; p1 += 1) {
+            for (var p2 = 0; p2 <= 2; p2 += 1) {
+                for (var p3 = 0; p3 <= 2; p3 += 2) {
+                    s_paramModes[p3 * 100 + p2 * 10 + p1] = [(ParamMode)p1, (ParamMode)p2, (ParamMode)p3];
+                }
             }
+        }
+    }
+
+    private async Task<IntcodeResult> ExecuteAsync(ChannelReader<long>? inputAsync, ChannelWriter<long>? outputAsync, Func<CancellationToken, long>? input, Action<long, CancellationToken>? output, CancellationToken cancellationToken = default) {
+        while (!cancellationToken.IsCancellationRequested) {
+            var (modes, opcode) = Math.DivRem(_intcode[_currentAddress], 100);
+            var paramModes = s_paramModes[modes];
             switch ((Opcode)opcode) {
                 case Opcode.Add: {
-                    SetParamValue(3, GetParamValue(1) + GetParamValue(2));
-                    _currentAddress += 4;
-                    break;
-                }
+                        SetParamValue(3, GetParamValue(1) + GetParamValue(2));
+                        _currentAddress += 4;
+                        break;
+                    }
                 case Opcode.Multiply: {
-                    SetParamValue(3, GetParamValue(1) * GetParamValue(2));
-                    _currentAddress += 4;
-                    break;
-                }
+                        SetParamValue(3, GetParamValue(1) * GetParamValue(2));
+                        _currentAddress += 4;
+                        break;
+                    }
                 case Opcode.ReadInput: {
-                    var read = await IntcodeInterpreter<T>.ReadAsync(inputAsync, input, cancellationToken);
-                    SetParamValue(1, read);
-                    _currentAddress += 2;
-                    break;
-                }
+                        if (inputAsync is null && input == null && _inputBuffer.Count == 0) {
+                            return IntcodeResult.InputRequested;
+                        }
+                        var read = await ReadAsync(inputAsync, input, cancellationToken);
+                        SetParamValue(1, read);
+                        _currentAddress += 2;
+                        break;
+                    }
                 case Opcode.WriteOutput: {
-                    await IntcodeInterpreter<T>.WriteAsync(GetParamValue(1), outputAsync, output, cancellationToken);
-                    _currentAddress += 2;
-                    break;
-                }
+                        var outputValue = GetParamValue(1);
+                        await WriteAsync(outputValue, outputAsync, output, cancellationToken);
+                        _currentAddress += 2;
+                        if (outputAsync is null && output is null) {
+                            if (_bufferedOutputCondition is not null) {
+                                if (_bufferedOutputCondition(_outputBuffer.Count, outputValue)) {
+                                    return IntcodeResult.OutputProvided;
+                                }
+                            } else {
+                                return IntcodeResult.OutputProvided;
+                            }
+                        }
+                        break;
+                    }
                 case Opcode.JumpIfTrue: {
-                    if (GetParamValue(1) != T.Zero) {
-                        _currentAddress = int.CreateChecked(GetParamValue(2));
-                    } else {
-                        _currentAddress += 3;
+                        if (GetParamValue(1) != 0) {
+                            _currentAddress = GetParamValue(2);
+                        } else {
+                            _currentAddress += 3;
+                        }
+                        break;
                     }
-                    break;
-                }
                 case Opcode.JumpIfFalse: {
-                    if (GetParamValue(1) == T.Zero) {
-                        _currentAddress = int.CreateChecked(GetParamValue(2));
-                    } else {
-                        _currentAddress += 3;
+                        if (GetParamValue(1) == 0) {
+                            _currentAddress = GetParamValue(2);
+                        } else {
+                            _currentAddress += 3;
+                        }
+                        break;
                     }
-                    break;
-                }
                 case Opcode.LessThan: {
-                    if (GetParamValue(1) < GetParamValue(2)) {
-                        SetParamValue(3, T.One);
-                    } else {
-                        SetParamValue(3, T.Zero);
+                        if (GetParamValue(1) < GetParamValue(2)) {
+                            SetParamValue(3, 1);
+                        } else {
+                            SetParamValue(3, 0);
+                        }
+                        _currentAddress += 4;
+                        break;
                     }
-                    _currentAddress += 4;
-                    break;
-                }
                 case Opcode.Equals: {
-                    if (GetParamValue(1) == GetParamValue(2)) {
-                        SetParamValue(3, T.One);
-                    } else {
-                        SetParamValue(3, T.Zero);
+                        if (GetParamValue(1) == GetParamValue(2)) {
+                            SetParamValue(3, 1);
+                        } else {
+                            SetParamValue(3, 0);
+                        }
+                        _currentAddress += 4;
+                        break;
                     }
-                    _currentAddress += 4;
-                    break;
-                }
                 case Opcode.AdjustRelativeBase: {
-                    _relativeBase += GetParamValue(1);
-                    _currentAddress += 2;
-                    break;
-                }
+                        _relativeBase += GetParamValue(1);
+                        _currentAddress += 2;
+                        break;
+                    }
                 case Opcode.Halt:
                     outputAsync?.Complete();
-                    return;
+                    return IntcodeResult.Finished;
                 default:
-                    throw new Exception();
+                    throw new Exception($"Invalid opcode: {opcode}");
             }
 
-            void SetParamValue(int index, T value) {
+            void SetParamValue(int index, long value) {
                 switch (paramModes[index - 1]) {
                     case ParamMode.Positional:
                         SetValue(GetValue(_currentAddress + index), value);
@@ -179,18 +236,18 @@ internal class IntcodeInterpreter<T> where T : struct, INumber<T> {
                         SetValue(GetValue(_currentAddress + index) + _relativeBase, value);
                         break;
                     default:
-                        throw new Exception();
+                        throw new Exception($"Invalid paramter mode: {paramModes[index - 1]}");
                 }
             }
-            T GetParamValue(int index) {
+            long GetParamValue(int index) {
                 return paramModes[index - 1] switch {
                     ParamMode.Positional => GetValue(GetValue(_currentAddress + index)),
                     ParamMode.Relative => GetValue(GetValue(_currentAddress + index) + _relativeBase),
                     ParamMode.Immediate => GetValue(_currentAddress + index),
-                    _ => throw new Exception()
+                    _ => throw new Exception($"Invalid paramter mode: {paramModes[index - 1]}")
                 };
             }
         }
+        return IntcodeResult.Cancelled;
     }
-
 }

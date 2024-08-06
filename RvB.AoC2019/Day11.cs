@@ -12,7 +12,7 @@ public class Day11 : AoCDay {
         var phase = 0;
         var color = 0L;
 
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
         return painted.Count;
 
@@ -48,7 +48,7 @@ public class Day11 : AoCDay {
         var color = 1;
         painted[position] = color;
 
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
 
         int minX = int.MaxValue;

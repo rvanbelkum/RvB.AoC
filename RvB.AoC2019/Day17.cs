@@ -21,7 +21,7 @@ public class Day17 : AoCDay {
         Direction robotDirection = default;
         HashSet<Location> pathLocations = [];
         Location location = (0, 0);
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
         return (pathLocations, robotLocation, robotDirection);
 
@@ -204,7 +204,7 @@ public class Day17 : AoCDay {
         long cleanup = 0;
 
         code[0] = 2;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
 
         return cleanup;

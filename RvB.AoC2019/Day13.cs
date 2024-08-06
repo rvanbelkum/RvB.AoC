@@ -11,7 +11,7 @@ public class Day13 : AoCDay {
         var seq = 0;
         var (x, y) = (0L, 0L);
         int blockCount = 0;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
         return blockCount;
 
@@ -41,7 +41,7 @@ public class Day13 : AoCDay {
         Position paddle = default;
         int score = 0;
         code[0] = 2;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute(Reader, Writer);
 
         (Console.CursorLeft, Console.CursorTop) = (0, nextCursorTop);

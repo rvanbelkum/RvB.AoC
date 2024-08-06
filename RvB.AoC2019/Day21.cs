@@ -4,7 +4,7 @@ namespace RvB.AoC2019;
 public class Day21 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var code = input.AsSpan().Split(",").ToNumberArray<long>();
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
 
         /*
          * Jump if 
@@ -34,7 +34,7 @@ public class Day21 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var code = input.AsSpan().Split(",").ToNumberArray<long>();
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
 
         /*
          * We need to also check if H is ground, not just D.

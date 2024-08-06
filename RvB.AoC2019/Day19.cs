@@ -11,7 +11,7 @@ public class Day19 : AoCDay {
             for (var x = 0; x < 50; x += 1) {
                 var c = 0;
                 long result = 0;
-                var comp = new IntcodeInterpreter<long>(code);
+                var comp = new IntcodeInterpreter(code);
                 comp.Execute((ct) => { c = 1 - c; return (c == 1) ? x : y; }, (v, ct) => result = v);
                 if (result == 1) {
                     inBeamScope += 1;
@@ -24,7 +24,7 @@ public class Day19 : AoCDay {
     bool InBeamScope(long[] code, Location location) {
         var c = 0;
         long result = 0;
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         comp.Execute((ct) => { c = 1 - c; return (c == 1) ? location.X : location.Y; }, (v, ct) => result = v);
         return result == 1;
     }

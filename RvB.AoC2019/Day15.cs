@@ -61,7 +61,7 @@ public class Day15 : AoCDay {
             [currentPosition] = (Content.Free, (0, 0)),
         };
         List<MoveDirection> backtrack = [];
-        var comp = new IntcodeInterpreter<long>(code);
+        var comp = new IntcodeInterpreter(code);
         var cancellationTokenSource = new CancellationTokenSource();
 
         comp.Execute(Reader, Writer, cancellationTokenSource.Token);

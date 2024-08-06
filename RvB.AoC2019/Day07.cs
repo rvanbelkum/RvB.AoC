@@ -5,25 +5,25 @@ namespace RvB.AoC2019;
 
 public class Day07 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<int>();
+        var code = input.AsSpan().Split(",").ToNumberArray<long>();
 
-        int maxSignal = int.MinValue;
+        long maxSignal = int.MinValue;
         foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([0, 1, 2, 3, 4], 5)) {
-            var ampInputOutput = 0;
+            long ampInputOutput = 0;
             for (var amp = 0; amp < 5; ++amp) {
                 int read = 0;
                 int phaseSettingsAmp = phaseSettings[amp];
                 var comp = new IntcodeInterpreter(code);
                 comp.Execute(Reader, Writer);
 
-                int Reader(CancellationToken cancellationToken) {
+                long Reader(CancellationToken cancellationToken) {
                     if (read == 0) {
                         read += 1;
                         return phaseSettingsAmp;
                     }
                     return ampInputOutput;
                 }
-                void Writer(int value, CancellationToken cancellationToken) => ampInputOutput = value;
+                void Writer(long value, CancellationToken cancellationToken) => ampInputOutput = value;
             }
             maxSignal = Math.Max(maxSignal, ampInputOutput);
         }
@@ -31,14 +31,14 @@ public class Day07 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<int>();
+        var code = input.AsSpan().Split(",").ToNumberArray<long>();
 
-        int maxSignal = int.MinValue;
+        long maxSignal = int.MinValue;
         foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([5, 6, 7, 8, 9], 5)) {
             var amps = new IntcodeInterpreter[5];
-            var channels = new Channel<int>[5];
+            var channels = new Channel<long>[5];
             for (var amp = 0; amp < 5; ++amp) {
-                channels[amp] = Channel.CreateBounded<int>(10);
+                channels[amp] = Channel.CreateBounded<long>(10);
             }
             for (var amp = 0; amp < 5; ++amp) {
                 amps[amp] = new IntcodeInterpreter(code);
