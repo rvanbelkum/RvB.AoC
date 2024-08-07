@@ -2,3 +2,5 @@ Day01-Part 1	1069
 Day01-Part 2	1268
 Day02-Part 1	43074
 Day02-Part 2	280
+Day03-Part 1	552
+Day03-Part 2	330785
