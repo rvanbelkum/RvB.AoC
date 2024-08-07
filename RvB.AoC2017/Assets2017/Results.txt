@@ -6,3 +6,5 @@ Day03-Part 1	552
 Day03-Part 2	330785
 Day04-Part 1	466
 Day04-Part 2	251
+Day05-Part 1	351282
+Day05-Part 2	24568703
