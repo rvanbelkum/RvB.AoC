@@ -83,10 +83,10 @@ internal class Program {
 
     class CmdLine : DefaultOptions {
         [Option('y', "Years", MinValues = 1, MaxValues = 10, Delimiter = ',')]
-        public int[] Years { get; set; } = [];
+        public int[]? Years { get; set; }
 
         [Option('d', "Days", IsRequired = true, MinValues = 1, MaxValues = 25, Delimiter = ',', SetNames = "Days")]
-        public int[] Days { get; set; } = [];
+        public int[]? Days { get; set; }
 
         [Option('l', "Latest", IsRequired = true, IsSwitch = true, SetNames = "Latest")]
         public bool Latest { get; set; } = false;
