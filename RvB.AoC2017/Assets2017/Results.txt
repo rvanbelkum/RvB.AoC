@@ -16,3 +16,5 @@ Day08-Part 1	5102
 Day08-Part 2	6056
 Day09-Part 1	16869
 Day09-Part 2	7284
+Day10-Part 1	54675
+Day10-Part 2	a7af2706aa9a09cf5d848c1e6605dd2a
