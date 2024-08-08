@@ -105,6 +105,9 @@ internal class Program {
         }
         var parsedArgs = cmdLineParser.ParsedArgs;
         List<(int Year, string Day, (long Part1, long Part2) Time)> timings = [];
+        if (parsedArgs.Years is null) {
+            return;
+        }
         foreach (var year in parsedArgs.Years) {
             var assembly = Assembly.Load($"RvB.AoC{year}");
             var dayClasses = assembly.GetTypes()
@@ -113,7 +116,7 @@ internal class Program {
 
             if (parsedArgs.AllDays) {
                 dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d))));
-            } else if (parsedArgs.Days.Length > 0) {
+            } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}")!;
                     timings.Add((year, dayClass.Name, RunDay(year, dayClass)));

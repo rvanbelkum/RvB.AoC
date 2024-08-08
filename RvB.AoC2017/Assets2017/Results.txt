@@ -10,3 +10,5 @@ Day05-Part 1	351282
 Day05-Part 2	24568703
 Day06-Part 1	4074
 Day06-Part 2	2793
+Day07-Part 1	eugwuhl
+Day07-Part 2	420
