@@ -136,13 +136,13 @@ public class Day19 : AoCDay {
         }
     }
 
-    static Dictionary<string, Rule> ParseRules(SpanCharSplitCharEnumerable lines) {
+    static Dictionary<string, Rule> ParseRules(SpanCharSplitStringEnumerable2 lines) {
         //Example: px{a<2006:qkq,m>2090:A,rfg}
         var rules = new Dictionary<string, Rule>();
         foreach (var ruleString in lines) {
             //var matches = regex.Matches(rule);
             var (name, ruleDef) = ruleString.Split("{");
-            var ruleParts = ruleDef[..^1].Split(",").AsRange;
+            var ruleParts = ruleDef[..^1].Split(",");
             var conditions = new List<Condition>();
             foreach (var rulePart in ruleParts.SkipLast(1)) {
                 var (p0, p1) = rulePart.Split(":");
@@ -159,7 +159,7 @@ public class Day19 : AoCDay {
             var rule = new Rule(
                 nameStr,
                 conditions.ToArray(),
-                ruleParts[^1].ToString());
+                ruleParts.Last().ToString());
             rules.Add(nameStr, rule);
         }
         return rules;

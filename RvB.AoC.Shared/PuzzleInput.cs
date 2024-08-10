@@ -19,11 +19,11 @@ public class PuzzleInput {
 
     public ReadOnlySpan<char> AsSpan() => Text.AsSpan();
 
-    public SpanCharSplitStringEnumerable GetLinesAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
-        => Text.AsSpan().SplitAny(new string[] { "\r\n", "\n" }, splitOptions);
+    public SpanCharSplitStringEnumerable2 GetLinesAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
+        => Text.AsSpan().SplitAny(s_newlineSeparators, splitOptions);
 
-    public SpanCharSplitStringEnumerable GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
-        => Text.AsSpan().SplitAny(new string[] { "\r\n\r\n", "\n\n" }, splitOptions);
+    public SpanCharSplitStringEnumerable2 GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
+        => Text.AsSpan().SplitAny(s_doubleNewlineSeparators, splitOptions);
 
     public PuzzleInput[] AsSplitEmptyLines {
         get {
@@ -34,6 +34,9 @@ public class PuzzleInput {
     public IEnumerable<long> AsNumbers { get => Text.Split("\r\n").Where(l => l.Length > 0).Select(l => long.Parse(l)); }
 
     public long[] AsNumberArray { get => AsNumbers.ToArray(); }
+
+    private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
+    private static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
 
     public static implicit operator string(PuzzleInput input) => input.Text;
 }

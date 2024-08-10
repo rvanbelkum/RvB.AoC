@@ -14,14 +14,14 @@ public class Day02 : AoCDay {
         foreach (var line in input.GetLinesAsSpans()) {
             var valid = true;
             var (gameIdStr, turns) = line.Split(": ");
-            var gameId = int.Parse(gameIdStr.Split(" ").AsRange[1]);
+            var gameId = int.Parse(gameIdStr.Split(" ").Last());
             foreach (var turn in turns.Split("; ")) {
                 int[] colors = [0, 0, 0];
                 var cubes = turn.Split(", ");
                 foreach (var cube in cubes) {
-                    var parts = cube.Split(" ").AsRange;
-                    var count = int.Parse(parts[0]);
-                    var color = (int)Enum.Parse<CubeColors>(parts[1], true);
+                    var (part0, part1) = cube.Split(" ");
+                    var count = int.Parse(part0);
+                    var color = (int)Enum.Parse<CubeColors>(part1, true);
                     colors[color] += count;
                     if (colors[color] > maxColors[color]) {
                         valid = false;
@@ -40,16 +40,16 @@ public class Day02 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLinesAsSpans()) {
-            var gameParts = line.Split(": ").AsRange;
-            var gameId = int.Parse(gameParts[0].Split(" ").AsRange[1]);
-            var turns = gameParts[1].Split("; ");
+            var (gamePart0, gamePart1) = line.Split(": ");
+            var gameId = int.Parse(gamePart0.Split(" ").Last());
+            var turns = gamePart1.Split("; ");
             int[] minColors = [0, 0, 0];
             foreach (var turn in turns) {
                 var cubes = turn.Split(", ");
                 foreach (var cube in cubes) {
-                    var parts = cube.Split(" ").AsRange;
-                    var count = int.Parse(parts[0]);
-                    var color = (int)Enum.Parse<CubeColors>(parts[1], true);
+                    var (part0, part1) = cube.Split(" ");
+                    var count = int.Parse(part0);
+                    var color = (int)Enum.Parse<CubeColors>(part1, true);
                     minColors[color] = Math.Max(minColors[color], count);
                 }
             }

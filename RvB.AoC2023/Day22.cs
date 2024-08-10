@@ -58,21 +58,21 @@ public class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans().AsRange;
-        var blocks = new Block[lines.Count()];
+        var lines = input.GetLinesAsSpans();
+        var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {
             var (part0, part1) = line.Split("~");
             var p1 = part0.Split(",").ToNumberArray<int>();
             var p2 = part1.Split(",").ToNumberArray<int>();
-            blocks[l++] = new(l) {
+            blocks.Add(new(l) {
                 Min = (Math.Min(p1[0], p2[0]), Math.Min(p1[1], p2[1]), Math.Min(p1[2], p2[2])),
                 Max = (Math.Max(p1[0], p2[0]), Math.Max(p1[1], p2[1]), Math.Max(p1[2], p2[2]))
-            };
+            });
         }
         blocks = [.. blocks.OrderBy(b => b.Max.Z)];
-        for (var i = 0; i < blocks.Length; i++) {
-            for (var j = i + 1; j < blocks.Length; j++) {
+        for (var i = 0; i < blocks.Count; i++) {
+            for (var j = i + 1; j < blocks.Count; j++) {
                 blocks[i].OverlapXY(blocks[j]);
             }
             blocks[i].Drop();
@@ -98,7 +98,7 @@ public class Day22 : AoCDay {
         return result;
     }
 
-    static HashSet<Block> GetFallingBlocks(Block[] blocks, Block block) {
+    static HashSet<Block> GetFallingBlocks(Block block) {
         block.InPlay = false;
         HashSet<Block> fallingBlocks = [];
 
@@ -128,29 +128,29 @@ public class Day22 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans().AsRange;
-        var blocks = new Block[lines.Count()];
+        var lines = input.GetLinesAsSpans();
+        var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {
             var (part0, part1) = line.Split("~");
             var p1 = part0.Split(",").ToNumberArray<int>();
             var p2 = part1.Split(",").ToNumberArray<int>();
-            blocks[l++] = new(l) {
+            blocks.Add(new(l) {
                 Min = (Math.Min(p1[0], p2[0]), Math.Min(p1[1], p2[1]), Math.Min(p1[2], p2[2])),
                 Max = (Math.Max(p1[0], p2[0]), Math.Max(p1[1], p2[1]), Math.Max(p1[2], p2[2]))
-            };
+            });
         }
         blocks = [.. blocks.OrderBy(b => b.Max.Z)];
-        for (var i = 0; i < blocks.Length; i++) {
-            for (var j = i + 1; j < blocks.Length; j++) {
+        for (var i = 0; i < blocks.Count; i++) {
+            for (var j = i + 1; j < blocks.Count; j++) {
                 blocks[i].OverlapXY(blocks[j]);
             }
             blocks[i].Drop();
         }
 
         var falling = new Dictionary<Block, HashSet<Block>>();
-        foreach (var block in blocks.Reverse()) {
-            falling[block] = GetFallingBlocks(blocks, block);
+        foreach (var block in blocks.ToArray().Reverse()) {
+            falling[block] = GetFallingBlocks(block);
         }
         result = falling.Sum(h => h.Value.Count);
 
