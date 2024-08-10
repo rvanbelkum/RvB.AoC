@@ -10,7 +10,7 @@ using RvB.CommandLine;
 namespace RvB.AoC;
 
 internal class Program {
-    private static readonly HandleOutput s_handleOutput = HandleOutput.Save;
+    private static HandleOutput s_handleOutput = HandleOutput.Save;
 
     private static void Invoke(string name, MethodInfo f, PuzzleInput input) {
         Display(name, ConsoleColor.Yellow);
@@ -93,6 +93,9 @@ internal class Program {
 
         [Option('a', "Alldays", IsSwitch = true, IsRequired = true, SetNames = "AllDays")]
         public bool AllDays { get; set; } = false;
+
+        [Option('w', "Validate", IsSwitch = true)]
+        public bool Validate { get; set; } = false;
     }
 
     static void Main(string[] args) {
@@ -107,6 +110,9 @@ internal class Program {
         List<(int Year, string Day, (long Part1, long Part2) Time)> timings = [];
         if (parsedArgs.Years is null) {
             return;
+        }
+        if (parsedArgs.Validate) {
+            s_handleOutput = HandleOutput.Validate;
         }
         foreach (var year in parsedArgs.Years) {
             var assembly = Assembly.Load($"RvB.AoC{year}");
