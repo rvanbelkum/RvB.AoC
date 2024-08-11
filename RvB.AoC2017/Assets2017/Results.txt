@@ -22,3 +22,5 @@ Day11-Part 1	722
 Day11-Part 2	1551
 Day12-Part 1	283
 Day12-Part 2	195
+Day13-Part 1	2604
+Day13-Part 2	3941460
