@@ -1,5 +1,3 @@
-using System.Drawing;
-
 namespace RvB.AoC2017;
 
 public class Day14 : AoCDay {

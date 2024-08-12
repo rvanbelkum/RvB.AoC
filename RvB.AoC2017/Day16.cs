@@ -1,5 +1,3 @@
-using System;
-
 namespace RvB.AoC2017;
 
 public class Day16 : AoCDay {
