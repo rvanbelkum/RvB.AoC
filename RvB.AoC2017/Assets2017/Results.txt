@@ -32,3 +32,5 @@ Day16-Part 1	kpfonjglcibaedhm
 Day16-Part 2	odiabmplhfgjcekn
 Day17-Part 1	1561
 Day17-Part 2	33454823
+Day18-Part 1	9423
+Day18-Part 2	7620
