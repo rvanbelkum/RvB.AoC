@@ -26,13 +26,19 @@ public class Day17 : AoCDay {
         var n = 1;
         var index = 0;
         var result = 0;
+        while (n <= 4 * stepCount) {
+            index = (index + stepCount) % n + 1;
+            if (index == 1)
+                result = n;
+            n += 1;
+        }
         while (n <= 50_000_000) {
-            index = (index + stepCount) + 1;
-            if (index >= n) {
-                index -= n;
-                if (index == 1)
-                    result = n;
-            }
+            var dn = (n - index) / (stepCount + 1);
+            index += (stepCount + 1) * dn;
+            n += dn;
+            index = (index + stepCount) % n + 1;
+            if (index == 1)
+                result = n;
             n += 1;
         }
         return result;
