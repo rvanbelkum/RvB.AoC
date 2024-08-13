@@ -18,8 +18,8 @@ public class Day16 : AoCDay {
                     }
                 case 'p': {
                         var (p1, p2) = (move[1], move[3]);
-                        var ip1 = programs.AsSpan().IndexOfAny(p1, p2);
-                        var ip2 = programs.AsSpan().Slice(ip1 + 1).IndexOfAny(p1, p2) + ip1 + 1;
+                        var ip1 = programs.AsSpan().IndexOf(p1);
+                        var ip2 = programs.AsSpan().IndexOf(p2);
                         (programs[ip1], programs[ip2]) = (programs[ip2], programs[ip1]);
                         break;
                     }
@@ -44,8 +44,8 @@ public class Day16 : AoCDay {
                     }
                 case 'p': {
                         var (p1, p2) = (move[1], move[3]);
-                        var ip1 = programs.AsSpan().IndexOfAny(p1, p2);
-                        var ip2 = programs.AsSpan().Slice(ip1 + 1).IndexOfAny(p1, p2) + ip1 + 1;
+                        var ip1 = programs.AsSpan().IndexOf(p1);
+                        var ip2 = programs.AsSpan().IndexOf(p2);
                         (programs[ip1], programs[ip2]) = (programs[ip2], programs[ip1]);
                         break;
                     }
