@@ -22,6 +22,8 @@ public class Day17 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
+        const int Rounds = 50_000_000;
+
         var stepCount = int.Parse(input.Text);
         var n = 1;
         var index = 0;
@@ -37,8 +39,11 @@ public class Day17 : AoCDay {
             index += (stepCount + 1) * dn;
             n += dn;
             index = (index + stepCount) % n + 1;
-            if (index == 1)
-                result = n;
+            if (index == 1) {
+                if (n <= 50_000_000) {
+                    result = n;
+                }
+            }
             n += 1;
         }
         return result;
