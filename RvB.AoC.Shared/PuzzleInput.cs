@@ -19,10 +19,10 @@ public class PuzzleInput {
 
     public ReadOnlySpan<char> AsSpan() => Text.AsSpan();
 
-    public SpanCharSplitStringEnumerable2 GetLinesAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
+    public SpanSplitStringEnumerable GetLinesAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
         => Text.AsSpan().SplitAny(s_newlineSeparators, splitOptions);
 
-    public SpanCharSplitStringEnumerable2 GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
+    public SpanSplitStringEnumerable GetSectionsAsSpans(StringSplitOptions splitOptions = StringSplitOptions.None)
         => Text.AsSpan().SplitAny(s_doubleNewlineSeparators, splitOptions);
 
     public PuzzleInput[] AsSplitEmptyLines {
