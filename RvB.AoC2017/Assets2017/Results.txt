@@ -36,3 +36,5 @@ Day18-Part 1	9423
 Day18-Part 2	7620
 Day19-Part 1	PVBSCMEQHY
 Day19-Part 2	17736
+Day20-Part 1	125
+Day20-Part 2	461
