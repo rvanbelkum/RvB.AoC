@@ -34,3 +34,5 @@ Day17-Part 1	1561
 Day17-Part 2	33454823
 Day18-Part 1	9423
 Day18-Part 2	7620
+Day19-Part 1	PVBSCMEQHY
+Day19-Part 2	17736
