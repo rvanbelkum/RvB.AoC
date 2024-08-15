@@ -1,5 +1,3 @@
-using Microsoft.Win32;
-
 namespace RvB.AoC2017;
 
 public class Day18 : AoCDay {
