@@ -2,16 +2,16 @@
 
 namespace RvB.AoC2018;
 
-class Action {
-    public int? guardId;
-    public string action;
-    public Action(int? guardId, string action) {
-        this.guardId = guardId;
-        this.action = action;
-    }
-}
-
 class Day04 : AoCDay {
+    class Action {
+        public int? guardId;
+        public string action;
+        public Action(int? guardId, string action) {
+            this.guardId = guardId;
+            this.action = action;
+        }
+    }
+
     public override object Part1(PuzzleInput input) {
         var actions = new Dictionary<DateTime, Action>();
         var re = new Regex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$");
@@ -102,7 +102,7 @@ class Day04 : AoCDay {
                 int startSleep = lastTime.Minute;
                 int stopSleep = time.Minute - 1;
                 if (!sleepTimes.ContainsKey(guardId!.Value)) {
-                    sleepTimes[guardId.Value] = new Dictionary<int, int>();
+                    sleepTimes[guardId.Value] = [];
                 }
                 for (int i = startSleep; i <= stopSleep; ++i) {
                     if (!sleepTimes[guardId.Value].ContainsKey(i)) {

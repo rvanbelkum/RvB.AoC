@@ -34,8 +34,8 @@ public class Day23 : AoCDay {
 
         long GetValue(string key) {
             if (char.IsLetter(key[0])) {
-                if (registers.ContainsKey(key[0])) {
-                    return registers[key[0]];
+                if (registers.TryGetValue(key[0], out var value)) {
+                    return value;
                 }
                 return 0;
             }
