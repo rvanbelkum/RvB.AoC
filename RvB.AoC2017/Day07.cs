@@ -11,12 +11,7 @@ public class Day07 : AoCDay {
             supporting.Add(strFirstName);
             foreach (var p in rest.Split(", ")) {
                 var pStr = p.ToString();
-                if (!supportedBy.TryGetValue(pStr, out var programs)) {
-                    programs = [strFirstName];
-                    supportedBy.Add(pStr, programs);
-                } else {
-                    programs.Add(strFirstName);
-                }
+                supportedBy.AddOrUpdate(pStr, strFirstName);
             }
         }
         return supporting.Where(s => !supportedBy.ContainsKey(s)).FirstOrDefault();
@@ -34,11 +29,7 @@ public class Day07 : AoCDay {
                 totalWeight = subWeight;
                 return false;
             }
-            if (!subWeights.TryGetValue(subWeight, out var subPrograms)) {
-                subWeights.Add(subWeight, [sp]);
-            } else {
-                subWeights[subWeight].Add(sp);
-            }
+            subWeights.AddOrUpdate(subWeight, sp);
             weight += subWeight;
         }
         if (subWeights.Count == 2) {

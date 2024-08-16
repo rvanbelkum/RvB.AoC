@@ -8,16 +8,8 @@ public class Day12 : AoCDay {
             var iSource = int.Parse(source);
             foreach (var target in targets.Split(", ")) {
                 var iTarget = int.Parse(target);
-                AddPipe(iSource, iTarget);
-                AddPipe(iTarget, iSource);
-            }
-        }
-
-        void AddPipe(int source, int target) {
-            if (pipes.TryGetValue(source, out var targets)) {
-                targets.Add(target);
-            } else {
-                pipes[source] = [target];
+                pipes.AddOrUpdate(iSource, iTarget);
+                pipes.AddOrUpdate(iTarget, iSource);
             }
         }
         return pipes;

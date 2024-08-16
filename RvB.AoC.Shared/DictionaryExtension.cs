@@ -10,4 +10,20 @@ public static class DictionaryExtension {
             dict[key] += value;
         }
     }
+
+    public static void AddOrUpdate<T, U>(this Dictionary<T, HashSet<U>> dict, T key, U value) where T : notnull {
+        if (dict.TryGetValue(key, out var set)) {
+            set.Add(value);
+        } else {
+            dict[key] = [value];
+        }
+    }
+
+    public static void AddOrUpdate<T, U>(this Dictionary<T, List<U>> dict, T key, U value) where T : notnull {
+        if (dict.TryGetValue(key, out var set)) {
+            set.Add(value);
+        } else {
+            dict[key] = [value];
+        }
+    }
 }
