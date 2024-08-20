@@ -1,4 +1,4 @@
-﻿$year = 2017
+﻿$year = 2016
 
 $rootPath = $PSScriptRoot
 $YearPath = "$PSScriptRoot\..\RvB.AoC$year"
