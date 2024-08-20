@@ -1,4 +1,4 @@
-﻿namespace RvB.AoC2017;
+﻿namespace RvB.AoC.Shared;
 
 public static class ArrayExtensions {
     public static void Deconstruct<T>(this T[] array, out T item1, out T item2) {
