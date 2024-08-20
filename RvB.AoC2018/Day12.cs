@@ -89,7 +89,7 @@ class Day12 : AoCDay {
         Dictionary<string, (long Step, int Sum, int Left)> cache = [];
 
         long result = 0;
-        var oldSum = grid.GetRow(0).Sum(c => grid[c] ? c.Col : 0);
+        var oldSum = grid.GetRow(0).Sum(c => c.Value ? c.Col : 0);
         for (long step = 0; step < 50_000_000_000; step += 1) {
             SparseGrid<bool>? newGrid = null;
             int value = 0;
@@ -104,7 +104,7 @@ class Day12 : AoCDay {
                 }
             }
             grid = newGrid!;
-            var sum = grid.GetRow(0).Sum(c => grid[c] ? c.Col : 0);
+            var sum = grid.GetRow(0).Sum(c => c.Value ? c.Col : 0);
 
             int prevCol = grid.TopLeft.Col;
             string id = string.Empty;

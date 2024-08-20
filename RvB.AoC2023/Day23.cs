@@ -66,8 +66,8 @@ public class Day23 : AoCDay {
         long result = 0;
 
         var grid = GridFactory.CreateEnumGrid(input, s_mapping);
-        var start = grid.GetRow(0).Where(c => grid[c] == CellTypeDay23.Path).First();
-        var end = grid.GetRow(grid.Height - 1).Where(c => grid[c] == CellTypeDay23.Path).First();
+        var start = grid.GetRow(0).Where(c => c.Value == CellTypeDay23.Path).Select(c => (c.Col, 0)).First();
+        var end = grid.GetRow(grid.Height - 1).Where(c => c.Value == CellTypeDay23.Path).Select(c => (c.Col, grid.Height - 1)).First();
 
         result = LongestPath(grid, start, end);
 
