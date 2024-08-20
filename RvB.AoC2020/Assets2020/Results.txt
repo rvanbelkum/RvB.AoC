@@ -36,6 +36,8 @@ Day18-Part 1	53660285675207
 Day18-Part 2	141993988282687
 Day19-Part 1	171
 Day19-Part 2	369
+Day20-Part 1	104831106565027
+Day20-Part 2	2093
 Day21-Part 1	2315
 Day21-Part 2	cfzdnz,htxsjf,ttbrlvd,bbbl,lmds,cbmjz,cmbcm,dvnbh
 Day22-Part 1	32102

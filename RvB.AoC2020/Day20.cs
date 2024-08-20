@@ -26,9 +26,7 @@ class DDay20 : AoCDay {
 
     class Rotator {
         static IEnumerable<Image> Permutations(Image img) {
-            List<Image> images = new List<Image>();
-            images.Add(img);
-            images.Add(new Image() { t = img.l, b = img.r, l = img.b, r = img.t });
+            List<Image> images = [img, new Image() { t = img.l, b = img.r, l = img.b, r = img.t }];
             return images.Distinct();
         }
         public static int NrOfNonMatchingSides(Image img, List<Image> images) {

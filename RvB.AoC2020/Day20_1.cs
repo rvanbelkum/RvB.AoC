@@ -1,4 +1,6 @@
-﻿namespace AoC_2020_1;
+﻿using System.Reflection.Metadata.Ecma335;
+
+namespace AoC_2020_1;
 
 struct Query {
     public string? Top { get; set; }
@@ -31,7 +33,6 @@ class Piece {
     public const short BOTTOM = 2;
     public const short LEFT = 3;
     public const short RIGHT = 4;
-    public static HashSet<short> EdgeNums = new HashSet<short>() { TOP, BOTTOM, LEFT, RIGHT };
 
     public string ID { get; set; }
     public string Pixels { get; set; }
@@ -159,6 +160,8 @@ class Day20 : AoCDay {
     }
 
     private void ParseInput(PuzzleInput input) {
+        _tiles.Clear();
+        _edgesSeen.Clear();
         var tiles = input.AsSplitEmptyLines;
 
         foreach (var tile in tiles) {
@@ -373,19 +376,24 @@ class Day20 : AoCDay {
         return monsterCount;
     }
 
+    public override object? Part1(PuzzleInput input) {
+        ParseInput(input);
+
+        var uniqueEdges = _edgesSeen.Keys.Where(e => _edgesSeen[e] == 1).ToArray();
+        var corners = _tiles.Where(t => IsCorner(t, uniqueEdges)).ToArray();
+        return corners.Select(t => long.Parse(t.Num)).ToArray().Aggregate((total, next) => total * next);
+    }
+
     public override object Part2(PuzzleInput input) {
         ParseInput(input);
 
-        /* Part 1 is so small and easy when I ignore actually assembling the map... */
         var uniqueEdges = _edgesSeen.Keys.Where(e => _edgesSeen[e] == 1).ToArray();
         var corners = _tiles.Where(t => IsCorner(t, uniqueEdges)).ToArray();
-        Console.WriteLine($"P1: {corners.Select(t => long.Parse(t.Num)).ToArray().Aggregate((total, next) => total * next)}");
 
         Catalogue catalogue = new Catalogue(_tiles.Count * 8);
         // Build the catalogue of all the pieces in their 8 configurations
         foreach (var tile in _tiles) {
-            List<Piece> pieces = new List<Piece>();
-            pieces.Add(new Piece(tile.Num, tile.Text.Replace("\r\n", "").Substring(10)));
+            List<Piece> pieces = [new Piece(tile.Num, tile.Text.Replace("\r\n", "").Substring(10))];
 
             // add all the rotations
             Piece piece = pieces[0];
@@ -412,11 +420,11 @@ class Day20 : AoCDay {
             allCornerIDs.AddRange(catalogue.AllTransformIDsOf(corner.Num));
         }
 
+        var result = 0;
         // Now, find an orientation which contains sea monsters!
         foreach (int cornerID in allCornerIDs) {
             // Find one of the possible tiles to use as the top-left corner
-            HashSet<string> alreadyUsed = new HashSet<string>();
-            alreadyUsed.Add(catalogue.Pieces[cornerID].ID);
+            HashSet<string> alreadyUsed = [catalogue.Pieces[cornerID].ID];
             foreach (int id in catalogue.AllTransformIDsOf(catalogue.Pieces[cornerID].ID)) {
                 var corner = catalogue.Pieces[id];
                 var match1 = FindMatch(catalogue, new Query(corner.Edges[Piece.BOTTOM], null, null, null), alreadyUsed);
@@ -426,12 +434,15 @@ class Day20 : AoCDay {
                     char[,] pixels = StitchImageTogether(catalogue, corner);
                     int monsters = CountSeaMonsters(pixels);
                     if (monsters > 0) {
-                        DumpImage(pixels);
-                        return $"Found {monsters} sea monsters. P2: {pixels.Cast<char>().Where(c => c == '#').Count()}";
+                        //DumpImage(pixels);
+                        result = pixels.Cast<char>().Where(c => c == '#').Count();
+                        break;
                     }
                 }
             }
+            if (result != 0)
+                break;
         }
-        return 0;
+        return result;
     }
 }
