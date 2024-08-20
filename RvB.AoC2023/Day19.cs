@@ -136,7 +136,7 @@ public class Day19 : AoCDay {
         }
     }
 
-    static Dictionary<string, Rule> ParseRules(SpanSplitStringEnumerable lines) {
+    static Dictionary<string, Rule> ParseRules(SpanSplitEnumerable lines) {
         //Example: px{a<2006:qkq,m>2090:A,rfg}
         var rules = new Dictionary<string, Rule>();
         foreach (var ruleString in lines) {

@@ -21,7 +21,7 @@ public class Day25 : AoCDay {
             conditions[ifValue] = (newValue, move, nextState);
             states.Add(stateName, conditions);
 
-            (int, int, int, char) GetCondition(ref SpanSplitStringEnumerable lines) {
+            (int, int, int, char) GetCondition(ref SpanSplitEnumerable lines) {
                 lines.TryTake(out var line);
                 var ifValue = line[^2] - '0';
                 lines.TryTake(out line);
