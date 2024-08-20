@@ -4,3 +4,5 @@ Day02-Part 1	44558
 Day02-Part 2	6BBAD
 Day03-Part 1	869
 Day03-Part 2	1544
+Day04-Part 1	137896
+Day04-Part 2	501
