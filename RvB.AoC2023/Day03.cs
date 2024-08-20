@@ -18,9 +18,9 @@ public class Day03 : AoCDay {
             int num = 0;
             bool valid = false;
             foreach (var cell in row) {
-                if (char.IsDigit(grid[cell])) {
-                    num = 10 * num + grid[cell] - '0';
-                    if (!valid && neighbors.Contains(cell)) {
+                if (char.IsDigit(cell.Value)) {
+                    num = 10 * num + cell.Value - '0';
+                    if (!valid && neighbors.Contains((cell.Pos.Col, cell.Pos.Row))) {
                         valid = true;
                     }
                 } else if (num != 0) {

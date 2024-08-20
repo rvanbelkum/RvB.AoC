@@ -78,8 +78,8 @@ public class Day23 : AoCDay {
         long result = 0;
 
         var grid = GridFactory.CreateCharGrid(input.AsSpan());
-        var startPos = grid.GetRow(0).Where(c => grid[c] == '.').First();
-        var endPos = grid.GetRow(grid.Height - 1).Where(c => grid[c] == '.').First();
+        var startPos = grid.GetRow(0).Where(c => c.Value == '.').Select(c => (c.Col, 0)).First();
+        var endPos = grid.GetRow(grid.Height - 1).Where(c => c.Value == '.').Select(c => (c.Col, grid.Height - 1)).First();
 
         var junctions = grid
             .Where(c => c.Value != '#' && grid.GetOrthogonalNeighbors(c.Pos).Where(n => grid[n] != '#').Count() > 2)
