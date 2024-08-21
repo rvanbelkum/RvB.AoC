@@ -137,7 +137,7 @@ class Catalogue {
     }
 }
 
-class Day20 : AoCDay {
+class DDay20 : AoCDay {
     private Dictionary<string, int> _edgesSeen = [];
     private List<Tile> _tiles = [];
     private int _imgWidth;
