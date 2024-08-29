@@ -18,3 +18,5 @@ Day09-Part 1	102239
 Day09-Part 2	10780403063
 Day10-Part 1	47
 Day10-Part 2	2666
+Day11-Part 1	47
+Day11-Part 2	71
