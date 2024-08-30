@@ -20,3 +20,5 @@ Day10-Part 1	47
 Day10-Part 2	2666
 Day11-Part 1	47
 Day11-Part 2	71
+Day12-Part 1	318020
+Day12-Part 2	9227674
