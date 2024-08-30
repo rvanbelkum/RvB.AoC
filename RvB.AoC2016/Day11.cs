@@ -19,7 +19,7 @@ public class Day11 : AoCDay {
         private ulong _floorItems;
         private int _steps;
 
-        private static int[] s_indices = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14];
+        private static int[] s_indices = [];
 
         private static int s_bitsUsed;
 
@@ -45,67 +45,48 @@ public class Day11 : AoCDay {
                     continue;
                 if (_floor == 3 && dir == 1)
                     continue;
+                if (dir == -1) {
+                    // Don't bother bringing items down if all lower floors are empty
+                    if ((_floor == 1 && (_floorItems & 0xFFFF) == 0) || (_floor == 2 && (_floorItems & 0xFFFFFFFF) == 0)) {
+                        continue;
+                    }
+                }
 
-                if (dir == 1) {
+                bool movedAnything = false;
+                for (var pass = 0; pass < 2 && !movedAnything; pass += 1) {
                     // If we can move two items up, don't bother moving one item up
-                    bool moved2Items = false;
-                    for (int i = 0; i < s_bitsUsed - 1; i++) {
-                        State? newState2;
-                        for (int j = i + 1; j < s_bitsUsed; j++) {
-                            // = Try to move two microchips
-                            if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
-                                moved2Items = true;
-                                yield return (newState2, 1);
-                            }
-                        }
-                        // = Try to move a microchip + matching generator
-                        if (TryMove(dir, s_indices[i], s_indices[i] + 8, out newState2)) {
-                            moved2Items = true;
-                            yield return (newState2, 1);
-                        }
-                    }
-                    for (int i = 0; i < s_bitsUsed - 1; i++) {
-                        // = Try to move two generators
-                        for (int j = i + 1; j < s_bitsUsed; j++) {
-                            if (TryMove(dir, s_indices[i + s_bitsUsed], s_indices[j + s_bitsUsed], out var newState2)) {
-                                moved2Items = true;
-                                yield return (newState2, 1);
-                            }
-                        }
-                    }
-                    if (!moved2Items) {
-                        for (int i = 0; i < s_indices.Length - 1; i++) {
-                            if (TryMove(dir, s_indices[i], out var newState1)) {
-                                yield return (newState1, 1);
-                            }
-                        }
-                    }
-                } else {
                     // If we can move one item down, don't bother moving two items down
-                    bool moved1Item = false;
-                    for (int i = 0; i < s_indices.Length - 1; i++) {
-                        if (TryMove(dir, s_indices[i], out var newState1)) {
-                            moved1Item = true;
-                            yield return (newState1, 1);
-                        }
-                    }
-                    if (!moved1Item) {
+                    // pass = 0 tries the first, pass = 1 the other if applicable
+                    if ((pass == 0 && dir == 1) || (pass == 1 && dir == -1)) {
                         for (int i = 0; i < s_bitsUsed - 1; i++) {
                             State? newState2;
                             for (int j = i + 1; j < s_bitsUsed; j++) {
+                                // = Try to move two microchips
                                 if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
+                                    movedAnything = true;
                                     yield return (newState2, 1);
                                 }
                             }
+                            // = Try to move a microchip + matching generator
                             if (TryMove(dir, s_indices[i], s_indices[i] + 8, out newState2)) {
+                                movedAnything = true;
                                 yield return (newState2, 1);
                             }
                         }
                         for (int i = 0; i < s_bitsUsed - 1; i++) {
+                            // = Try to move two generators
                             for (int j = i + 1; j < s_bitsUsed; j++) {
                                 if (TryMove(dir, s_indices[i + s_bitsUsed], s_indices[j + s_bitsUsed], out var newState2)) {
+                                    movedAnything = true;
                                     yield return (newState2, 1);
                                 }
+                            }
+                        }
+                    } else {
+                        for (int i = 0; i < s_indices.Length - 1; i++) {
+                            if (TryMove(dir, s_indices[i], out var newState1)) {
+                                movedAnything = true;
+                                yield return (newState1, 1);
                             }
                         }
                     }
@@ -149,15 +130,11 @@ public class Day11 : AoCDay {
             }
 
             int newElevator = _floor + dir;
-            var newBit1 = 1ul << (newElevator * 16 + item1);
-            var newBit2 = 1ul << (newElevator * 16 + item2);
+            var newBits = (1ul << (newElevator * 16 + item1)) | (1ul << (newElevator * 16 + item2));
 
             var newFloorItems = _floorItems;
             newFloorItems &= ~oldBits;
-            //newFloorItems &= ~oldBit2;
-
-            newFloorItems |= newBit1;
-            newFloorItems |= newBit2;
+            newFloorItems |= newBits;
 
             if (!IsValidFloor(newFloorItems)) {
                 state = default;
@@ -212,7 +189,6 @@ public class Day11 : AoCDay {
             if (_floor != other._floor)
                 return false;
             return Id == other.Id;
-            return _floor == other._floor && _floorItems == other._floorItems;
         }
 
         public override bool Equals(object? obj) {
