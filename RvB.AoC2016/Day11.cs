@@ -14,44 +14,44 @@ public class Day11 : AoCDay {
     const int Elerium = 32;
     const int Dilithium = 64;
 
-    private readonly struct State {
-        public int Elevator { get; }
-        public ulong FloorItems { get; }
-        public int Steps { get; }
+    private sealed class State {
+        private int _floor;
+        private ulong _floorItems;
+        private int _steps;
 
         private static int[] s_indices = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14];
 
-        public static int BitsUsed;
+        private static int s_bitsUsed;
 
         public static void SetBits(int bits) {
-            BitsUsed = bits;
+            s_bitsUsed = bits;
             s_indices = Enumerable.Range(0, bits).Concat(Enumerable.Range(8, bits)).ToArray();
         }
 
         private string Id { get; }
 
         public State(int elevator, ulong floorItems, int steps) {
-            Elevator = elevator;
-            FloorItems = floorItems;
-            Steps = steps;
+            _floor = elevator;
+            _floorItems = floorItems;
+            _steps = steps;
             Id = Codify();
         }
 
-        public bool IsEndState => (FloorItems & 0b11111111_11111111_11111111_11111111_11111111_11111111) == 0;
+        public bool IsEndState => (_floorItems & 0b11111111_11111111_11111111_11111111_11111111_11111111) == 0;
 
         public IEnumerable<(State, int)> GetNextStates() {
             for (int dir = 1; dir >= -1; dir -= 2) {
-                if (Elevator == 0 && dir == -1)
+                if (_floor == 0 && dir == -1)
                     continue;
-                if (Elevator == 3 && dir == 1)
+                if (_floor == 3 && dir == 1)
                     continue;
 
                 if (dir == 1) {
                     // If we can move two items up, don't bother moving one item up
                     bool moved2Items = false;
-                    for (int i = 0; i < BitsUsed - 1; i++) {
-                        State newState2;
-                        for (int j = i + 1; j < BitsUsed; j++) {
+                    for (int i = 0; i < s_bitsUsed - 1; i++) {
+                        State? newState2;
+                        for (int j = i + 1; j < s_bitsUsed; j++) {
                             // = Try to move two microchips
                             if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
                                 moved2Items = true;
@@ -64,10 +64,10 @@ public class Day11 : AoCDay {
                             yield return (newState2, 1);
                         }
                     }
-                    for (int i = 0; i < BitsUsed - 1; i++) {
+                    for (int i = 0; i < s_bitsUsed - 1; i++) {
                         // = Try to move two generators
-                        for (int j = i + 1; j < BitsUsed; j++) {
-                            if (TryMove(dir, s_indices[i + BitsUsed], s_indices[j + BitsUsed], out var newState2)) {
+                        for (int j = i + 1; j < s_bitsUsed; j++) {
+                            if (TryMove(dir, s_indices[i + s_bitsUsed], s_indices[j + s_bitsUsed], out var newState2)) {
                                 moved2Items = true;
                                 yield return (newState2, 1);
                             }
@@ -90,9 +90,9 @@ public class Day11 : AoCDay {
                         }
                     }
                     if (!moved1Item) {
-                        for (int i = 0; i < BitsUsed - 1; i++) {
-                            State newState2;
-                            for (int j = i + 1; j < BitsUsed; j++) {
+                        for (int i = 0; i < s_bitsUsed - 1; i++) {
+                            State? newState2;
+                            for (int j = i + 1; j < s_bitsUsed; j++) {
                                 if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
                                     yield return (newState2, 1);
                                 }
@@ -101,9 +101,9 @@ public class Day11 : AoCDay {
                                 yield return (newState2, 1);
                             }
                         }
-                        for (int i = 0; i < BitsUsed - 1; i++) {
-                            for (int j = i + 1; j < BitsUsed; j++) {
-                                if (TryMove(dir, s_indices[i + BitsUsed], s_indices[j + BitsUsed], out var newState2)) {
+                        for (int i = 0; i < s_bitsUsed - 1; i++) {
+                            for (int j = i + 1; j < s_bitsUsed; j++) {
+                                if (TryMove(dir, s_indices[i + s_bitsUsed], s_indices[j + s_bitsUsed], out var newState2)) {
                                     yield return (newState2, 1);
                                 }
                             }
@@ -114,17 +114,17 @@ public class Day11 : AoCDay {
         }
 
         public bool TryMove(int dir, int item1, [MaybeNullWhen(false)] out State state) {
-            int newElevator = Elevator + dir;
+            int newElevator = _floor + dir;
 
-            var oldBit1 = 1ul << (Elevator * 16 + item1);
+            var oldBit1 = 1ul << (_floor * 16 + item1);
             var newBit1 = 1ul << (newElevator * 16 + item1);
 
-            if ((FloorItems & oldBit1) == 0) {
+            if ((_floorItems & oldBit1) == 0) {
                 state = default;
                 return false; // Item not on floor
             }
 
-            var newFloorItems = FloorItems;
+            var newFloorItems = _floorItems;
             newFloorItems &= ~oldBit1;
             newFloorItems |= newBit1;
 
@@ -132,7 +132,7 @@ public class Day11 : AoCDay {
                 state = default;
                 return false;
             }
-            state = new(newElevator, newFloorItems, Steps + 1);
+            state = new(newElevator, newFloorItems, _steps + 1);
             return true;
         }
 
@@ -142,17 +142,17 @@ public class Day11 : AoCDay {
                 state = default;
                 return false;
             }
-            var oldBits = (1ul << (Elevator * 16 + item1)) | (1ul << (Elevator * 16 + item2));
-            if ((FloorItems & oldBits) != oldBits) {
+            var oldBits = (1ul << (_floor * 16 + item1)) | (1ul << (_floor * 16 + item2));
+            if ((_floorItems & oldBits) != oldBits) {
                 state = default;
                 return false; // Items not on floor
             }
 
-            int newElevator = Elevator + dir;
+            int newElevator = _floor + dir;
             var newBit1 = 1ul << (newElevator * 16 + item1);
             var newBit2 = 1ul << (newElevator * 16 + item2);
 
-            var newFloorItems = FloorItems;
+            var newFloorItems = _floorItems;
             newFloorItems &= ~oldBits;
             //newFloorItems &= ~oldBit2;
 
@@ -163,7 +163,7 @@ public class Day11 : AoCDay {
                 state = default;
                 return false;
             }
-            state = new(newElevator, newFloorItems, Steps + 1);
+            state = new(newElevator, newFloorItems, _steps + 1);
             return true;
         }
 
@@ -187,7 +187,7 @@ public class Day11 : AoCDay {
         }
 
         private string Codify() {
-            var items = FloorItems;
+            var items = _floorItems;
             Pair[] pairs = new Pair[7];
             for (var floor = 0; floor < 4; floor += 1) {
                 var m = items & 0xFF;
@@ -209,10 +209,10 @@ public class Day11 : AoCDay {
         }
 
         public bool Equals(State other) {
-            if (Elevator != other.Elevator)
+            if (_floor != other._floor)
                 return false;
             return Id == other.Id;
-            return Elevator == other.Elevator && FloorItems == other.FloorItems;
+            return _floor == other._floor && _floorItems == other._floorItems;
         }
 
         public override bool Equals(object? obj) {
@@ -222,7 +222,7 @@ public class Day11 : AoCDay {
         }
 
         public override int GetHashCode() {
-            return HashCode.Combine(Elevator, FloorItems);
+            return HashCode.Combine(_floor, _floorItems);
         }
     }
 
