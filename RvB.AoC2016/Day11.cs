@@ -21,6 +21,13 @@ public class Day11 : AoCDay {
 
         private static int[] s_indices = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14];
 
+        public static int BitsUsed;
+
+        public static void SetBits(int bits) {
+            BitsUsed = bits;
+            s_indices = Enumerable.Range(0, bits).Concat(Enumerable.Range(8, bits)).ToArray();
+        }
+
         private string Id { get; }
 
         public State(int elevator, ulong floorItems, int steps) {
@@ -33,21 +40,74 @@ public class Day11 : AoCDay {
         public bool IsEndState => (FloorItems & 0b11111111_11111111_11111111_11111111_11111111_11111111) == 0;
 
         public IEnumerable<(State, int)> GetNextStates() {
-            for (int idir = 0; idir < 2; idir++) {
-                int dir = idir == 0 ? 1 : -1;
+            for (int dir = 1; dir >= -1; dir -= 2) {
                 if (Elevator == 0 && dir == -1)
                     continue;
                 if (Elevator == 3 && dir == 1)
                     continue;
 
-                for (int i = 0; i < s_indices.Length - 1; i++) {
-                    for (int j = i + 1; j < s_indices.Length; j++) {
-                        if (TryMove(dir, s_indices[i], s_indices[j], out var newState2)) {
+                if (dir == 1) {
+                    // If we can move two items up, don't bother moving one item up
+                    bool moved2Items = false;
+                    for (int i = 0; i < BitsUsed - 1; i++) {
+                        State newState2;
+                        for (int j = i + 1; j < BitsUsed; j++) {
+                            // = Try to move two microchips
+                            if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
+                                moved2Items = true;
+                                yield return (newState2, 1);
+                            }
+                        }
+                        // = Try to move a microchip + matching generator
+                        if (TryMove(dir, s_indices[i], s_indices[i] + 8, out newState2)) {
+                            moved2Items = true;
                             yield return (newState2, 1);
                         }
                     }
-                    if (TryMove(dir, s_indices[i], out var newState1)) {
-                        yield return (newState1, 1);
+                    for (int i = 0; i < BitsUsed - 1; i++) {
+                        // = Try to move two generators
+                        for (int j = i + 1; j < BitsUsed; j++) {
+                            if (TryMove(dir, s_indices[i + BitsUsed], s_indices[j + BitsUsed], out var newState2)) {
+                                moved2Items = true;
+                                yield return (newState2, 1);
+                            }
+                        }
+                    }
+                    if (!moved2Items) {
+                        for (int i = 0; i < s_indices.Length - 1; i++) {
+                            if (TryMove(dir, s_indices[i], out var newState1)) {
+                                yield return (newState1, 1);
+                            }
+                        }
+                    }
+                } else {
+                    // If we can move one item down, don't bother moving two items down
+                    bool moved1Item = false;
+                    for (int i = 0; i < s_indices.Length - 1; i++) {
+                        if (TryMove(dir, s_indices[i], out var newState1)) {
+                            moved1Item = true;
+                            yield return (newState1, 1);
+                        }
+                    }
+                    if (!moved1Item) {
+                        for (int i = 0; i < BitsUsed - 1; i++) {
+                            State newState2;
+                            for (int j = i + 1; j < BitsUsed; j++) {
+                                if (TryMove(dir, s_indices[i], s_indices[j], out newState2)) {
+                                    yield return (newState2, 1);
+                                }
+                            }
+                            if (TryMove(dir, s_indices[i], s_indices[i] + 8, out newState2)) {
+                                yield return (newState2, 1);
+                            }
+                        }
+                        for (int i = 0; i < BitsUsed - 1; i++) {
+                            for (int j = i + 1; j < BitsUsed; j++) {
+                                if (TryMove(dir, s_indices[i + BitsUsed], s_indices[j + BitsUsed], out var newState2)) {
+                                    yield return (newState2, 1);
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -56,15 +116,15 @@ public class Day11 : AoCDay {
         public bool TryMove(int dir, int item1, [MaybeNullWhen(false)] out State state) {
             int newElevator = Elevator + dir;
 
-            ulong oldBit1 = 1ul << (Elevator * 16 + item1);
-            ulong newBit1 = 1ul << (newElevator * 16 + item1);
+            var oldBit1 = 1ul << (Elevator * 16 + item1);
+            var newBit1 = 1ul << (newElevator * 16 + item1);
 
             if ((FloorItems & oldBit1) == 0) {
                 state = default;
                 return false; // Item not on floor
             }
 
-            ulong newFloorItems = FloorItems;
+            var newFloorItems = FloorItems;
             newFloorItems &= ~oldBit1;
             newFloorItems |= newBit1;
 
@@ -82,23 +142,19 @@ public class Day11 : AoCDay {
                 state = default;
                 return false;
             }
-
-            int newElevator = Elevator + dir;
-
-            ulong oldBit1 = 1ul << (Elevator * 16 + item1);
-            ulong oldBit2 = 1ul << (Elevator * 16 + item2);
-
-            ulong newBit1 = 1ul << (newElevator * 16 + item1);
-            ulong newBit2 = 1ul << (newElevator * 16 + item2);
-
-            if ((FloorItems & oldBit1) == 0 || (FloorItems & oldBit2) == 0) {
+            var oldBits = (1ul << (Elevator * 16 + item1)) | (1ul << (Elevator * 16 + item2));
+            if ((FloorItems & oldBits) != oldBits) {
                 state = default;
                 return false; // Items not on floor
             }
 
-            ulong newFloorItems = FloorItems;
-            newFloorItems &= ~oldBit1;
-            newFloorItems &= ~oldBit2;
+            int newElevator = Elevator + dir;
+            var newBit1 = 1ul << (newElevator * 16 + item1);
+            var newBit2 = 1ul << (newElevator * 16 + item2);
+
+            var newFloorItems = FloorItems;
+            newFloorItems &= ~oldBits;
+            //newFloorItems &= ~oldBit2;
 
             newFloorItems |= newBit1;
             newFloorItems |= newBit2;
@@ -153,7 +209,7 @@ public class Day11 : AoCDay {
         }
 
         public bool Equals(State other) {
-            if (Elevator != other.Elevator) 
+            if (Elevator != other.Elevator)
                 return false;
             return Id == other.Id;
             return Elevator == other.Elevator && FloorItems == other.FloorItems;
@@ -183,11 +239,9 @@ public class Day11 : AoCDay {
             0,
             0
         ];
-
+        State.SetBits(5);
         // First byte is microchips on floor 0, second is generators on floor 0, third is microchips on floor 1, etc.
         ulong initialState = 0;
-
-        initialState = 0;
         for (int i = 0; i < 4; i++) {
             initialState = (initialState << 8) + microchips[3 - i];
             initialState = (initialState << 8) + generators[3 - i];
@@ -210,11 +264,10 @@ public class Day11 : AoCDay {
             0,
             0
         ];
+        State.SetBits(7);
 
         // First byte is microchips on floor 0, second is generators on floor 0, third is microchips on floor 1, etc.
         ulong initialState = 0;
-
-        initialState = 0;
         for (int i = 0; i < 4; i++) {
             initialState = (initialState << 8) + microchips[3 - i];
             initialState = (initialState << 8) + generators[3 - i];
