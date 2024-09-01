@@ -21,6 +21,49 @@ public static class MathEx {
         return (a * b) / GCD(a, b);
     }
 
+    public static T InverseModulo<T>(T a, T m) where T : INumber<T> {
+        T m0 = m, q;
+        T x0 = T.Zero, x1 = T.One;
+
+        if (m == T.One)
+            return T.Zero;
+
+        // Apply extended Euclid's Algorithm
+        while (a > T.One) {
+            // q is quotient
+            q = a / m;
+            (a, m) = (m, a % m);
+            (x0, x1) = (x1 - q * x0, x0);
+        }
+        // Make sure x1 is positive  
+        if (x1 < T.Zero)
+            x1 += m0;
+        return x1;
+    }
+
+    /// <summary>
+    /// Implementation of the Chinese Remainder Theorem algorithm
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="pairs"></param>
+    /// <returns></returns>
+    public static T ChineseRemainderTheorem<T>(ReadOnlySpan<(T Divisor, T Remainder)> pairs) where T : INumber<T> {
+        // Compute product of all numbers  
+        T prod = T.MultiplicativeIdentity;
+        for (var i = 0; i < pairs.Length; i++)
+            prod *= pairs[i].Divisor;
+
+        // Initialize result  
+        T result = T.Zero;
+
+        // Apply above formula  
+        for (int i = 0; i < pairs.Length; i++) {
+            var pp = prod / pairs[i].Divisor;
+            result += pairs[i].Remainder * InverseModulo(pp, pairs[i].Divisor) * pp;
+        }
+        return result % prod;
+    }
+
     /// <summary>
     /// Get the integer factors of <paramref name="n"/> including <typeparamref name="T"/>.One and n.
     /// </summary>
