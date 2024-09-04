@@ -1,11 +1,10 @@
-using System.Security.Cryptography;
-
-namespace RvB.AoC2016;
-
 using RvB.Graphs;
 using System.Security.Cryptography;
 using System.Text;
-using Pos = (int X, int Y);
+
+namespace RvB.AoC2016;
+
+using Node = ((int X, int Y) Pos, string Path);
 
 public class Day17 : AoCDay {
     private static char[] s_udlr = ['U', 'D', 'L', 'R'];
@@ -14,13 +13,16 @@ public class Day17 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var passcode = input.Text;
 
-        (Pos Pos, string Path) start = ((0, 0), string.Empty);
+        byte[] hashBytes = new byte[16];
+
+        Node start = ((0, 0), string.Empty);
 
         var paths = Dijkstra.GetMinimalPath(start, n => n.Pos.X == 3 && n.Pos.Y == 3, GetNext, 0).ToArray();
         return paths.Last().Node.Path;
 
-        IEnumerable<((Pos Pos, string Path), int Dist)> GetNext((Pos Pos, string Path) node) {
-            var hash = Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes($"{passcode}{node.Path}")));
+        IEnumerable<(Node, int)> GetNext(Node node) {
+            MD5.HashData(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"), hashBytes);
+            var hash = Convert.ToHexString(hashBytes);
             // up, down, left, and right
             // b, c, d, e, or f
             for (var i = 0; i < 4; i += 1) {
@@ -40,12 +42,16 @@ public class Day17 : AoCDay {
 
         byte[] hashBytes = new byte[16];
 
-        (Pos Pos, string Path) start = ((0, 0), string.Empty);
+        Node start = ((0, 0), string.Empty);
 
-        var paths = Dijkstra.CalcMinimalDistances(start, GetNext, 0).ToArray();
-        return paths.Max(p => p.Distance);
-
-        IEnumerable<((Pos Pos, string Path), int Dist)> GetNext((Pos Pos, string Path) node) {
+        PriorityQueue<Node, int> toDo = new();
+        toDo.Enqueue(start, 0);
+        int maxDistance = 0;
+        while (toDo.TryDequeue(out var node, out var distance)) {
+            if (node.Pos == (3, 3)) {
+                maxDistance = Math.Max(maxDistance, distance);
+                continue;
+            }
             MD5.HashData(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"), hashBytes);
             var hash = Convert.ToHexString(hashBytes);
             // up, down, left, and right
@@ -54,11 +60,11 @@ public class Day17 : AoCDay {
                 if (hash[i] >= 'B') {
                     var (col, row) = (node.Pos.X + s_dirs[i].X, node.Pos.Y + s_dirs[i].Y);
                     if ((uint)col < (uint)4 && (uint)row < (uint)4) {
-                        var path = node.Path + s_udlr[i];
-                        yield return (((col, row), path), 1);
+                        toDo.Enqueue(((col, row), node.Path + s_udlr[i]), distance + 1);
                     }
                 }
             }
         }
+        return maxDistance;
     }
 }
