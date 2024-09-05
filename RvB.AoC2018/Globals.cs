@@ -1,5 +1,0 @@
-﻿global using RvB.AoC.Shared;
-global using RvB.Spans;
-global using RvB.Grids;
-global using System.Diagnostics;
-global using GridPos = (int Col, int Row);

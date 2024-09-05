@@ -5,10 +5,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-	
+
+	<ItemGroup>
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<None Update="Assets2017\*.txt">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
 

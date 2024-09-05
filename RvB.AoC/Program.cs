@@ -60,7 +60,8 @@ internal class Program {
         long part1 = 0;
         long part2 = 0;
         if (dayClass is not null) {
-            var inputFileName = @$"Assets{year}\{dayClass.Name}.txt";
+            var path = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
+            var inputFileName = Path.Combine(path, $"{dayClass.Name}.txt");
             PuzzleInput input;
             if (File.Exists(inputFileName)) {
                 input = new PuzzleInput(File.ReadAllText(inputFileName));
