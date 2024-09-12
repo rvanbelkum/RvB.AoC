@@ -22,10 +22,9 @@ internal class Program {
         Display($"Finished in {stopWatch.ElapsedMilliseconds}ms\r\n", ConsoleColor.Green);
     }
 
-    private static void HandleResult(object? result, int year, string day, string part) {
+    private static void HandleResult(object? result, int year, string day, string part, string assetsPath) {
         if (result is not null) {
-            var path = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
-            var filename = Path.Combine(path, "Results.txt");
+            var filename = Path.Combine(assetsPath, "Results.txt");
             Dictionary<string, string> results = [];
             var key = $"{day}-{part}";
 
@@ -60,8 +59,8 @@ internal class Program {
         long part1 = 0;
         long part2 = 0;
         if (dayClass is not null) {
-            var path = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
-            var inputFileName = Path.Combine(path, $"{dayClass.Name}.txt");
+            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
+            var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
             PuzzleInput input;
             if (File.Exists(inputFileName)) {
                 input = new PuzzleInput(File.ReadAllText(inputFileName));
@@ -75,9 +74,9 @@ internal class Program {
             }
             Display($"{year} - {dayClass.Name}");
             (var result1, part1) = @base.DoPart1(dayClass.Name, input);
-            HandleResult(result1, year, dayClass.Name, "Part 1");
+            HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath);
             (var result2, part2) = @base.DoPart2(dayClass.Name, input);
-            HandleResult(result2, year, dayClass.Name, "Part 2");
+            HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath);
         }
         return (part1, part2);
     }
