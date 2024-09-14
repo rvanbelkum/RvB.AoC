@@ -40,3 +40,5 @@ Day20-Part 1	4793564
 Day20-Part 2	146
 Day21-Part 1	dbfgaehc
 Day21-Part 2	aghfcdeb
+Day22-Part 1	934
+Day22-Part 2	207
