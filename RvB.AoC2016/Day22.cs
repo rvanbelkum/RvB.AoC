@@ -27,18 +27,7 @@ public class Day22 : AoCDay {
         return count;
     }
 
-    class State {
-        public (int X, int Y) EmptyNode;
-        public (int X, int Y) TargetData;
-
-        public override bool Equals(object? obj) {
-            if (obj is State state) {
-                return EmptyNode == state.EmptyNode && TargetData == state.TargetData;
-            }
-            return false;
-        }
-        public override int GetHashCode() => HashCode.Combine(EmptyNode, TargetData);
-    }
+    readonly record struct State((int X, int Y) EmptyNode, (int X, int Y) TargetData) { }
 
     public override object? Part2(PuzzleInput input) {
         var grid = new Grid<Node>(31, 31);
@@ -54,7 +43,7 @@ public class Day22 : AoCDay {
         }
 
         var (_, emptyPos) = grid.Where(c => c.Value.Used == 0).First();
-        var start = new State() { EmptyNode = emptyPos, TargetData = (grid.Width - 1, 0) };
+        var start = new State(emptyPos, (grid.Width - 1, 0));
 
         return Dijkstra.CalcMinimalDistance(start, state => state.TargetData == (0, 0), GetNextStates, 0);
 
@@ -64,7 +53,7 @@ public class Day22 : AoCDay {
                     var targetData = state.TargetData;
                     if (n == targetData)
                         targetData = state.EmptyNode;
-                    var newState = new State() { EmptyNode = n, TargetData =  targetData };
+                    var newState = new State(n, targetData);
                     yield return (newState, 1);
                 }
             }

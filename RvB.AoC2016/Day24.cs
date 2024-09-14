@@ -1,19 +1,7 @@
 namespace RvB.AoC2016;
 
 public class Day24 : AoCDay {
-    class State {
-        public (int X, int Y) Pos;
-        public int CollectedItems;
-
-        public override bool Equals(object? obj) {
-            if (obj is State state) {
-                return Pos == state.Pos && CollectedItems == state.CollectedItems;
-            }
-            return false;
-        }
-
-        public override int GetHashCode() => HashCode.Combine(Pos, CollectedItems);
-    }
+    readonly record struct State((int X, int Y) Pos, int CollectedItems) { }
 
     public override object? Part1(PuzzleInput input) {
         int maxDigit = 0;
@@ -21,7 +9,7 @@ public class Day24 : AoCDay {
         var grid = GridFactory.Create(input.AsSpan(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
         var startPos = grid.Where(c => c.Value == '0').First().Pos;
-        var startState = new State() { Pos = startPos, CollectedItems = 1 };
+        var startState = new State(startPos, 1);
         return Dijkstra.CalcMinimalDistance(startState, s => s.CollectedItems == allCollected, GetNext, 0);
 
         IEnumerable<(State, int)> GetNext(State state) {
@@ -33,7 +21,7 @@ public class Day24 : AoCDay {
                 if (char.IsDigit(c)) {
                     collectedItems |= (int)Math.Pow(2, c - '0');
                 }
-                yield return (new State() { Pos = neighbor, CollectedItems = collectedItems }, 1);
+                yield return (new State(neighbor, collectedItems), 1);
             }
         }
 
@@ -51,8 +39,8 @@ public class Day24 : AoCDay {
         var grid = GridFactory.Create(input.AsSpan(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
         var startPos = grid.Where(c => c.Value == '0').First().Pos;
-        var startState = new State() { Pos = startPos, CollectedItems = 1 };
-        var endState = new State() { Pos = startPos, CollectedItems = allCollected };
+        var startState = new State(startPos, 1);
+        var endState = new State(startPos, allCollected);
         return Dijkstra.CalcMinimalDistance(startState, endState, GetNext, 0);
 
         IEnumerable<(State, int)> GetNext(State state) {
@@ -64,7 +52,7 @@ public class Day24 : AoCDay {
                 if (char.IsDigit(c)) {
                     collectedItems |= (int)Math.Pow(2, c - '0');
                 }
-                yield return (new State() { Pos = neighbor, CollectedItems = collectedItems }, 1);
+                yield return (new State(neighbor, collectedItems), 1);
             }
         }
 
