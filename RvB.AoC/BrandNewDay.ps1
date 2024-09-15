@@ -1,4 +1,4 @@
-﻿$year = 2016
+﻿$year = 2015
 
 $rootPath = $PSScriptRoot
 $YearPath = "$PSScriptRoot\..\RvB.AoC$year"
@@ -7,6 +7,6 @@ $next = ($last + 1).ToString("00")
 
 (Get-Content -Path "$rootPath\Day00.cs").Replace("`$day",$next).Replace("`$year",$year) | Out-File -FilePath "$YearPath\Day$next.cs"
 
-[System.IO.Directory]::CreateDirectory("$YearPath\Assets$year")
+[System.IO.Directory]::CreateDirectory("$YearPath\Assets")
 
-[System.IO.File]::WriteAllText("$YearPath\Assets$year\Day$next.txt", "")
+[System.IO.File]::WriteAllText("$YearPath\Assets\Day$next.txt", "")

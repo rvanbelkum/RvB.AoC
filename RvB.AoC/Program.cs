@@ -59,7 +59,7 @@ internal class Program {
         long part1 = 0;
         long part2 = 0;
         if (dayClass is not null) {
-            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets{year}\");
+            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
             PuzzleInput input;
             if (File.Exists(inputFileName)) {

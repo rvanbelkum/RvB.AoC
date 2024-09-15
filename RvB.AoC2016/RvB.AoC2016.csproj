@@ -11,7 +11,7 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<None Update="Assets2016\*.txt">
+		<None Update="Assets\*.txt">
 			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
@@ -23,10 +23,6 @@
 		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
 		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="Assets2016\" />
 	</ItemGroup>
 
 </Project>
