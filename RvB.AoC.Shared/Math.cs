@@ -3,6 +3,26 @@
 namespace RvB.AoC.Shared;
 
 public static class MathEx {
+    public static T Min<T>(params T[] values) where T : INumber<T> {
+        if (values == null || values.Length == 0)
+            throw new ArgumentNullException(nameof(values));
+        var min = values[0];
+        for (var i = 1; i < values.Length; i++) {
+            min = T.Min(min, values[i]);
+        }
+        return min;
+    }
+
+    public static T Max<T>(params T[] values) where T : INumber<T> {
+        if (values == null || values.Length == 0)
+            throw new ArgumentNullException(nameof(values));
+        var max = values[0];
+        for (var i = 1; i < values.Length; i++) {
+            max = T.Max(max, values[i]);
+        }
+        return max;
+    }
+
     public static T Modulo<T>(this T number, T divisor) where T : INumber<T> {
         var m = number % divisor;
         if (m.CompareTo(T.Zero) < 0)
