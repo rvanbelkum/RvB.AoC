@@ -18,3 +18,5 @@ Day09-Part 1	251
 Day09-Part 2	898
 Day10-Part 1	492982
 Day10-Part 2	6989950
+Day11-Part 1	vzbxxyzz
+Day11-Part 2	vzcaabcc
