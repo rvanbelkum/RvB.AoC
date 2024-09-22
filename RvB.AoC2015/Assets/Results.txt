@@ -22,3 +22,5 @@ Day11-Part 1	vzbxxyzz
 Day11-Part 2	vzcaabcc
 Day12-Part 1	156366
 Day12-Part 2	96852
+Day13-Part 1	733
+Day13-Part 2	725
