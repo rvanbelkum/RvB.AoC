@@ -32,3 +32,5 @@ Day16-Part 1	103
 Day16-Part 2	405
 Day17-Part 1	1304
 Day17-Part 2	18
+Day18-Part 1	821
+Day18-Part 2	886
