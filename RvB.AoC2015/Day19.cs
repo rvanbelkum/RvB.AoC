@@ -1,0 +1,55 @@
+using System.Text.RegularExpressions;
+
+namespace RvB.AoC2015;
+
+public class Day19 : AoCDay {
+    private static string Reverse(string str) {
+        return new string(str.Reverse().ToArray());
+    }
+
+    public override object? Part1(PuzzleInput input) {
+        var (rules, mol) = input.GetSectionsAsSpans();
+        var molecule = mol.ToString();
+
+        HashSet<string> mutations = [];
+        foreach (var rule in rules.SplitAny(["\r\n", "\n"])) {
+            var (l, r) = rule.Split(" => ");
+            var i = mol.IndexOf(l);
+            while (i != -1 && i < mol.Length) {
+                var j = mol.Slice(i).IndexOf(l);
+                if (j == -1) {
+                    break;
+                }
+                i += j;
+                var m = molecule[..i] + r.ToString() + molecule[(i + l.Length)..];
+                mutations.Add(m);
+                i += 1;
+            }
+        }
+        return mutations.Count;
+    }
+
+    public override object? Part2(PuzzleInput input) {
+        var (rules, mol) = input.GetSectionsAsSpans();
+        var molecule = Reverse(mol.ToString());
+
+        Dictionary<string, string> reps = [];
+        foreach (var rule in rules.SplitAny(["\r\n", "\n"])) {
+            var (l, r) = rule.Split(" => ");
+            reps.Add(Reverse(r.ToString()), Reverse(l.ToString()));
+        }
+
+        int count = 0;
+        var reExpr = string.Join('|', reps.Keys);
+        var re = new Regex(reExpr, RegexOptions.Compiled);
+        while (molecule != "e") {
+            molecule = re.Replace(molecule, Replacement, 1);
+            count += 1;
+        }
+        return count;
+
+        string Replacement(Match match) {
+            return reps[match.Value];
+        }
+    }
+}
