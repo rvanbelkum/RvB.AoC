@@ -40,3 +40,5 @@ Day20-Part 1	831600
 Day20-Part 2	884520
 Day21-Part 1	78
 Day21-Part 2	148
+Day22-Part 1	1269
+Day22-Part 2	1309
