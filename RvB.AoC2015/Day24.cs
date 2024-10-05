@@ -2,17 +2,16 @@ namespace RvB.AoC2015;
 
 public class Day24 : AoCDay {
     private IEnumerable<List<int>> EnumerateSubsets(bool[,] dp, int[] set, int i, int sum, List<int> p) {
-        if (i == 0 && sum != 0 && dp[0, sum]) {
+        if (i == 0 && sum == set[i]) {
             p.Add(set[i]);
             yield return p;
-            p.Clear();
+            p.Remove(set[i]);
         } else if (i == 0 && sum == 0) {
             yield return p;
-            p.Clear();
         } else {
             // If given sum can be achieved after ignoring current element.
             if (dp[i - 1, sum]) {
-                foreach (var ss in EnumerateSubsets(dp, set, i - 1, sum, [.. p])) {
+                foreach (var ss in EnumerateSubsets(dp, set, i - 1, sum, p)) {
                     yield return ss;
                 }
             }
@@ -22,6 +21,7 @@ public class Day24 : AoCDay {
                 foreach (var ss in EnumerateSubsets(dp, set, i - 1, sum - set[i], p)) {
                     yield return ss;
                 }
+                p.Remove(set[i]);
             }
         }
     }
@@ -48,7 +48,7 @@ public class Day24 : AoCDay {
                 dp[i, j] = (set[i] <= j) ? (dp[i - 1, j] || dp[i - 1, j - set[i]]) : dp[i - 1, j];
             }
         }
-        if (dp[n - 1, sum] == false) {
+        if (!dp[n - 1, sum]) {
             throw new Exception($"There are no subsets with sum {sum}.");
         }
 
