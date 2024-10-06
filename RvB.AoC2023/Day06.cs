@@ -10,30 +10,25 @@ public class Day06 : AoCDay {
         return result;
     }
 
-    static List<(int Time, int Dist)> s_testSet = [(7, 9), (15, 40), (30, 200)];
-    static List<(int Time, int Dist)> s_mySet = [(40, 277), (82, 1338), (91, 1349), (66, 1063)];
-
     public override object Part1(PuzzleInput input) {
+        var (time, dist) = input.GetLinesAsSpans();
+        time.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int t1, out int t2, out int t3, out int t4);
+        dist.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int d1, out int d2, out int d3, out int d4);
+
+        List<(int Time, int Dist)> set = [(t1, d1), (t2, d2), (t3, d3), (t4, d4)];
+
         long result = 1;
-
-        var set = s_mySet;
-
         foreach (var s in set) {
             var count = GetWinCount(s.Time, s.Dist);
             result *= count;
         }
-
         return result;
     }
 
-    //static (long Time, long Dist) s_testRace = (71530, 940200);
-    static (long Time, long Dist) s_myRace = (40829166, 277133813491063);
-
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
-        var race = s_myRace;
-        result = GetWinCount(race.Time, race.Dist);
-        return result;
+        var (time, dist) = input.GetLinesAsSpans();
+        var (t1, t2, t3, t4) = time.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1);
+        var (d1, d2, d3, d4) = dist.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1);
+        return GetWinCount(long.Parse($"{t1}{t2}{t3}{t4}"), long.Parse($"{d1}{d2}{d3}{d4}"));
     }
 }
