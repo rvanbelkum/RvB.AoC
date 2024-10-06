@@ -1,8 +1,5 @@
 ﻿namespace RvB.AoC2023;
 
-using RvB.Graphs;
-using GridCell = (char Value, GridPos Pos);
-
 public class Day10 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;

@@ -1,8 +1,6 @@
-namespace RvB.AoC2023;
-
-using System.Collections.Generic;
-using System.Diagnostics;
 using Point = (int X, int Y, int Z);
+
+namespace RvB.AoC2023;
 
 public class Day22 : AoCDay {
     class Block {

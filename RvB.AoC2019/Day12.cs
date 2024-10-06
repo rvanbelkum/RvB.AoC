@@ -1,5 +1,3 @@
-using RvB.Collections;
-
 namespace RvB.AoC2019;
 
 using Position = Point3D<int>;

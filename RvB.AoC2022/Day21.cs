@@ -1,7 +1,3 @@
-using System.Diagnostics;
-using System.Reflection.Metadata;
-using System.Runtime.Intrinsics;
-
 namespace RvB.AoC2022;
 
 public class Day21 : AoCDay {

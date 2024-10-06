@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 namespace RvB.AoC2023;
 
 public class Day20 : AoCDay {

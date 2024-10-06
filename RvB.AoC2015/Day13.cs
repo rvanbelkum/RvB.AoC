@@ -1,9 +1,7 @@
-using RvB.Collections;
-
 namespace RvB.AoC2015;
 
 public class Day13 : AoCDay {
-    private int MaximizeHappiness(PuzzleInput input, int personCount) {
+    private static int MaximizeHappiness(PuzzleInput input, int personCount) {
         Dictionary<string, int> personId = [];
         var happinessMap = new int[personCount, personCount];
         foreach (var item in input.GetLinesAsSpans()) {

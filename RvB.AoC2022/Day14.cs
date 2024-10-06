@@ -1,5 +1,3 @@
-using System.Net.Http.Headers;
-
 namespace RvB.AoC2022;
 
 public class Day14 : AoCDay {

@@ -2,6 +2,7 @@ using RvB.Numerics;
 using Vec = (long X, long Y, long Z);
 
 namespace RvB.AoC2023;
+
 public class Day24 : AoCDay {
     static bool GetIntersectionXY(Vec pos0, Vec vel0, Vec pos1, Vec vel1, out (double, double) intersection) {
         var den = vel1.Y * vel0.X - vel0.Y * vel1.X;

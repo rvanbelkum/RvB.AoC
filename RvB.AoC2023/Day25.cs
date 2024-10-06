@@ -1,5 +1,3 @@
-using RvB.Graphs;
-
 namespace RvB.AoC2023;
 
 public class Day25 : AoCDay {

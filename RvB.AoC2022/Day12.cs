@@ -1,5 +1,3 @@
-using System.Data.Common;
-
 namespace RvB.AoC2022;
 
 public class Day12 : AoCDay {

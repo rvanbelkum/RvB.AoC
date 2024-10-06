@@ -3,7 +3,6 @@ namespace RvB.AoC2015;
 public class Day23 : AoCDay {
     private void Run(string[][] program, Dictionary<char, long> registers) {
         long line = 0;
-        var result = 0;
         while ((uint)line < (uint)program.Length) {
             var parts = program[line];
             switch (parts[0]) {

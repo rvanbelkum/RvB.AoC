@@ -1,4 +1,3 @@
-
 namespace RvB.AoC2019;
 
 public class Day21 : AoCDay {

@@ -1,7 +1,3 @@
-using Microsoft.Win32;
-using RvB;
-using System.Collections.Generic;
-
 namespace RvB.AoC2021;
 
 public class Day24 : AoCDay {

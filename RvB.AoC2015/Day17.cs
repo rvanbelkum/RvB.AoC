@@ -1,5 +1,3 @@
-using RvB.Collections;
-
 namespace RvB.AoC2015;
 
 public class Day17 : AoCDay {

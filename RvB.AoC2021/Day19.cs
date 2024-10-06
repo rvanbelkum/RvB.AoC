@@ -1,6 +1,4 @@
-﻿using RvB.Collections;
-
-namespace RvB.AoC2021;
+﻿namespace RvB.AoC2021;
 
 public class Day19 : AoCDay {
     const int MIN_MATCHES = 12;

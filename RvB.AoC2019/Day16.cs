@@ -1,5 +1,3 @@
-using System;
-
 namespace RvB.AoC2019;
 
 static class Ext {

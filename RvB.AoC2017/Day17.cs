@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using System.Xml.Linq;
-
 namespace RvB.AoC2017;
 
 public class Day17 : AoCDay {

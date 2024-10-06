@@ -1,7 +1,4 @@
-﻿using RvB.Grids;
-using System.Drawing;
-
-namespace RvB.AoC2018;
+﻿namespace RvB.AoC2018;
 
 class Day11 : AoCDay {
     const int GRIDSERIAL = 3031;

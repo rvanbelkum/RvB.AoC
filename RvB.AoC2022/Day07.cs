@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace RvB.AoC2022;
 
 class Folder {

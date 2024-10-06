@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-
-namespace RvB.AoC2018;
+﻿namespace RvB.AoC2018;
 
 class Day12 : AoCDay {
     class Rule {

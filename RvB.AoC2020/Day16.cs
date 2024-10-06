@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 
 namespace AoC_2020;
+
 class Day16 : AoCDay {
     class FieldType {
         public string name;

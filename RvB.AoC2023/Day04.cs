@@ -1,5 +1,3 @@
-using RvB.AoC.Shared;
-
 namespace RvB.AoC2023;
 
 public class Day04 : AoCDay {

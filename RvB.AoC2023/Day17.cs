@@ -1,7 +1,6 @@
-namespace RvB.AoC2023;
+using GridPosEx = ((int Col, int Row) Pos, (int Dx, int Dy) Direction, int Streak);
 
-using RvB.Graphs;
-using GridPosEx = (GridPos Pos, (int Dx, int Dy) Direction, int Streak);
+namespace RvB.AoC2023;
 
 public class Day17 : AoCDay {
     public override object Part1(PuzzleInput input) {
