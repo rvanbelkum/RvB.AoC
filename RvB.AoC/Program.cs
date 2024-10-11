@@ -22,7 +22,7 @@ internal class Program {
         Display($"Finished in {stopWatch.ElapsedMilliseconds}ms\r\n", ConsoleColor.Green);
     }
 
-    private static void HandleResult(object? result, int year, string day, string part, string assetsPath) {
+    private static void HandleResult(object? result, string day, string part, string assetsPath) {
         if (result is not null) {
             var filename = Path.Combine(assetsPath, "Results.txt");
             Dictionary<string, string> results = [];
@@ -74,9 +74,9 @@ internal class Program {
             }
             Display($"{year} - {dayClass.Name}");
             (var result1, part1) = @base.DoPart1(dayClass.Name, input);
-            HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath);
+            HandleResult(result1, dayClass.Name, "Part 1", assetsPath);
             (var result2, part2) = @base.DoPart2(dayClass.Name, input);
-            HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath);
+            HandleResult(result2, dayClass.Name, "Part 2", assetsPath);
         }
         return (part1, part2);
     }
@@ -99,6 +99,23 @@ internal class Program {
     }
 
     static void Main(string[] args) {
+
+        var s = "1,2,3,,4, 80,";
+        var e = new SpanSplitEnumerableV2(s.AsSpan(), ",", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var arr = e.AsArray();
+        var x = arr[2];
+        var y = arr[1];
+
+        var z = "abcdef".AsSpan();
+        Range r = new Range(1, 4);
+        z = z[r];
+
+        foreach (var ss in e) {
+            Console.WriteLine(ss.ToString());
+        }
+        Console.ReadLine();
+        return;
+
         var options = new ParserOptions() { HandleDefaultOptions = true, HandleErrors = true };
         var cmdLineParser = new Parser<CmdLine>(args, options);
         if (cmdLineParser.HasErrors) {
@@ -118,7 +135,7 @@ internal class Program {
             var assembly = Assembly.Load($"RvB.AoC{year}");
             var dayClasses = assembly.GetTypes()
                 .Where(t => t.Name.Length >= 5 && t.Name.StartsWith("Day"))
-                .OrderBy(t => int.Parse(t.Name.AsSpan().Slice(3)));
+                .OrderBy(t => int.Parse(t.Name.AsSpan()[3..]));
 
             if (parsedArgs.AllDays) {
                 dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d))));
@@ -138,8 +155,8 @@ internal class Program {
             Console.WriteLine();
             Console.WriteLine($"|  Year  | Day  |  Part1  |  Part2  |");
             Console.WriteLine($"|-----------------------------------|");
-            foreach (var timing in timings) {
-                Console.WriteLine($"|  {timing.Year}  |  {timing.Day[3..]}  | {timing.Time.Part1,7:n0} | {timing.Time.Part2,7:n0} |");
+            foreach (var (year, day, time) in timings) {
+                Console.WriteLine($"|  {year}  |  {day[3..]}  | {time.Part1,7:n0} | {time.Part2,7:n0} |");
             }
             Console.WriteLine($"|-----------------------------------|");
             Console.WriteLine();
