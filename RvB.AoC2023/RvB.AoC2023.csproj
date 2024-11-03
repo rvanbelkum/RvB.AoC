@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
@@ -18,11 +18,11 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\RvB.Common\RvB.Collections\RvB.Collections.csproj" />
-        <ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
-        <ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
-        <ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
-        <ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
-        <ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
-  </ItemGroup>
+		<ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
+		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+	</ItemGroup>
 
 </Project>

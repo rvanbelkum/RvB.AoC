@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<None Update="Assets\*.txt">
