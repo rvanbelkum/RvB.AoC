@@ -4,7 +4,7 @@ namespace RvB.AoC2019;
 
 public class Day11 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         var (x, y) = (0, 0);
         var (dx, dy) = (0, -1);
@@ -39,7 +39,7 @@ public class Day11 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         (int X, int Y) position = (0, 0);
         var (dx, dy) = (0, -1);

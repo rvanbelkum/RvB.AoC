@@ -177,7 +177,9 @@ public class Day17 : AoCDay {
         long areaSize = 203;//25;
         long maxN = 1_000_000_000_000;
         int[] diffs = new[] { 11, 7, 8, 9, 6, 6, 6 };
-        diffs = File.ReadAllLines(@"Assets2022\Day17Pattern.txt").Select(l => int.Parse(l)).ToArray();
+
+        var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC2022\Assets\");
+        diffs = File.ReadAllLines(Path.Combine(assetsPath, "Day17Pattern.txt")).Select(l => int.Parse(l)).ToArray();
         int diffIndex = 0;
 
         long diffSum = diffs.Sum();

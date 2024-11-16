@@ -56,9 +56,9 @@ class Day19 : AoCDay {
         List<Instruction> instructions = [];
         var enumerator = input.GetLinesAsSpans();
         _ = enumerator.TryTake(out var firstLine);
-        var idxReg = int.Parse(firstLine.Split(" ").Skip(1).First());
+        var idxReg = int.Parse(firstLine.SplitSpan(" ").Skip(1).First());
         foreach (var line in enumerator) {
-            var (opcode, a, b, c) = line.Split(" ");
+            var (opcode, a, b, c) = line.SplitSpan(" ");
             instructions.Add(new(
                 Enum.Parse<OpCode>(opcode),
                 int.Parse(a),

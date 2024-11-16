@@ -5,11 +5,11 @@ public class Day07 : AoCDay {
         Dictionary<string, HashSet<string>> supportedBy = [];
         HashSet<string> supporting = [];
         foreach (var line in input.GetLinesAsSpans()) {
-            var (first, rest) = line.Split(" -> ");
-            var (firstName, _) = line.Split(" ");
+            var (first, rest) = line.SplitSpan(" -> ");
+            var (firstName, _) = line.SplitSpan(" ");
             var strFirstName = firstName.ToString();
             supporting.Add(strFirstName);
-            foreach (var p in rest.Split(", ")) {
+            foreach (var p in rest.SplitSpan(", ")) {
                 var pStr = p.ToString();
                 supportedBy.AddOrUpdate(pStr, strFirstName);
             }
@@ -48,15 +48,18 @@ public class Day07 : AoCDay {
         Dictionary<string, (int, HashSet<string>)> supporting = [];
         HashSet<string> supported = [];
         foreach (var line in input.GetLinesAsSpans()) {
-            var (first, rest) = line.Split(" -> ");
-            var (firstName, weight) = line.Split(" ");
+            var (firstName, weight) = line.SplitSpan(" ");
             var strFirstName = firstName.ToString();
             var iWeight = int.Parse(weight[1..^1]);
             HashSet<string> programs = [];
-            foreach (var p in rest.Split(", ")) {
-                var pStr = p.ToString();
-                programs.Add(pStr);
-                supported.Add(pStr);
+
+            var parts = line.SplitSpan(" -> ").ToArray();
+            if (parts.Length > 1) {
+                foreach (var p in parts[1].AsSpan().SplitSpan(", ")) {
+                    var pStr = p.ToString();
+                    programs.Add(pStr);
+                    supported.Add(pStr);
+                }
             }
             supporting.Add(strFirstName, (iWeight, programs));
         }

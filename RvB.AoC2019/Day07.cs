@@ -4,7 +4,7 @@ namespace RvB.AoC2019;
 
 public class Day07 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         long maxSignal = int.MinValue;
         foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([0, 1, 2, 3, 4], 5)) {
@@ -30,7 +30,7 @@ public class Day07 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         long maxSignal = int.MinValue;
         foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([5, 6, 7, 8, 9], 5)) {

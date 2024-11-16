@@ -16,7 +16,7 @@ public class Day24 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Dictionary<int, List<(int L, int R)>> map = [];
         foreach (var part in input.GetLinesAsSpans()) {
-            var (l, r) = part.Split('/').ToNumberArray<int>();
+            var (l, r) = part.SplitSpan('/').ToNumberArray<int>();
 
             if (map.TryGetValue(l, out var w)) {
                 w.Add((l, r));
@@ -57,7 +57,7 @@ public class Day24 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         Dictionary<int, List<(int L, int R)>> map = [];
         foreach (var part in input.GetLinesAsSpans()) {
-            var (l, r) = part.Split('/').ToNumberArray<int>();
+            var (l, r) = part.SplitSpan('/').ToNumberArray<int>();
 
             if (map.TryGetValue(l, out var w)) {
                 w.Add((l, r));

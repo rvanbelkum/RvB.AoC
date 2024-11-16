@@ -136,9 +136,9 @@ class Day23 : AoCDay {
         NanoBot? maxRadiusBot = null;
         List<NanoBot> bots = [];
         foreach (var botLine in input.GetLinesAsSpans()) {
-            var (posText, radiusText) = botLine.Split(">, r=");
+            var (posText, radiusText) = botLine.SplitSpan(">, r=");
             posText = posText[5..];
-            var coord = posText.Split(",").ToNumberArray<int>();
+            var coord = posText.SplitSpan(",").ToNumberArray<int>();
             var radius = int.Parse(radiusText);
             var bot = new NanoBot(new(coord[0], coord[1], coord[2]), radius);
             if (maxRadiusBot is null || radius > maxRadiusBot.Radius) {
@@ -157,9 +157,9 @@ class Day23 : AoCDay {
         Point3D<int> minBBox = new(int.MaxValue);
         Point3D<int> maxBBox = new(int.MinValue);
         foreach (var botLine in input.GetLinesAsSpans()) {
-            var (posText, radiusText) = botLine.Split(">, r=");
+            var (posText, radiusText) = botLine.SplitSpan(">, r=");
             posText = posText[5..];
-            var coord = posText.Split(",").ToNumberArray<int>();
+            var coord = posText.SplitSpan(",").ToNumberArray<int>();
             var radius = int.Parse(radiusText);
             var box = new NanoBot(new((coord[0], coord[1], coord[2])), radius);
             bots.Add(box);

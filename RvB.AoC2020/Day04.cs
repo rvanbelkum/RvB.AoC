@@ -16,8 +16,8 @@ class Day04 : AoCDay {
         int valid = 0;
         foreach (var section in input.GetSectionsAsSpans()) {
             int fieldBits = 0;
-            foreach (var part in section.SplitAny(["\r\n", "\n", " "])) {
-                var (field, value) = part.Split(":");
+            foreach (var part in section.SplitAnySpan(["\r\n", "\n", " "])) {
+                var (field, value) = part.SplitSpan(":");
                 var bit = Enum.Parse<Fields>(field, true);
                 switch (bit) {
                     case Fields.byr:
@@ -57,8 +57,8 @@ class Day04 : AoCDay {
         int valid = 0;
         foreach (var section in input.GetSectionsAsSpans()) {
             int fieldBits = 0;
-            foreach (var part in section.SplitAny(["\r\n", "\n", " "])) {
-                var (field, value) = part.Split(":");
+            foreach (var part in section.SplitAnySpan(["\r\n", "\n", " "])) {
+                var (field, value) = part.SplitSpan(":");
                 var bit = Enum.Parse<Fields>(field);
                 switch (bit) {
                     case Fields.byr: {

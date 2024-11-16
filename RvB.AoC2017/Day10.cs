@@ -4,7 +4,7 @@ public class Day10 : AoCDay {
     const int SIZE = 256;
 
     public override object? Part1(PuzzleInput input) {
-        var lengths = input.Text.AsSpan().Split(",").ToNumberArray<int>();
+        var lengths = input.Text.AsSpan().SplitSpan(",").ToNumberArray<int>();
 
         var marks = Enumerable.Range(0, SIZE).ToArray();
         var skipSize = 0;

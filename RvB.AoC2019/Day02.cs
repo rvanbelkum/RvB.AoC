@@ -2,7 +2,7 @@ namespace RvB.AoC2019;
 
 public class Day02 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var intcode = input.AsSpan().Split(",").ToNumberArray<long>();
+        var intcode = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         intcode[1] = 12;
         intcode[2] = 2;
@@ -14,7 +14,7 @@ public class Day02 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var intcode = input.AsSpan().Split(",").ToNumberArray<long>();
+        var intcode = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         var result = -1;
         for (int noun = 0; noun < 99; noun++) {

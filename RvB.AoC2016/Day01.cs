@@ -6,7 +6,7 @@ public class Day01 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Pos position = (0, 0);
         Pos direction = (0, -1);
-        foreach (var step in input.AsSpan().Split(", ")) {
+        foreach (var step in input.AsSpan().SplitSpan(", ")) {
             if (step[0] == 'R') {
                 direction = direction.TurnRight();
             } else {
@@ -22,7 +22,7 @@ public class Day01 : AoCDay {
         Pos position = (0, 0);
         Pos direction = (0, -1);
         HashSet<Pos> visited = [position];
-        foreach (var step in input.AsSpan().Split(", ")) {
+        foreach (var step in input.AsSpan().SplitSpan(", ")) {
             if (step[0] == 'R') {
                 direction = direction.TurnRight();
             } else {

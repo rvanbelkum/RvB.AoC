@@ -19,7 +19,7 @@ public class Day25 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         //string[] forbiddenItems = ["molten lava", "infinite loop", "photons", "giant electromagnet", "escape pod"];
         string[] allPossibleItemsToTake = ["easter egg", "manifold", "hologram", "weather machine", "antenna", "astrolabe", "fuel cell", "space law space brochure"];

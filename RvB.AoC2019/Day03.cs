@@ -7,7 +7,7 @@ public class Day03 : AoCDay {
     private List<(int X, int Y)> GetLineSegments(ReadOnlySpan<char> line) {
         var (x, y) = (0, 0);
         List<(int X, int Y)> lineSegments = [(x, y)];
-        foreach (var step in line.Split(",")) {
+        foreach (var step in line.SplitSpan(",")) {
             var delta = int.Parse(step.Slice(1));
             (x, y) = step[0] switch {
                 'U' => (x, y - delta),

@@ -4,7 +4,7 @@ class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         List<List<int>> decks = [];
         foreach (var section in input.GetSectionsAsSpans()) {
-            decks.Add(section.SplitAny(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
+            decks.Add(section.SplitAnySpan(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;
@@ -49,7 +49,7 @@ class Day22 : AoCDay {
     public override object Part2(PuzzleInput input) {
         List<List<int>> decks = [];
         foreach (var section in input.GetSectionsAsSpans()) {
-            decks.Add(section.SplitAny(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
+            decks.Add(section.SplitAnySpan(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;

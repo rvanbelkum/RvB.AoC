@@ -4,13 +4,13 @@ public class Day25 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var sections = input.GetSectionsAsSpans();
         sections.TryTake(out var prolog);
-        var (stateLine, stepLine) = prolog.SplitAny(["\r\n", "\n"]);
+        var (stateLine, stepLine) = prolog.SplitAnySpan(["\r\n", "\n"]);
         var currState = stateLine[^2];
-        stepLine.Split(' ').Reverse().Skip(1).TryTake<int>(out var stepCount);
+        stepLine.SplitSpan(' ').Reverse().Skip(1).TryTake<int>(out var stepCount);
 
         Dictionary<char, (int Value, int Move, char NextState)[]> states = [];
         foreach (var section in sections) {
-            var lines = section.SplitAny(["\r\n", "\n"]);
+            var lines = section.SplitAnySpan(["\r\n", "\n"]);
             lines.TryTake(out var line);
             var stateName = line[^2];
             var conditions = new (int Value, int Move, char NextState)[2];
@@ -21,7 +21,7 @@ public class Day25 : AoCDay {
             conditions[ifValue] = (newValue, move, nextState);
             states.Add(stateName, conditions);
 
-            (int, int, int, char) GetCondition(ref SpanSplitEnumerable lines) {
+            (int, int, int, char) GetCondition(ref SpanSplitEnumerable9 lines) {
                 lines.TryTake(out var line);
                 var ifValue = line[^2] - '0';
                 lines.TryTake(out line);

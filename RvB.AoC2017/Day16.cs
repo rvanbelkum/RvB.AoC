@@ -3,7 +3,7 @@ namespace RvB.AoC2017;
 public class Day16 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var programs = Enumerable.Range(0, 16).Select(r => (char)('a' + r)).ToArray();
-        foreach (var move in input.AsSpan().Split(',')) {
+        foreach (var move in input.AsSpan().SplitSpan(',')) {
             switch (move[0]) {
                 case 's': {
                         var size = int.Parse(move.Slice(1));
@@ -11,7 +11,7 @@ public class Day16 : AoCDay {
                         break;
                     }
                 case 'x': {
-                        var (p1, p2) = move.Slice(1).Split('/');
+                        var (p1, p2) = move.Slice(1).SplitSpan('/');
                         var (ip1, ip2) = (int.Parse(p1), int.Parse(p2));
                         (programs[ip1], programs[ip2]) = (programs[ip2], programs[ip1]);
                         break;
@@ -29,7 +29,7 @@ public class Day16 : AoCDay {
     }
 
     private char[] OneRound(ReadOnlySpan<char> input, char[] programs) {
-        foreach (var move in input.Split(',')) {
+        foreach (var move in input.SplitSpan(',')) {
             switch (move[0]) {
                 case 's': {
                         var size = int.Parse(move.Slice(1));
@@ -37,7 +37,7 @@ public class Day16 : AoCDay {
                         break;
                     }
                 case 'x': {
-                        var (p1, p2) = move.Slice(1).Split('/');
+                        var (p1, p2) = move.Slice(1).SplitSpan('/');
                         var (ip1, ip2) = (int.Parse(p1), int.Parse(p2));
                         (programs[ip1], programs[ip2]) = (programs[ip2], programs[ip1]);
                         break;

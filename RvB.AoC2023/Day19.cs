@@ -136,18 +136,18 @@ public class Day19 : AoCDay {
         }
     }
 
-    static Dictionary<string, Rule> ParseRules(SpanSplitEnumerable lines) {
+    static Dictionary<string, Rule> ParseRules(SpanSplitEnumerable9 lines) {
         //Example: px{a<2006:qkq,m>2090:A,rfg}
         var rules = new Dictionary<string, Rule>();
         foreach (var ruleString in lines) {
             //var matches = regex.Matches(rule);
-            var (name, ruleDef) = ruleString.Split("{");
-            var ruleParts = ruleDef[..^1].Split(",");
+            var (name, ruleDef) = ruleString.SplitSpan("{");
+            var ruleParts = ruleDef[..^1].SplitSpan(",");
             var conditions = new List<Condition>();
             foreach (var rulePart in ruleParts.SkipLast(1)) {
-                var (p0, p1) = rulePart.Split(":");
+                var (p0, p1) = rulePart.SplitSpan(":");
                 char op = p0.Contains('<') ? '<' : '>';
-                var (q0, q1) = p0.SplitAny(["<", ">"]);
+                var (q0, q1) = p0.SplitAnySpan(["<", ">"]);
                 var condition = new Condition(
                     Enum.Parse<Cat>(q0),
                     op,
@@ -169,16 +169,16 @@ public class Day19 : AoCDay {
         long result = 0;
 
         var (part0, part1) = input.GetSectionsAsSpans();
-        var rules = ParseRules(part0.Split("\r\n"));
+        var rules = ParseRules(part0.SplitSpan("\r\n"));
         var startRule = rules["in"];
 
-        foreach (var ruleString in part1.Split("\r\n")) {
+        foreach (var ruleString in part1.SplitSpan("\r\n")) {
             //{x=787,m=2655,a=1222,s=2876}
             int[] vals = new int[4];
             int i = 0;
-            foreach (var v in ruleString[1..^1].Split(",")) {
+            foreach (var v in ruleString[1..^1].SplitSpan(",")) {
                 //.Select(r => r.Split('='))
-                var (_, v1) = v.Split("=");
+                var (_, v1) = v.SplitSpan("=");
                 vals[i++] = int.Parse(v1);
             }
             var rule = startRule;
@@ -217,7 +217,7 @@ public class Day19 : AoCDay {
     public override object Part2(PuzzleInput input) {
 
         var (part0, part1) = input.GetSectionsAsSpans();
-        var rules = ParseRules(part0.Split("\r\n"));
+        var rules = ParseRules(part0.SplitSpan("\r\n"));
 
         var rangeValues = new RangeValues();
 

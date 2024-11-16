@@ -24,7 +24,7 @@ public class Day09 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLinesAsSpans()) {
-            var vals = line.Split(" ").ToNumberArray<int>();
+            var vals = line.SplitSpan(" ").ToNumberArray<int>();
             result += Extrapolate(vals);
         }
 
@@ -56,7 +56,7 @@ public class Day09 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLinesAsSpans()) {
-            var vals = line.Split(" ").ToNumberArray<int>();
+            var vals = line.SplitSpan(" ").ToNumberArray<int>();
             result += ExtrapolateLeft(vals);
         }
 

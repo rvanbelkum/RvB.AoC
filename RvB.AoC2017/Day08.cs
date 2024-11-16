@@ -5,9 +5,9 @@ public class Day08 : AoCDay {
         Dictionary<string, int> registers = [];
         maxValue = 0;
         foreach (var line in input.GetLinesAsSpans()) {
-            var (action, condition) = line.Split(" if ");
-            var (register, operation, adjustValue) = action.Split(" ");
-            var (condRegister, binaryOperator, compareValue) = condition.Split(" ");
+            var (action, condition) = line.SplitSpan(" if ");
+            var (register, operation, adjustValue) = action.SplitSpan(" ");
+            var (condRegister, binaryOperator, compareValue) = condition.SplitSpan(" ");
             int registerValue = 0;
             var registerName = register.ToString();
             registers.TryGetValue(registerName, out registerValue);

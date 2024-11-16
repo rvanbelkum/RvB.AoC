@@ -82,8 +82,8 @@ public class Day19 : AoCDay {
 
         foreach (var scannerSection in input.GetSectionsAsSpans()) {
             List<Point3D<int>> beacons = [];
-            foreach (var position in scannerSection.SplitAny(["\r\n", "\n"]).Skip(1)) {
-                var coord = position.Split(",").ToNumberArray<int>();
+            foreach (var position in scannerSection.SplitAnySpan(["\r\n", "\n"]).Skip(1)) {
+                var coord = position.SplitSpan(",").ToNumberArray<int>();
                 beacons.Add(new(coord[0], coord[1], coord[2]));
             }
             var scanner = new Scanner(beacons);

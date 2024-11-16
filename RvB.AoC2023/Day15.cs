@@ -15,7 +15,7 @@ public class Day15 : AoCDay {
         long result = 0;
 
         var instructions = input.AsSpan();
-        foreach (var instruction in instructions.Split(",")) {
+        foreach (var instruction in instructions.SplitSpan(",")) {
             result += Hash(instruction);
         }
         return result;
@@ -36,8 +36,8 @@ public class Day15 : AoCDay {
         }
 
         var instructions = input.AsSpan();
-        foreach (var instruction in instructions.Split(",")) {
-            var (lbl, value) = instruction.SplitAny(["=", "-"]);
+        foreach (var instruction in instructions.SplitSpan(",")) {
+            var (lbl, value) = instruction.SplitAnySpan(["=", "-"]);
             var label = lbl.ToString();
             var box = Hash(label);
             if (value.Length == 0) {

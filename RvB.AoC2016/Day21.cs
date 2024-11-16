@@ -59,7 +59,7 @@ public class Day21 : AoCDay {
         var password = "abcdefgh".ToCharArray().AsSpan();
 
         foreach (var instruction in input.GetLinesAsSpans()) {
-            var enumerable = instruction.Split(' ');
+            var enumerable = instruction.SplitSpan(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {
                 enumerable.TryTake(out var which);
@@ -111,7 +111,7 @@ public class Day21 : AoCDay {
         int[] basedRotations = [-1, -1, -6, -2, -7, -3, 0, -4];
 
         foreach (var instruction in input.GetLinesAsSpans().Reverse()) {
-            var enumerable = instruction.Split(' ');
+            var enumerable = instruction.SplitSpan(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {
                 enumerable.TryTake(out var which);

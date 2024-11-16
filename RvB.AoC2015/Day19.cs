@@ -12,8 +12,8 @@ public class Day19 : AoCDay {
         var molecule = mol.ToString();
 
         HashSet<string> mutations = [];
-        foreach (var rule in rules.SplitAny(["\r\n", "\n"])) {
-            var (l, r) = rule.Split(" => ");
+        foreach (var rule in rules.SplitAnySpan(["\r\n", "\n"])) {
+            var (l, r) = rule.SplitSpan(" => ");
             var i = mol.IndexOf(l);
             while (i != -1 && i < mol.Length) {
                 var j = mol.Slice(i).IndexOf(l);
@@ -34,8 +34,8 @@ public class Day19 : AoCDay {
         var molecule = Reverse(mol.ToString());
 
         Dictionary<string, string> reps = [];
-        foreach (var rule in rules.SplitAny(["\r\n", "\n"])) {
-            var (l, r) = rule.Split(" => ");
+        foreach (var rule in rules.SplitAnySpan(["\r\n", "\n"])) {
+            var (l, r) = rule.SplitSpan(" => ");
             reps.Add(Reverse(r.ToString()), Reverse(l.ToString()));
         }
 

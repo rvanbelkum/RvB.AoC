@@ -6,7 +6,7 @@ using Position = (int X, int Y);
 
 public class Day13 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         var seq = 0;
         var (x, y) = (0L, 0L);
@@ -31,7 +31,7 @@ public class Day13 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         var seq = 0;
         var (cursorLeft, cursorTop) = (Console.CursorLeft, Console.CursorTop);

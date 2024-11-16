@@ -55,8 +55,8 @@ public class Day14 : AoCDay {
         //9 VMDT, 5 CZNMG, 3 CPXDX, 1 MVGN, 8 VSMTK, 2 SGRXC, 1 MNBK, 8 LGWM => 7 GXSD
         Dictionary<string, MaterialOutputRule> materials = [];
         foreach (var line in input.GetLinesAsSpans()) {
-            var (matInputs, matOutput) = line.Split(" => ");
-            var (outputQuantity, matOutputName) = matOutput.Split(" ");
+            var (matInputs, matOutput) = line.SplitSpan(" => ");
+            var (outputQuantity, matOutputName) = matOutput.SplitSpan(" ");
             var outputName = matOutputName.ToString();
             if (!materials.TryGetValue(outputName, out var outputMaterial)) {
                 outputMaterial = new(outputName, int.Parse(outputQuantity));
@@ -64,8 +64,8 @@ public class Day14 : AoCDay {
             } else {
                 outputMaterial.Quantity = int.Parse(outputQuantity);
             }
-            foreach (var matInput in matInputs.Split(", ")) {
-                var (inputQuantity, matInputName) = matInput.Split(" ");
+            foreach (var matInput in matInputs.SplitSpan(", ")) {
+                var (inputQuantity, matInputName) = matInput.SplitSpan(" ");
                 var inputName = matInputName.ToString();
                 if (!materials.TryGetValue(inputName, out var inputMaterial)) {
                     inputMaterial = new(inputName);

@@ -2,7 +2,7 @@ namespace RvB.AoC2015;
 
 public class Day25 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var (c, _, r) = input.AsSpan().Split(' ').Reverse();
+        var (c, _, r) = input.AsSpan().SplitSpan(' ').Reverse();
         var col = int.Parse(c[..^1]);
         var row = int.Parse(r[..^1]);
 

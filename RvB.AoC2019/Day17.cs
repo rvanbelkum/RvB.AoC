@@ -52,7 +52,7 @@ public class Day17 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
         var (pathLocations, _, _) = ScanImage(code);
 
         HashSet<Location> crossings = [];
@@ -145,7 +145,7 @@ public class Day17 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().Split(",").ToNumberArray<long>();
+        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
 
         var (pathLocations, robotLocation, robotDirection) = ScanImage(code);
         //Display(pathLocations, robotLocation, robotDirection);

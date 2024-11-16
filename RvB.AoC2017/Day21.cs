@@ -4,7 +4,7 @@ public class Day21 : AoCDay {
     private Grid<char> Iterate(int n, PuzzleInput input) {
         Dictionary<Grid<char>, Grid<char>> map = [];
         foreach (var line in input.GetLinesAsSpans()) {
-            var (left, right) = line.Split(" => ");
+            var (left, right) = line.SplitSpan(" => ");
             var replacement = GridFactory.CreateCharGrid(right, ["/"]);
             var source = GridFactory.CreateCharGrid(left, ["/"]);
             for (var i = 0; i < 4; i += 1) {

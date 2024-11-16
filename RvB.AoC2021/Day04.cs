@@ -45,7 +45,7 @@ public class Day04 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var parts = input.Text.Split(new string[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.None);
+        var parts = input.Text.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.None);
         var draw = parts[0].Split(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
         for (int b = 1; b < parts.Length; ++b) {
@@ -63,7 +63,7 @@ public class Day04 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var parts = input.Text.Split(new string[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.None);
+        var parts = input.Text.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.None);
         var draw = parts[0].Split(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
         for (int b = 1; b < parts.Length; ++b) {

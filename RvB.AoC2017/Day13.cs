@@ -5,7 +5,7 @@ public class Day13 : AoCDay {
         Dictionary<int, int> scanners = [];
         var maxDepth = 0;
         foreach (var item in input.GetLinesAsSpans()) {
-            var (depth, range) = item.Split(": ");
+            var (depth, range) = item.SplitSpan(": ");
             maxDepth = int.Parse(depth);
             scanners.Add(maxDepth, int.Parse(range));
         }
@@ -26,7 +26,7 @@ public class Day13 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         Dictionary<int, int> scanners = [];
         foreach (var item in input.GetLinesAsSpans()) {
-            var (depth, range) = item.Split(": ");
+            var (depth, range) = item.SplitSpan(": ");
             scanners.Add(int.Parse(depth), 2 * (int.Parse(range) - 1));
         }
 

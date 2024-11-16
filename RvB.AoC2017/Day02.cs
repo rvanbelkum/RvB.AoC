@@ -6,7 +6,7 @@ public class Day02 : AoCDay {
         foreach (var row in input.GetLinesAsSpans()) {
             var min = int.MaxValue;
             var max = int.MinValue;
-            foreach (var cell in row.Split("\t")) {
+            foreach (var cell in row.SplitSpan("\t")) {
                 var value = int.Parse(cell);
                 min = Math.Min(min, value);
                 max = Math.Max(max, value);
@@ -19,7 +19,7 @@ public class Day02 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var checksum = 0;
         foreach (var row in input.GetLinesAsSpans()) {
-            var cells = row.Split("\t").ToNumberArray<int>();
+            var cells = row.SplitSpan("\t").ToNumberArray<int>();
             for (var c1 = 0; c1 < cells.Length; c1++) {
                 var d = GetDivisor(c1);
                 if (d > 0) {
