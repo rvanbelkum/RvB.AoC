@@ -99,23 +99,6 @@ internal class Program {
     }
 
     static void Main(string[] args) {
-
-        var s = "1,2,3,,4, 80,";
-        var e = new SpanSplitEnumerableV2(s.AsSpan(), ",", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        var arr = e.AsArray();
-        var x = arr[2];
-        var y = arr[1];
-
-        var z = "abcdef".AsSpan();
-        Range r = new Range(1, 4);
-        z = z[r];
-
-        foreach (var ss in e) {
-            Console.WriteLine(ss.ToString());
-        }
-        Console.ReadLine();
-        return;
-
         var options = new ParserOptions() { HandleDefaultOptions = true, HandleErrors = true };
         var cmdLineParser = new Parser<CmdLine>(args, options);
         if (cmdLineParser.HasErrors) {
