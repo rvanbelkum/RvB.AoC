@@ -1,12 +1,20 @@
 namespace RvB.AoC2022;
 
 public class Day12 : AoCDay {
-    struct Pos { 
-        public int X; 
+    struct Pos {
+        public int X;
         public int Y;
-        public static Pos operator +(Pos pos1, Pos pos2) => new() { X = pos1.X + pos2.X, Y= pos1.Y + pos2.Y };
+        public static Pos operator +(Pos pos1, Pos pos2) => new() { X = pos1.X + pos2.X, Y = pos1.Y + pos2.Y };
         public static bool operator ==(Pos pos1, Pos pos2) => pos1.X == pos2.X && pos1.Y == pos2.Y;
         public static bool operator !=(Pos pos1, Pos pos2) => !(pos1 == pos2);
+
+        public override bool Equals(object? obj) {
+            return obj is Pos pos && this == pos;
+        }
+
+        public override int GetHashCode() {
+            return HashCode.Combine(X, Y);
+        }
     }
     struct Visit {
         public Pos Pos;

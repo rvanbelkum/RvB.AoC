@@ -31,13 +31,13 @@ public class Day17 : AoCDay {
                 result = n;
             n += 1;
         }
-        while (n <= 50_000_000) {
+        while (n <= Rounds) {
             var dn = (n - index) / (stepCount + 1);
             index += (stepCount + 1) * dn;
             n += dn;
             index = (index + stepCount) % n + 1;
             if (index == 1) {
-                if (n <= 50_000_000) {
+                if (n <= Rounds) {
                     result = n;
                 }
             }

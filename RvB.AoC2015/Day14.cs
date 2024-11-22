@@ -28,7 +28,6 @@ public class Day14 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var duration = 2503;
 
-        int n = 0;
         List<(int, int, int)> reindeers = [];
         foreach (var item in input.GetLinesAsSpans()) {
             var split = item.SplitSpan(' ').Skip(3);
