@@ -12,16 +12,6 @@ namespace RvB.AoC;
 internal class Program {
     private static HandleOutput s_handleOutput = HandleOutput.Save;
 
-    private static void Invoke(string name, MethodInfo f, PuzzleInput input) {
-        Display(name, ConsoleColor.Yellow);
-        Display("---");
-        var stopWatch = Stopwatch.StartNew();
-        f.Invoke(null, [input]);
-        stopWatch.Stop();
-        Display("---");
-        Display($"Finished in {stopWatch.ElapsedMilliseconds}ms\r\n", ConsoleColor.Green);
-    }
-
     private static void HandleResult(object? result, string day, string part, string assetsPath) {
         if (result is not null) {
             var filename = Path.Combine(assetsPath, "Results.txt");
