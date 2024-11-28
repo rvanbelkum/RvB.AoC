@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace RvB.AoC2022;
 
 public class Day24 : AoCDay {
@@ -5,16 +7,19 @@ public class Day24 : AoCDay {
         static readonly (int, int)[] s_directions = [(1, 0), (0, 1), (-1, 0), (0, -1)];
         static readonly char[] s_chars = ['.', '>', 'v', '2', '<', '2', '2', '3', '^', '2', '2', '3', '2', '3', '3', '4'];
 
-        public static int[][] Map;
-        public static State StartState;
-        public static State EndState;
+        public static int[][]? Map;
+        public static State? StartState;
+        public static State? EndState;
         public static int InitialWait = 0;
         public int Distance;
         public int X;
         public int Y;
 
-        public static bool IsStartState(int x, int y) => x == StartState.X && y == StartState.Y;
-        public static bool IsEndState(int x, int y) => x == EndState.X && y == EndState.Y;
+        [MemberNotNullWhen(true, nameof(StartState))]
+        public static bool IsStartState(int x, int y) => StartState is not null && (x == StartState.X && y == StartState.Y);
+
+        [MemberNotNullWhen(true, nameof(EndState))]
+        public static bool IsEndState(int x, int y) => EndState is not null && (x == EndState.X && y == EndState.Y);
 
         public State() { }
 
@@ -30,6 +35,8 @@ public class Day24 : AoCDay {
         }
 
         public IEnumerable<(State, int)> GetConnectedNodes() {
+            if (Map is null)
+                throw new Exception();
             int relDistance = 1;
             int maxWait;
             if (IsStartState(X, Y)) {
@@ -61,6 +68,8 @@ public class Day24 : AoCDay {
         }
 
         public static int GetMapValue(int x, int y, int distance) {
+            if (Map is null)
+                throw new Exception();
             if (x == 0 || y == 0 || y == Map.Length - 1 || x == Map[0].Length - 1)
                 return Map[y][x];
             int l = Map.Length - 2;

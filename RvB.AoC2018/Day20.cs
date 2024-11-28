@@ -4,9 +4,9 @@ namespace RvB.AoC2018;
 
 class Day20 : AoCDay {
     class Phrase {
-        public string Chars;
-        public List<Phrase> Options = new List<Phrase>();
-        public Phrase NextChars = null;
+        public string? Chars;
+        public List<Phrase> Options = [];
+        public Phrase? NextChars = null;
     }
 
     Phrase MakePhrases(string expr, ref int idx) {
@@ -40,7 +40,7 @@ class Day20 : AoCDay {
     }
 
     void ParseRegEx(Point p, Phrase phrase, Map map) {
-        foreach (char c in phrase.Chars) {
+        foreach (char c in phrase.Chars!) {
             map.AddRoom(p);
             map.AddWall(new Point(p.X - 1, p.Y - 1));
             map.AddWall(new Point(p.X - 1, p.Y + 1));

@@ -30,15 +30,18 @@ public class Day21 : AoCDay {
     class Monkey {
         public string Name;
         public long? Num = null;
-        public Monkey op1 = null;
-        public Monkey op2 = null;
-        public IOperation Op = null;
+        public Monkey? op1 = null;
+        public Monkey? op2 = null;
+        public IOperation? Op = null;
+
+        public Monkey(string name) => Name = name;
+
         public long Value {
             get {
                 if (Num.HasValue)
                     return Num.Value;
                 else
-                    return Op.Operation(op1.Value, op2.Value);
+                    return Op!.Operation(op1!.Value, op2!.Value);
             }
         }
         public bool DependsOn(Monkey monkey) {
@@ -46,24 +49,24 @@ public class Day21 : AoCDay {
                 return true;
             if (Num.HasValue)
                 return false;
-            return op1.DependsOn(monkey) || op2.DependsOn(monkey);
+            return op1!.DependsOn(monkey) || op2!.DependsOn(monkey);
         }
         public long Solve(long result, Monkey var) {
             if (this == var)
                 return result;
             if (Num.HasValue)
                 return Num.Value;
-            bool dop1 = op1.DependsOn(var);
-            bool dop2 = op2.DependsOn(var);
+            bool dop1 = op1!.DependsOn(var);
+            bool dop2 = op2!.DependsOn(var);
             if (!dop1 && !dop2) {
-                return Op.Operation(op1.Value, op2.Value);
+                return Op!.Operation(op1.Value, op2.Value);
             } else if (dop1) {
                 var rhs = op2.Value;
-                var lhs = Op.ResolveLHS(result, rhs);
+                var lhs = Op!.ResolveLHS(result, rhs);
                 return op1.Solve(lhs, var);
             } else {
                 var lhs = op1.Value;
-                var rhs = Op.ResolveRHS(result, lhs);
+                var rhs = Op!.ResolveRHS(result, lhs);
                 return op2.Solve(rhs, var);
             }
         }
@@ -76,7 +79,7 @@ public class Day21 : AoCDay {
         foreach (var monkeyLine in input.AsLineArray) {
             var parts = monkeyLine.Split(": ");
             var name = parts[0];
-            monkeys[name] = new Monkey() { Name = name };
+            monkeys[name] = new Monkey(name);
         }
         foreach (var monkeyLine in input.AsLineArray) {
             var parts = monkeyLine.Split(": ");
@@ -116,7 +119,7 @@ public class Day21 : AoCDay {
         foreach (var monkeyLine in input.AsLineArray) {
             var parts = monkeyLine.Split(": ");
             var name = parts[0];
-            monkeys[name] = new Monkey() { Name = name };
+            monkeys[name] = new Monkey(name);
         }
         var compares = new Monkey[2];
         foreach (var monkeyLine in input.AsLineArray) {

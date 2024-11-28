@@ -108,7 +108,7 @@ public class Day16 : AoCDay {
                             yield return ss;
                         }
                     }
-                    subset[n] = null;
+                    //subset[n] = default;
                 }
                 exclude.Remove(valve);
             }
@@ -140,7 +140,7 @@ public class Day16 : AoCDay {
                             maxSubtotal = subTotal + subSubTotal;
                         }
                     }
-                    subset[n] = null;
+                    //subset[n] = null;
                 }
                 exclude.Remove(valve);
             }

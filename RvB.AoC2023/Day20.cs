@@ -2,7 +2,13 @@ namespace RvB.AoC2023;
 
 public class Day20 : AoCDay {
     class Signal {
-        public Module Source { get; set; }
+        public Signal(Module? source, Module target, bool highSignal) {
+            Source = source;
+            Target = target;
+            HighSignal = highSignal;
+        }
+
+        public Module? Source { get; set; }
         public Module Target { get; set; }
         public bool HighSignal { get; set; }
     }
@@ -23,7 +29,7 @@ public class Day20 : AoCDay {
         public Broadcast(string name) : base(name) { }
         public override IEnumerable<Signal> ProcessSignal(Signal signal) {
             foreach (var module in Outputs) {
-                yield return new() { Source = this, Target = module, HighSignal = signal.HighSignal };
+                yield return new(this, module, signal.HighSignal);
             }
         }
     }
@@ -40,7 +46,7 @@ public class Day20 : AoCDay {
             if (!signal.HighSignal) {
                 _signal = !Signal;
                 foreach (var module in Outputs) {
-                    yield return new() { Source = this, Target = module, HighSignal = _signal };
+                    yield return new(this, module, _signal);
                 }
             }
         }
@@ -52,10 +58,10 @@ public class Day20 : AoCDay {
             get => !Inputs.Values.All(v => v);
         }
         public override IEnumerable<Signal> ProcessSignal(Signal signal) {
-            Inputs[signal.Source] = signal.HighSignal;
+            Inputs[signal.Source!] = signal.HighSignal;
             var highSignal = Signal;
             foreach (var module in Outputs) {
-                yield return new() { Source = this, Target = module, HighSignal = highSignal };
+                yield return new(this, module, highSignal);
             }
         }
     }
@@ -98,7 +104,7 @@ public class Day20 : AoCDay {
         int cycle = 0;
         do {
             Queue<Signal> signals = [];
-            signals.Enqueue(new Signal { Target = start, HighSignal = false });
+            signals.Enqueue(new Signal(null, start, false));
             int pulseHi = 0;
             int pulseLo = 1;
             while (signals.TryDequeue(out var signal)) {
@@ -150,7 +156,7 @@ public class Day20 : AoCDay {
         do {
             cycle += 1;
             Queue<Signal> signals = [];
-            signals.Enqueue(new Signal { Target = start, HighSignal = false });
+            signals.Enqueue(new Signal(null, start, false));
             while (signals.TryDequeue(out var signal)) {
                 var nextSignals = signal.Target.ProcessSignal(signal);
                 if (!signal.HighSignal && cycles.ContainsKey(signal.Target)) {

@@ -143,16 +143,14 @@ public class Day15 : AoCDay {
         foreach (var sensor in sensors) {
             var dist = sensor.BeaconDistance + 1;
             free = CheckEdge(sensors, sensor, -1, -1);
-            if (free is null)
-                free = CheckEdge(sensors, sensor, 1, -1);
-            if (free is null)
-                free = CheckEdge(sensors, sensor, -1, 1);
-            if (free is null)
-                free = CheckEdge(sensors, sensor, 1, 1);
-            if (free is not null)
+            free ??= CheckEdge(sensors, sensor, 1, -1);
+            free ??= CheckEdge(sensors, sensor, -1, 1);
+            free ??= CheckEdge(sensors, sensor, 1, 1);
+            if (free is not null) {
                 break;
+            }
         }
-        result = 4000000 * free.Value.X + free.Value.Y;
+        result = 4000000 * free!.Value.X + free!.Value.Y;
 
         Debug.WriteLine($"Considered={pointsConsidered}");
         Debug.WriteLine($"Checked={pointsConsidered}");

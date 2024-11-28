@@ -2,8 +2,8 @@ namespace RvB.AoC2022;
 
 public class Day11 : AoCDay {
     public class Monkey {
-        public List<long> Items = new();
-        public Func<long, long> NewValue;
+        public List<long> Items = [];
+        public Func<long, long>? NewValue;
         public int Divisor;
         public int Divisable;
         public int NotDivisable;
@@ -56,7 +56,7 @@ public class Day11 : AoCDay {
             for (int m = 0; m < monkeys.Length; m++) {
                 var monkey = monkeys[m];
                 foreach (var item in monkey.Items) {
-                    var v = monkey.NewValue(item);
+                    var v = monkey.NewValue!(item);
                     v /= 3;
                     var newMonkey = monkey.DestMonkey(v);
                     monkeys[newMonkey].Items.Add(v);
@@ -97,7 +97,7 @@ public class Day11 : AoCDay {
             for (int m = 0; m < monkeys.Length; m++) {
                 var monkey = monkeys[m];
                 foreach (var item in monkey.Items) {
-                    var v = monkey.NewValue(item);
+                    var v = monkey.NewValue!(item);
                     v %= lcm;
                     var newMonkey = monkey.DestMonkey(v);
                     monkeys[newMonkey].Items.Add(v);

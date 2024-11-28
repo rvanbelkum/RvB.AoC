@@ -33,7 +33,7 @@ class Day23 : AoCDay {
         }
 
         public void MoveHead(int count) {
-            ArgumentNullException.ThrowIfNull(nameof(Head));
+            ArgumentNullException.ThrowIfNull(Head);
             while (count > 0) {
                 Head = Head!.Next;
                 count -= 1;
@@ -58,7 +58,7 @@ class Day23 : AoCDay {
         }
 
         public CircularListItem<T> Extract(CircularListItem<T> first, int count) {
-            ArgumentNullException.ThrowIfNull(nameof(first));
+            ArgumentNullException.ThrowIfNull(first);
             if (count <= 0 || count > Count) {
                 throw new ArgumentOutOfRangeException(nameof(count));
             }

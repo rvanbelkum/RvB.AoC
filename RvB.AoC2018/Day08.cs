@@ -2,7 +2,7 @@
 
 class Day08 : AoCDay {
     class Tree {
-        public int[] items;
+        required public int[] items;
         public int idx = 0;
         public int metaDataSum = 0;
     }

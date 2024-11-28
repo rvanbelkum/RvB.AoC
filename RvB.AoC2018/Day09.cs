@@ -55,19 +55,15 @@ class Day09 : AoCDay {
                     if (curPos.Previous != null) {
                         curPos = curPos.Previous;
                     } else {
-                        curPos = placedMarbles.Last;
+                        curPos = placedMarbles.Last!;
                     }
                 }
                 scores[player] += curPos.Value;
                 var toDelete = curPos;
-                curPos = curPos.Next;
-                if (curPos == null)
-                    curPos = placedMarbles.First;
+                curPos = curPos.Next ?? placedMarbles.First!;
                 placedMarbles.Remove(toDelete);
             } else {
-                curPos = curPos.Next;
-                if (curPos == null)
-                    curPos = placedMarbles.First;
+                curPos = curPos.Next ?? placedMarbles.First!;
                 curPos = placedMarbles.AddAfter(curPos, m);
             }
             player = (player + 1) % NROFPLAYERS;

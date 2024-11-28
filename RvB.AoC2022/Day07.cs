@@ -1,13 +1,13 @@
 namespace RvB.AoC2022;
 
 class Folder {
-    public Folder(string name, Folder parent = null) {
+    public Folder(string name, Folder? parent = null) {
         Name = name;
         Parent = parent;
     }
 
     public string Name { get; }
-    public Folder Parent { get; }
+    public Folder? Parent { get; }
     public Dictionary<string, Folder> Children { get; } = new();
     public long LocalSize { get; set; }
     public long TotalSize { get; set; }

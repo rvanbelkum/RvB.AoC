@@ -9,8 +9,8 @@ public class Day19 : AoCDay {
     const int GEODE = 3;
 
     class Robot {
-        public int[] Requires;
-        public int Produces;
+        required public int[] Requires;
+        required public int Produces;
 
         public bool CanCreate(State state) {
             for (int i = 0; i < Requires.Length; i++) {
