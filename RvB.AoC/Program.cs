@@ -38,6 +38,9 @@ internal class Program {
                         }
                         if (value != result.ToString()) {
                             Display($"Validation failed. Expected: [{value}], result: [{result}]", ConsoleColor.Red);
+                            if (Debugger.IsAttached) {
+                                Debugger.Break();
+                            }
                         }
                     }
                 }
