@@ -3,14 +3,12 @@ using System.Runtime.CompilerServices;
 
 namespace RvB.AoC.Shared;
 
-public readonly struct Point3D<T> : IEquatable<Point3D<T>> where T : struct, INumber<T> {
-    private readonly T[] _storage = [default, default, default];
-
+public readonly struct Point3D<T> : IEquatable<Point3D<T>>, IComparable<Point3D<T>> where T : struct, INumber<T> {
     public static Point3D<T> Zero { get; } = new(T.Zero);
 
-    public readonly T X => _storage[0];
-    public readonly T Y => _storage[1];
-    public readonly T Z => _storage[2];
+    public readonly T X { get; }
+    public readonly T Y { get; }
+    public readonly T Z { get; }
 
     public Point3D() : this(T.Zero, T.Zero, T.Zero) { }
 
@@ -19,9 +17,9 @@ public readonly struct Point3D<T> : IEquatable<Point3D<T>> where T : struct, INu
     public Point3D(Point3D<T> p) : this(p.X, p.Y, p.Z) { }
 
     public Point3D(T x, T y, T z) {
-        _storage[0] = x;
-        _storage[1] = y;
-        _storage[2] = z;
+        X = x;
+        Y = y;
+        Z = z;
     }
 
     public T DistanceSquared(Point3D<T> p)
@@ -68,11 +66,11 @@ public readonly struct Point3D<T> : IEquatable<Point3D<T>> where T : struct, INu
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator ==(Point3D<T> p, Point3D<T> q)
-        => p.X == q.X && p.Y == q.Y && p.Z == q.Z;
+        => p.Equals(q);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator !=(Point3D<T> p, Point3D<T> q)
-        => !(p == q);
+        => !p.Equals(q);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator <(Point3D<T> p, Point3D<T> q)
@@ -102,8 +100,8 @@ public readonly struct Point3D<T> : IEquatable<Point3D<T>> where T : struct, INu
         => new(T.Max(p.X, q.X), T.Max(p.Y, q.Y), T.Max(p.Z, q.Z));
 
     public override readonly bool Equals(object? obj) {
-        if (obj is not null && obj is Point3D<T> point)
-            return this == point;
+        if (obj is Point3D<T> point)
+            return Equals(point);
         return false;
     }
 
@@ -111,7 +109,15 @@ public readonly struct Point3D<T> : IEquatable<Point3D<T>> where T : struct, INu
         => HashCode.Combine(X, Y, Z);
 
     public readonly bool Equals(Point3D<T> other)
-        => this == other;
+        => X == other.X && Y == other.Y && Z == other.Z;
 
     public override string ToString() => $"({X},{Y},{Z})";
+
+    public int CompareTo(Point3D<T> other) {
+        if (Equals(other))
+            return 0;
+        if (this < other)
+            return -1;
+        return 1;
+    }
 }
