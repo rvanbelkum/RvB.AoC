@@ -9,6 +9,7 @@
 
 	<ItemGroup>
 		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+		<None Include="..\RvB.AoC\BrandNewDay.ps1" Link="BrandNewDay.ps1" />
 	</ItemGroup>
 
 	<ItemGroup>
