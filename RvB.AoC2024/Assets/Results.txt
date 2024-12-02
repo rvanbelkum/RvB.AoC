@@ -1,2 +1,4 @@
 Day01-Part 1	1938424
 Day01-Part 2	22014209
+Day02-Part 1	230
+Day02-Part 2	301
