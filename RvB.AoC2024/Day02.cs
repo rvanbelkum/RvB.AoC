@@ -1,22 +1,37 @@
 namespace RvB.AoC2024;
 
 public class Day02 : AoCDay {
+    private static bool IsSafe(int[] levels, int skip = -1) {
+        int i = 0;
+        if (skip == i) {
+            i += 1;
+        }
+        var v1 = levels[i++];
+        if (skip == i) {
+            i += 1;
+        }
+        int incr = Math.Sign(levels[i] - v1);
+        bool safe = true;
+        while (i < levels.Length) {
+            var v2 = levels[i];
+            var diff = v2 - v1;
+            if (Math.Abs(diff) > 3 || diff == 0 || Math.Sign(diff) != incr) {
+                safe = false;
+                break;
+            }
+            v1 = v2;
+            if (skip == i)
+                i += 1;
+            i += 1;
+        }
+        return safe;
+    }
+
     public override object? Part1(PuzzleInput input) {
         var safeCount = 0;
         foreach (var line in input.GetLinesAsSpans()) {
-            var e = line.SplitSpan(' ');
-            _ = e.TryTake(out int v1, out int v2);
-            int incr = Math.Sign(v2 - v1);
-            bool safe = true;
-            do {
-                var diff = v2 - v1;
-                if (Math.Abs(diff) > 3 || diff == 0 || Math.Sign(diff) != incr) {
-                    safe = false;
-                    break;
-                }
-                v1 = v2;
-            } while (e.TryTake(out v2));
-            if (safe) {
+            var levels = line.SplitSpan(' ').ToNumberArray<int>();
+            if (IsSafe(levels)) {
                 safeCount += 1;
             }
         }
@@ -35,31 +50,5 @@ public class Day02 : AoCDay {
             }
         }
         return safeCount;
-
-        static bool IsSafe(int[] levels, int skip) {
-            int i = 0;
-            if (skip == i) {
-                i += 1;
-            }
-            var v1 = levels[i++];
-            if (skip == i) {
-                i += 1;
-            }
-            int incr = Math.Sign(levels[i] - v1);
-            bool safe = true;
-            while (i < levels.Length) {
-                var v2 = levels[i];
-                var diff = v2 - v1;
-                if (Math.Abs(diff) > 3 || diff == 0 || Math.Sign(diff) != incr) {
-                    safe = false;
-                    break;
-                }
-                v1 = v2;
-                if (skip == i)
-                    i += 1;
-                i += 1;
-            }
-            return safe;
-        }
     }
 }
