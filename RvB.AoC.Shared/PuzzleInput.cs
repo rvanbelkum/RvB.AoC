@@ -97,11 +97,10 @@ public ref struct PuzzleSections {
         var enumerator = GetEnumerator();
         if (!enumerator.MoveNext())
             goto failed;
-        section1 = enumerator.Current;
+        section1 = new(enumerator.Current);
         if (!enumerator.MoveNext())
             goto failed;
-        section2 = enumerator.Current;
-        _sections = enumerator._sections;
+        section2 = new(enumerator.Current);
         return true;
     failed:
         section1 = section2 = default;
@@ -112,23 +111,5 @@ public ref struct PuzzleSections {
         _ = TryTake(out section1, out section2);
     }
 
-    public readonly PuzzleSectionEnumerator GetEnumerator() => new(_sections);
-
-    public ref struct PuzzleSectionEnumerator {
-        internal readonly SpanSplitEnumerable9 _sections;
-        private PuzzleSection _current;
-
-        public PuzzleSectionEnumerator(SpanSplitEnumerable9 sections)
-            => _sections = sections;
-
-        public readonly PuzzleSection Current => _current;
-        
-        public bool MoveNext() {
-            if (_sections.TryTake(out var item)) {
-                _current = new(item);
-                return true;
-            }
-            return false;
-        }
-    }
+    public readonly SpanSplitEnumerable9.SpanSplitEnumerator GetEnumerator() => _sections.GetEnumerator();
 }
