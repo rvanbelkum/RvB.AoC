@@ -61,15 +61,16 @@ public class Day09 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var blocks = new List<Block>();
-        var spaces = new List<Block>();
+        var spacesBySize = new SortedSet<long>[10];
+        Enumerable.Range(0, 10).ForEach(i => spacesBySize[i] = []);
         var position = 0;
         var idx = 0;
         foreach (var c in input.Text) {
             var length = c - '0';
             if (idx % 2 == 0) {
                 blocks.Add(new Block(idx / 2, position, length));
-            } else {
-                spaces.Add(new Block(0, position, length));
+            } else if (length > 0) {
+                spacesBySize[length].Add(position);
             }
             idx += 1;
             position += length;
@@ -77,25 +78,40 @@ public class Day09 : AoCDay {
         var checksum = 0L;
         while (blocks.Count > 0) {
             var blockToProcess = blocks[^1];
-            Block? emptyBlock = null;
-            for (int s = 0; s < spaces.Count; s += 1) {
-                if (spaces[s].Length >= blockToProcess.Length) {
-                    emptyBlock = spaces[s];
-                    break;
+            if (TryGetSpace(blockToProcess, out var emptySize, out var emptyPosition)) {
+                checksum += BlockChecksum(blockToProcess.Id, emptyPosition, blockToProcess.Length);
+                spacesBySize[emptySize].Remove(emptyPosition);
+                emptySize -= blockToProcess.Length;
+                if (emptySize > 0) {
+                    emptyPosition += blockToProcess.Length;
+                    spacesBySize[emptySize].Add(emptyPosition);
                 }
-            }
-            if (emptyBlock is not null) {
-                checksum += BlockChecksum(blockToProcess.Id, emptyBlock.StartPosition, blockToProcess.Length);
-                emptyBlock.Length -= blockToProcess.Length;
-                emptyBlock.StartPosition += blockToProcess.Length;
             } else {
                 checksum += blockToProcess.Checksum();
             }
             blocks.Remove(blockToProcess);
-            if (spaces.Count > 0) {
-                spaces.RemoveAt(spaces.Count - 1);
-            }
         }
         return checksum;
+
+        bool TryGetSpace(Block block, out int size, out long position) {
+            var requested = block.Length;
+            int sizeFound = -1;
+            long positionFound = block.StartPosition;
+            while (requested < spacesBySize.Length) {
+                if (spacesBySize[requested].Count > 0 && spacesBySize[requested].ElementAt(0) < positionFound) {
+                    sizeFound = requested;
+                    positionFound = spacesBySize[requested].ElementAt(0);
+                }
+                requested += 1;
+            }
+            if (sizeFound != -1) {
+                size = sizeFound;
+                position = positionFound;
+                return true;
+            }
+            size = default;
+            position = default;
+            return false;
+        }
     }
 }
