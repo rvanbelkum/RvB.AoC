@@ -21,7 +21,7 @@ public class Day15 : AoCDay {
         };
     }
 
-    private static GridPos Move(Grid<char> grid, GridPos pos, char move) {
+    private static GridPos MoveBoxes(Grid<char> grid, GridPos pos, char move) {
         var nextPos = NextPos(pos, move);
         switch (grid[nextPos]) {
             case '#':
@@ -60,29 +60,11 @@ public class Day15 : AoCDay {
             if (move == '\r' || move == '\n') {
                 continue;
             }
-            pos = Move(grid, pos, move);
+            pos = MoveBoxes(grid, pos, move);
         }
         var sum = 0;
         grid.Where(c => c.Value == 'O').ForEach(c => sum += c.Pos.Row * 100 + c.Pos.Col);
         return sum;
-    }
-
-    private static Grid<char> CreateStretchedCharGrid(ReadOnlySpan<char> text, Func<char, (char, char)> mapping) {
-        var rows = text.SplitAnySpan(["\r\n", "\n"]);
-        var (height, _, width) = rows.Count();
-        var grid = new Grid<char>(2 * width, height);
-
-        var rowNr = 0;
-        foreach (var row in rows) {
-            var colNr = 0;
-            foreach (var cell in row) {
-                var (c1, c2) = mapping(cell);
-                grid[colNr++, rowNr] = c1;
-                grid[colNr++, rowNr] = c2;
-            }
-            rowNr += 1;
-        }
-        return grid;
     }
 
     private static GridPos MoveBoxesHorz(Grid<char> grid, GridPos pos, char move) {
@@ -150,12 +132,13 @@ public class Day15 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var (section1, section2) = input.GetSectionsAsSpans();
-        var grid = CreateStretchedCharGrid(section1, c => c switch {
-            '#' => ('#', '#'),
-            'O' => ('[', ']'),
-            '.' => ('.', '.'),
-            '@' => ('@', '.'),
-            _ => throw new NotImplementedException()
+        var grid = GridFactory.CreateCharGrid(section1);
+        grid = grid.Stretch(2, 1, (v, dc, dr) => {
+            return v switch {
+                'O' => dc == 0 ? '[' : ']',
+                '@' => dc == 0 ? '@' : '.',
+                _ => v
+            };
         });
 
         GridPos pos = grid.Where(c => c.Value == '@').Select(c => c.Pos).First();

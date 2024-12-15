@@ -8,6 +8,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
 	</ItemGroup>
 
