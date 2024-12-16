@@ -27,8 +27,8 @@ public class Day16 : AoCDay {
 
         var pathNodes = new HashSet<GridPos>();
         foreach (var path in Dijkstra.GetMinimalPaths(start, n => grid[n.Pos] == 'E', GetNext, 0)) {
-            foreach (var node in path) {
-                pathNodes.Add(node.Node.Pos);
+            foreach (var (node, _) in path) {
+                pathNodes.Add(node.Pos);
             }
         }
         return pathNodes.Count;
