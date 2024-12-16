@@ -3,20 +3,20 @@ namespace RvB.AoC2024;
 public class Day15 : AoCDay {
     private static GridPos NextPos(GridPos pos, char move) {
         return move switch {
-            '>' => (pos.Col + 1, pos.Row),
-            '<' => (pos.Col - 1, pos.Row),
-            '^' => (pos.Col, pos.Row - 1),
-            'v' => (pos.Col, pos.Row + 1),
+            '>' => pos.Shift(1, 0),
+            '<' => pos.Shift(-1, 0),
+            '^' => pos.Shift(0, -1),
+            'v' => pos.Shift(0, 1),
             _ => throw new NotImplementedException(),
         };
     }
 
     private static GridPos PrevPos(GridPos pos, char move) {
         return move switch {
-            '<' => (pos.Col + 1, pos.Row),
-            '>' => (pos.Col - 1, pos.Row),
-            'v' => (pos.Col, pos.Row - 1),
-            '^' => (pos.Col, pos.Row + 1),
+            '<' => pos.Shift(1, 0),
+            '>' => pos.Shift(-1, 0),
+            'v' => pos.Shift(0, -1),
+            '^' => pos.Shift(0, 1),
             _ => throw new NotImplementedException(),
         };
     }
@@ -88,7 +88,7 @@ public class Day15 : AoCDay {
 
     private static GridPos MoveBoxesVert(Grid<char> grid, GridPos pos, char move) {
         var nextPos = NextPos(pos, move);
-        GridPos boxPos = (grid[nextPos] == '[') ? nextPos : (nextPos.Col - 1, nextPos.Row);
+        GridPos boxPos = (grid[nextPos] == '[') ? nextPos : nextPos.Shift(-1, 0);
         var boxes = new Stack<HashSet<GridPos>>();
         boxes.Push([boxPos]);
         bool nextEmpty;
@@ -97,12 +97,12 @@ public class Day15 : AoCDay {
             nextEmpty = true;
             foreach (var box in boxes.Peek()) {
                 var gap1 = NextPos(box, move);
-                var gap2 = (gap1.Col + 1, gap1.Row);
+                var gap2 = gap1.Shift(1, 0);
                 if ("[]".Contains(grid[gap1]) || "[]".Contains(grid[gap2])) {
                     if (grid[gap1] == '[') {
                         newBoxes.Add(gap1);
                     } else if (grid[gap1] == ']') {
-                        newBoxes.Add((gap1.Col - 1, gap1.Row));
+                        newBoxes.Add(gap1.Shift(-1, 0));
                     }
                     if (grid[gap2] == '[') {
                         newBoxes.Add(gap2);
@@ -122,9 +122,9 @@ public class Day15 : AoCDay {
             foreach (var box in boxPositions) {
                 var next = NextPos(box, move);
                 grid[next] = grid[box];
-                grid[(next.Col + 1, next.Row)] = grid[(box.Col + 1, box.Row)];
+                grid[next.Shift(1, 0)] = grid[box.Shift(1, 0)];
                 grid[box] = '.';
-                grid[(box.Col + 1, box.Row)] = '.';
+                grid[box.Shift(1, 0)] = '.';
             }
         }
         return nextPos;
