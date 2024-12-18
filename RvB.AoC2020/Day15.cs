@@ -1,4 +1,4 @@
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day15 : AoCDay {
     private static int PlayRounds(PuzzleInput input, int rounds) {

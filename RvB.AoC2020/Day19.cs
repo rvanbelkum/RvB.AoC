@@ -1,4 +1,4 @@
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day19 : AoCDay {
     class Sequence {

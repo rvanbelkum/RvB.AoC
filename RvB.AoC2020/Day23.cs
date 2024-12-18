@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day23 : AoCDay {
     class CircularListItem<T> where T : notnull {

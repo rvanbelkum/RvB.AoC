@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Item1 {
     public int min;

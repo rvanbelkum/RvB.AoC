@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day17 : AoCDay {
     struct Point3D {

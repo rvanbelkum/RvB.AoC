@@ -1,4 +1,4 @@
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day09 : AoCDay {
     public override object Part1(PuzzleInput input) {
