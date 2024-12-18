@@ -38,7 +38,7 @@ public class Day17 : AoCDay {
     }
     class Area {
         private static readonly bool[] s_item = [true, true, true, true, true, true, true];
-        private List<bool[]> _floors = new() { s_item };
+        private readonly List<bool[]> _floors = [s_item];
 
         public int Count => _floors.Count;
 
@@ -176,7 +176,7 @@ public class Day17 : AoCDay {
         long n = 140;//15;
         long areaSize = 203;//25;
         long maxN = 1_000_000_000_000;
-        int[] diffs = new[] { 11, 7, 8, 9, 6, 6, 6 };
+        int[] diffs = [11, 7, 8, 9, 6, 6, 6];
 
         var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC2022\Assets\");
         diffs = File.ReadAllLines(Path.Combine(assetsPath, "Day17Pattern.txt")).Select(l => int.Parse(l)).ToArray();
