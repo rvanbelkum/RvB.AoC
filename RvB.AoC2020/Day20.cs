@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
-namespace AoC_2020;
+namespace RvB.AoC2020;
 
 class Day20 : AoCDay {
     enum Edge {
@@ -14,102 +14,52 @@ class Day20 : AoCDay {
 
         public List<int> Edges;
 
-        static Dictionary<(Edge, Edge), Func<Grid<bool>, Grid<bool>>> s_mutations = new() {
+        static readonly Dictionary<(Edge, Edge), Func<Grid<bool>, Grid<bool>>> s_mutations = new() {
             [(Edge.top, Edge.top)] = g => g,
-            [(Edge.top, Edge.right)] = g => Rotate90CW(g),
-            [(Edge.top, Edge.bottom)] = g => FlipHorz(g),
-            [(Edge.top, Edge.left)] = g => FlipHorz(Rotate90CCW(g)),
+            [(Edge.top, Edge.right)] = g => g.Rotate90CW(),
+            [(Edge.top, Edge.bottom)] = g => g.FlipHorz(),
+            [(Edge.top, Edge.left)] = g => g.Rotate90CCW().FlipHorz(),
 
-            [(Edge.right, Edge.top)] = g => Rotate90CCW(g),
+            [(Edge.right, Edge.top)] = g => g.Rotate90CCW(),
             [(Edge.right, Edge.right)] = g => g,
-            [(Edge.right, Edge.bottom)] = g => FlipVert(Rotate90CW(g)),
-            [(Edge.right, Edge.left)] = g => FlipVert(g),
+            [(Edge.right, Edge.bottom)] = g => g.Rotate90CW().FlipVert(),
+            [(Edge.right, Edge.left)] = g => g.FlipVert(),
 
-            [(Edge.bottom, Edge.top)] = g => FlipHorz(g),
-            [(Edge.bottom, Edge.right)] = g => FlipHorz(Rotate90CCW(g)),
+            [(Edge.bottom, Edge.top)] = g => g.FlipHorz(),
+            [(Edge.bottom, Edge.right)] = g => g.Rotate90CCW().FlipHorz(),
             [(Edge.bottom, Edge.bottom)] = g => g,
-            [(Edge.bottom, Edge.left)] = g => Rotate90CW(g),
+            [(Edge.bottom, Edge.left)] = g => g.Rotate90CW(),
 
-            [(Edge.left, Edge.top)] = g => FlipVert(Rotate90CW(g)),
-            [(Edge.left, Edge.right)] = g => FlipVert(g),
-            [(Edge.left, Edge.bottom)] = g => Rotate90CCW(g),
+            [(Edge.left, Edge.top)] = g => g.Rotate90CW().FlipVert(),
+            [(Edge.left, Edge.right)] = g => g.FlipVert(),
+            [(Edge.left, Edge.bottom)] = g => g.Rotate90CCW(),
             [(Edge.left, Edge.left)] = g => g,
 
-            [(Edge.topRev, Edge.top)] = g => FlipVert(g),
-            [(Edge.topRev, Edge.right)] = g => FlipHorz(Rotate90CW(g)),
-            [(Edge.topRev, Edge.bottom)] = g => Rotate180(g),
-            [(Edge.topRev, Edge.left)] = g => Rotate90CCW(g),
+            [(Edge.topRev, Edge.top)] = g => g.FlipVert(),
+            [(Edge.topRev, Edge.right)] = g => g.Rotate90CW().FlipHorz(),
+            [(Edge.topRev, Edge.bottom)] = g => g.Rotate180(),
+            [(Edge.topRev, Edge.left)] = g => g.Rotate90CCW(),
 
-            [(Edge.rightRev, Edge.top)] = g => FlipVert(Rotate90CCW(g)),
-            [(Edge.rightRev, Edge.right)] = g => FlipHorz(g),
-            [(Edge.rightRev, Edge.bottom)] = g => Rotate90CW(g),
-            [(Edge.rightRev, Edge.left)] = g => Rotate180(g),
+            [(Edge.rightRev, Edge.top)] = g => g.Rotate90CCW().FlipVert(),
+            [(Edge.rightRev, Edge.right)] = g => g.FlipHorz(),
+            [(Edge.rightRev, Edge.bottom)] = g => g.Rotate90CW(),
+            [(Edge.rightRev, Edge.left)] = g => g.Rotate180(),
 
-            [(Edge.bottomRev, Edge.top)] = g => Rotate180(g),
-            [(Edge.bottomRev, Edge.right)] = g => Rotate90CCW(g),
-            [(Edge.bottomRev, Edge.bottom)] = g => FlipVert(g),
-            [(Edge.bottomRev, Edge.left)] = g => FlipHorz(Rotate90CW(g)),
+            [(Edge.bottomRev, Edge.top)] = g => g.Rotate180(),
+            [(Edge.bottomRev, Edge.right)] = g => g.Rotate90CCW(),
+            [(Edge.bottomRev, Edge.bottom)] = g => g.FlipVert(),
+            [(Edge.bottomRev, Edge.left)] = g => g.Rotate90CW().FlipHorz(),
 
-            [(Edge.leftRev, Edge.top)] = g => Rotate90CW(g),
-            [(Edge.leftRev, Edge.right)] = g => Rotate180(g),
-            [(Edge.leftRev, Edge.bottom)] = g => FlipVert(Rotate90CCW(g)),
-            [(Edge.leftRev, Edge.left)] = g => FlipHorz(g),
+            [(Edge.leftRev, Edge.top)] = g => g.Rotate90CW(),
+            [(Edge.leftRev, Edge.right)] = g => g.Rotate180(),
+            [(Edge.leftRev, Edge.bottom)] = g => g.Rotate90CCW().FlipVert(),
+            [(Edge.leftRev, Edge.left)] = g => g.FlipHorz(),
         };
 
         public ImageTile(int id, Grid<bool> grid) {
             Id = id;
             Tile = grid;
             CalcEdges();
-        }
-
-        public static Grid<bool> Rotate90CCW(Grid<bool> tile) {
-            var rotated = new Grid<bool>(tile.Height, tile.Width);
-            for (var row = 0; row < tile.Height; row += 1) {
-                for (var col = 0; col < tile.Width; col += 1) {
-                    rotated[row, rotated.Height - 1 - col] = tile[col, row];
-                }
-            }
-            return rotated;
-        }
-
-        public static Grid<bool> Rotate180(Grid<bool> tile) {
-            var rotated = new Grid<bool>(tile.Width, tile.Height);
-            for (var row = 0; row < tile.Height; row += 1) {
-                for (var col = 0; col < tile.Width; col += 1) {
-                    rotated[rotated.Width - 1 - col, rotated.Height - 1 - row] = tile[col, row];
-                }
-            }
-            return rotated;
-        }
-
-        public static Grid<bool> Rotate90CW(Grid<bool> tile) {
-            var rotated = new Grid<bool>(tile.Height, tile.Width);
-            for (var row = 0; row < tile.Height; row += 1) {
-                for (var col = 0; col < tile.Width; col += 1) {
-                    rotated[rotated.Width - 1 - row, col] = tile[col, row];
-                }
-            }
-            return rotated;
-        }
-
-        public static Grid<bool> FlipHorz(Grid<bool> tile) {
-            var flipped = new Grid<bool>(tile.Width, tile.Height);
-            for (var row = 0; row < tile.Height; row += 1) {
-                for (var col = 0; col < tile.Width; col += 1) {
-                    flipped[col, flipped.Height - 1 - row] = tile[col, row];
-                }
-            }
-            return flipped;
-        }
-
-        public static Grid<bool> FlipVert(Grid<bool> tile) {
-            var flipped = new Grid<bool>(tile.Width, tile.Height);
-            for (var row = 0; row < tile.Height; row += 1) {
-                for (var col = 0; col < tile.Width; col += 1) {
-                    flipped[flipped.Width - 1 - col, row] = tile[col, row];
-                }
-            }
-            return flipped;
         }
 
         [MemberNotNull(nameof(Edges))]
@@ -177,7 +127,6 @@ class Day20 : AoCDay {
                 return;
             Tile = s_mutations[(source, target)](Tile);
             CalcEdges();
-            ;
         }
 
         public void MakeTopLeft(int edgeId1, int edgeId2) {
@@ -185,13 +134,13 @@ class Day20 : AoCDay {
             var edge2 = Edges.IndexOf(edgeId2);
             if (edge1 == 0 && edge2 == 1) {
                 // top & right
-                Tile = FlipVert(Tile);
+                Tile = Tile.FlipVert();
                 CalcEdges();
             }
         }
     }
 
-    private List<ImageTile> ParseTiles(PuzzleInput input) {
+    private static List<ImageTile> ParseTiles(PuzzleInput input) {
         List<ImageTile> tiles = [];
         foreach (var tilesDef in input.GetSectionsAsSpans()) {
             var enumerator = tilesDef.SplitAnySpan(["\r\n", "\n"]);
@@ -215,7 +164,7 @@ class Day20 : AoCDay {
         return tiles;
     }
 
-    private Dictionary<int, List<ImageTile>> CalcEdges(List<ImageTile> tiles) {
+    private static Dictionary<int, List<ImageTile>> CalcEdges(List<ImageTile> tiles) {
         Dictionary<int, List<ImageTile>> edges = [];
         foreach (var tile in tiles) {
             foreach (var edge in tile.Edges) {
@@ -226,7 +175,7 @@ class Day20 : AoCDay {
         return edges;
     }
 
-    private List<(ImageTile Tile, int EdgeId1, int EdgeId2)> FindCornerTiles(List<ImageTile> tiles, Dictionary<int, List<ImageTile>> edges) {
+    private static List<(ImageTile Tile, int EdgeId1, int EdgeId2)> FindCornerTiles(List<ImageTile> tiles, Dictionary<int, List<ImageTile>> edges) {
         List<(ImageTile, int, int)> corners = [];
 
         foreach (var tile in tiles) {
@@ -328,15 +277,15 @@ class Day20 : AoCDay {
                     result = CountBits(cleanedImageValues);
                     break;
                 }
-                seaMonsterGrid = ImageTile.Rotate90CW(seaMonsterGrid);
+                seaMonsterGrid = seaMonsterGrid.Rotate90CW();
             }
             if (result != 0)
                 break;
-            seaMonsterGrid = ImageTile.FlipHorz(seaMonsterGrid);
+            seaMonsterGrid = seaMonsterGrid.FlipHorz();
         }
         return result;
 
-        int CountBits(UInt128[] values) {
+        static int CountBits(UInt128[] values) {
             int bits = 0;
             foreach (var value in values) {
                 bits += BitOperations.PopCount((ulong)value);
@@ -346,7 +295,7 @@ class Day20 : AoCDay {
         }
     }
 
-    bool HasSeaMonsters(UInt128[] imageValues, int width, Grid<bool> seaMonster, [MaybeNullWhen(false)] out UInt128[] cleanedImageValues) {
+    private static bool HasSeaMonsters(UInt128[] imageValues, int width, Grid<bool> seaMonster, [MaybeNullWhen(false)] out UInt128[] cleanedImageValues) {
         var origSeaMonsterValues = seaMonster.AsValues();
         var hasSeaMonsters = false;
         for (var row = 0; row < imageValues.Length - seaMonster.Height; row += 1) {
