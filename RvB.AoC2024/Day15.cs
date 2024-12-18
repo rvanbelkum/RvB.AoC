@@ -55,16 +55,18 @@ public class Day15 : AoCDay {
         var grid = GridFactory.CreateCharGrid(section1);
 
         GridPos pos = grid.Where(c => c.Value == '@').Select(c => c.Pos).First();
-        grid[pos] = '.';
         foreach (var move in section2) {
             if (move == '\r' || move == '\n') {
                 continue;
             }
-            pos = MoveBoxes(grid, pos, move);
+            var nextPos = MoveBoxes(grid, pos, move);
+            if (pos != nextPos) {
+                grid[pos] = '.';
+                pos = nextPos;
+                grid[pos] = '@';
+            }
         }
-        var sum = 0;
-        grid.Where(c => c.Value == 'O').ForEach(c => sum += c.Pos.Row * 100 + c.Pos.Col);
-        return sum;
+        return grid.Where(c => c.Value == 'O').Sum(c => c.Pos.Row * 100 + c.Pos.Col);
     }
 
     private static GridPos MoveBoxesHorz(Grid<char> grid, GridPos pos, char move) {
@@ -142,24 +144,26 @@ public class Day15 : AoCDay {
         });
 
         GridPos pos = grid.Where(c => c.Value == '@').Select(c => c.Pos).First();
-        grid[pos] = '.';
         foreach (var move in section2) {
             if (move == '\r' || move == '\n') {
                 continue;
             }
             var nextPos = NextPos(pos, move);
-            if (grid[nextPos] == '.') {
-                pos = nextPos;
-            } else if (grid[nextPos] != '#') {
+            if (grid[nextPos] == '#') {
+                nextPos = pos;
+            } else if (grid[nextPos] != '.') {
                 if (move == '<' || move == '>') {
-                    pos = MoveBoxesHorz(grid, pos, move);
+                    nextPos = MoveBoxesHorz(grid, pos, move);
                 } else {
-                    pos = MoveBoxesVert(grid, pos, move);
+                    nextPos = MoveBoxesVert(grid, pos, move);
                 }
             }
+            if (pos != nextPos) {
+                grid[pos] = '.';
+                pos = nextPos;
+                grid[pos] = '@';
+            }
         }
-        var sum = 0;
-        grid.Where(c => c.Value == '[').ForEach(c => sum += c.Pos.Row * 100 + c.Pos.Col);
-        return sum;
+        return grid.Where(c => c.Value == '[').Sum(c => c.Pos.Row * 100 + c.Pos.Col);
     }
 }
