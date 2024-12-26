@@ -24,57 +24,77 @@ public class Day23 : AoCDay {
         return visited.Count;
     }
 
-    private static HashSet<string> GetLargestSet(Graph<string> graph, ReadOnlySpan<string> vertices, HashSet<string> set, Dictionary<string, HashSet<string>> cache) {
-        var id = string.Join(',', set.Order());
+    private static (string Id, int Count) GetLargestSet(HashSet<int> edges, ReadOnlySpan<int> vertices, List<int> set, Dictionary<string, (string Id, int Count)> cache) {
+        var id = string.Join(',', set);
         if (cache.TryGetValue(id, out var value)) {
             return value;
         }
 
-        var maxSet = new HashSet<string>(set);
+        string? maxSet = null;
+        int maxSetCount = 0;
         int i = 0;
         foreach (var vertex in vertices) {
             i += 1;
-            if (set.Contains(vertex)) {
-                continue;
-            }
             var allConnected = true;
+            var vertexHigh = vertex << 16;
             foreach (var member in set) {
-                if (!graph.ContainsEdge(vertex, member)) {
+                if (!edges.Contains(vertexHigh + member)) {
                     allConnected = false;
                     break;
                 }
             }
             if (allConnected) {
                 set.Add(vertex);
-                var nextSet = GetLargestSet(graph, vertices.Slice(i), set, cache);
-                if (nextSet.Count > maxSet.Count) {
-                    maxSet = nextSet;
+                var (nextId, count) = GetLargestSet(edges, vertices.Slice(i), set, cache);
+                if (count > maxSetCount) {
+                    maxSet = nextId;
+                    maxSetCount = count;
                 }
                 set.Remove(vertex);
             }
         }
-        cache[id] = maxSet;
-        return maxSet;
+        if (maxSet is null) {
+            cache[id] = (id, set.Count);
+            return (id, set.Count);
+        }
+        cache[id] = (maxSet, maxSetCount);
+        return (maxSet, maxSetCount);
     }
 
     public override object? Part2(PuzzleInput input) {
-        var graph = new Graph<string>() { GraphType = GraphType.Undirected };
+        Dictionary<string, int> nodeName2Id = [];
+        Dictionary<int, string> nodeId2Name = [];
+        HashSet<int> edges = [];
+        var lookup = nodeName2Id.GetAlternateLookup<ReadOnlySpan<char>>();
         foreach (var connection in input.GetLinesAsSpans()) {
             var (s, e) = connection.SplitSpan('-');
-            graph.AddEdge(s.ToString(), e.ToString());
+            if (!lookup.TryGetValue(s, out var sId)) {
+                sId = nodeName2Id.Count + 1;
+                lookup[s] = sId;
+                nodeId2Name[sId] = s.ToString();
+            }
+            if (!lookup.TryGetValue(e, out var eId)) {
+                eId = nodeName2Id.Count + 1;
+                lookup[e] = eId;
+                nodeId2Name[eId] = e.ToString();
+            }
+            edges.Add((sId << 16) + eId);
+            edges.Add((eId << 16) + sId);
         }
 
-        var maxSet = new HashSet<string>();
-        var cache = new Dictionary<string, HashSet<string>>();
-        var vertices = graph.Vertices.Select(v => v.Vertex).ToArray().AsSpan();
+        var maxSet = string.Empty;
+        var maxSetCount = 0;
+        var cache = new Dictionary<string, (string, int)>();
+        var vertices = nodeName2Id.Select(v => v.Value).ToArray().AsSpan();
         int i = 0;
         foreach (var vertex in vertices) {
             i += 1;
-            var sset = GetLargestSet(graph, vertices.Slice(i), [vertex], cache);
-            if (sset.Count > maxSet.Count) {
-                maxSet = sset;
+            var (nextSet, count) = GetLargestSet(edges, vertices.Slice(i), [vertex], cache);
+            if (count > maxSetCount) {
+                maxSet = nextSet;
+                maxSetCount= count;
             }
         }
-        return string.Join(',', maxSet.Order());
+        return string.Join(',', maxSet.Split(',').Select(m => nodeId2Name[int.Parse(m)]).Order());
     }
 }
