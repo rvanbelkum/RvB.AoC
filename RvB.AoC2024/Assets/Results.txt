@@ -42,3 +42,5 @@ Day21-Part 1	206798
 Day21-Part 2	251508572750680
 Day22-Part 1	16999668565
 Day22-Part 2	1898
+Day23-Part 1	1227
+Day23-Part 2	cl,df,ft,ir,iy,ny,qp,rb,sh,sl,sw,wm,wy
