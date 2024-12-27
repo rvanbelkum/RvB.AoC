@@ -46,3 +46,4 @@ Day23-Part 1	1227
 Day23-Part 2	cl,df,ft,ir,iy,ny,qp,rb,sh,sl,sw,wm,wy
 Day24-Part 1	51107420031718
 Day24-Part 2	cpm,ghp,gpr,krs,nks,z10,z21,z33
+Day25-Part 1	3196
