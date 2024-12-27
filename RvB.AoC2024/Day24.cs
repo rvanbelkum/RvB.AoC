@@ -44,6 +44,7 @@ public class Day24 : AoCDay {
     }
 
     class Node {
+        public static int MaxOutputBit;
         public string OutputName { get; }
         public string LeftName;
         public string RightName;
@@ -56,6 +57,10 @@ public class Day24 : AoCDay {
             Op = op;
         }
 
+        public bool IsFinalOutput => OutputName[0] == 'z';
+
+        public bool IsFinalOutputBit => OutputName == $"z{MaxOutputBit}";
+
         public override string ToString() => $"{LeftName} {Op} {RightName} => {OutputName}";
 
         public bool HasXYInputs()
@@ -66,24 +71,29 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        const int InputBits = 45;
-
         var (section1, section2) = input.GetSectionsAsSpans();
         List<Node> nodes = [];
+        int maxX = 0, maxY = 0, maxZ = 0;
         foreach (var item in section2.SplitAnySpan(["\r\n", "\n"])) {
             var (expr, output) = item.SplitSpan(" -> ");
             var (i1, op, i2) = expr.SplitSpan(' ');
-            var node = new Node(output.ToString(), i1.ToString(), i2.ToString(), Enum.Parse<Operator>(op.ToString()));
+            var outputName = output.ToString();
+            var node = new Node(outputName, i1.ToString(), i2.ToString(), Enum.Parse<Operator>(op));
             nodes.Add(node);
+            UpdateMax(i1.ToString());
+            UpdateMax(i2.ToString());
+            UpdateMax(outputName);
         }
+        Debug.Assert(maxX == maxY && maxZ == maxX + 1);
+        Node.MaxOutputBit = maxZ;
         var wires = new HashSet<string>();
         foreach (var node in nodes) {
             var outputName = node.OutputName;
-            if (outputName[0] == 'z' && node.Op != Operator.XOR && outputName != $"z{InputBits}") {
+            if (node.IsFinalOutput && node.Op != Operator.XOR && !node.IsFinalOutputBit) {
                 // both (a or b -> z), (a and b -> z) breaks adder
                 wires.Add(outputName);
             }
-            if (outputName[0] != 'z' && !node.HasXYInputs() && node.Op == Operator.XOR) {
+            if (!node.IsFinalOutput && !node.HasXYInputs() && node.Op == Operator.XOR) {
                 // non-xy xor non-xy -> non-z breaks adder
                 wires.Add(outputName);
             }
@@ -101,5 +111,15 @@ public class Day24 : AoCDay {
             }
         }
         return string.Join(',', wires.Order());
+
+        void UpdateMax(string name) {
+            if (name[0] == 'x') {
+                maxX = Math.Max(maxX, int.Parse(name[1..]));
+            } else if (name[0] == 'y') {
+                maxY = Math.Max(maxY, int.Parse(name[1..]));
+            } else if (name[0] == 'z') {
+                maxZ = Math.Max(maxZ, int.Parse(name[1..]));
+            }
+        }
     }
 }
