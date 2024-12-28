@@ -16,16 +16,13 @@ public enum HandleOutput {
 public class AoCDay {
     public HandleOutput HandleOutput { get; set; } = Shared.HandleOutput.Validate;
 
-    public (object? Result, long TimeInMs) DoPart1(string className, PuzzleInput input) {
-        return DoPart(className, "Part 1", input, Part1);
-    }
+    public (object? Result, long TimeInMs) DoPart1(PuzzleInput input) => DoPart("Part 1", input, Part1);
 
-    public (object? Result, long TimeInMs) DoPart2(string className, PuzzleInput input) {
-        return DoPart(className, "Part 2", input, Part2);
-    }
+    public (object? Result, long TimeInMs) DoPart2(PuzzleInput input) => DoPart("Part 2", input, Part2);
 
-    private (object? Result, long TimeInMs) DoPart(string className, string name, PuzzleInput input, Func<PuzzleInput, object?> part) {
+    private static (object? Result, long TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part) {
         Display($"\t{name}", ConsoleColor.Yellow);
+        GC.Collect();
         var stopWatch = Stopwatch.StartNew();
         var result = part(input);
         stopWatch.Stop();
