@@ -9,48 +9,39 @@ public class Day20 : AoCDay {
         }
     }
 
-    private static int GetCheatPathCount(Grid<char> grid, IEnumerable<(GridPos Node, int Distance)> minPath, Dictionary<GridPos, int> distances, Dictionary<GridPos, Dictionary<GridPos, int>> knownCheats, int maxDistance) {
-        HashSet<(GridPos, GridPos)> cheats = [];
-        foreach (var (pos, dist) in minPath) {
-            Dictionary<GridPos, int> saved = [];
-            foreach (var cheat in knownCheats[pos]) {
-                var totalDist = dist + cheat.Value + distances[cheat.Key];
-                if (totalDist <= maxDistance) {
-                    cheats.Add((pos, cheat.Key));
-                }
-            }
-        }
-        return cheats.Count;
-    }
-
-    private static Dictionary<GridPos, int> GetCheats(Grid<char> grid, GridPos source, int maxCheatLength) {
-        Dictionary<GridPos, int> cheats = [];
+    private static int GetCheats(Grid<char> grid, GridPos source, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
+        var count = 0;
         for (var dRow = -maxCheatLength; dRow <= maxCheatLength; dRow += 1) {
             for (var dCol = -maxCheatLength + Math.Abs(dRow); dCol <= maxCheatLength - Math.Abs(dRow); dCol += 1) {
                 var pos = source.Shift(dCol, dRow);
                 if (grid.InBounds(pos) && grid[pos] == '.') {
-                    cheats[pos] = Math.Abs(dRow) + Math.Abs(dCol);
+                    var dist = Math.Abs(dRow) + Math.Abs(dCol);
+                    if (dist + distances[pos] <= maxDistance)
+                        count += 1;
                 }
             }
         }
-        return cheats;
+        return count;
     }
-    
-    private int CalcCheatPathCount(PuzzleInput input, int MaximumCheat, int MinimumSave) {
+
+    private static int GetCheatPathCount(Grid<char> grid, IEnumerable<(GridPos Node, int Distance)> minPath, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
+        var cheatCount = 0;
+        foreach (var (pos, dist) in minPath) {
+            cheatCount += GetCheats(grid, pos, distances, maxCheatLength, maxDistance - dist);
+        }
+        return cheatCount;
+    }
+
+    private static int CalcCheatPathCount(PuzzleInput input, int maxCheatLength, int minSave) {
         var grid = GridFactory.CreateCharGrid(input.AsSpan());
         var start = grid.Where(c => c.Value == 'S').Select(c => c.Pos).First();
         var end = grid.Where(c => c.Value == 'E').Select(c => c.Pos).First();
         grid[start] = grid[end] = '.';
 
-        var cheats = new Dictionary<GridPos, Dictionary<GridPos, int>>();
-        foreach (var pos in grid.Where(c => c.Value == '.').Select(c => c.Pos)) {
-            cheats[pos] = GetCheats(grid, pos, MaximumCheat);
-        }
-
         var minPath = Dijkstra.GetMinimalPath(start, end, n => GetNext(grid, n), 0);
         var minPathLength = minPath.Last().Distance;
         var distances = minPath.ToDictionary(p => p.Node, p => minPathLength - p.Distance);
-        return GetCheatPathCount(grid, minPath, distances, cheats, minPathLength - MinimumSave);
+        return GetCheatPathCount(grid, minPath, distances, maxCheatLength, minPathLength - minSave);
     }
 
     public override object? Part1(PuzzleInput input) {
