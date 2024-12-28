@@ -66,9 +66,9 @@ internal class Program {
                 return (0, 0);
             }
             Display($"{year} - {dayClass.Name}");
-            (var result1, part1) = @base.DoPart1(dayClass.Name, input);
+            (var result1, part1) = @base.DoPart1(input);
             HandleResult(result1, dayClass.Name, "Part 1", assetsPath);
-            (var result2, part2) = @base.DoPart2(dayClass.Name, input);
+            (var result2, part2) = @base.DoPart2(input);
             HandleResult(result2, dayClass.Name, "Part 2", assetsPath);
         }
         return (part1, part2);
