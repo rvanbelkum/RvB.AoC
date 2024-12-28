@@ -21,7 +21,7 @@ public class Day25 : AoCDay {
             conditions[ifValue] = (newValue, move, nextState);
             states.Add(stateName, conditions);
 
-            (int, int, int, char) GetCondition(ref SpanSplitEnumerable9 lines) {
+            static (int, int, int, char) GetCondition(ref SpanSplitEnumerable9 lines) {
                 lines.TryTake(out var line);
                 var ifValue = line[^2] - '0';
                 lines.TryTake(out line);
@@ -41,8 +41,7 @@ public class Day25 : AoCDay {
         Dictionary<int, int> values = [];
         int currPos = 0;
         for (var step = 0; step < stepCount; step += 1) {
-            int value;
-            if (!values.TryGetValue(currPos, out value)) {
+            if (!values.TryGetValue(currPos, out int value)) {
                 value = 0;
             }
             var (nextValue, move, nextState) = states[currState][value];

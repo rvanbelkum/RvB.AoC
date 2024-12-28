@@ -33,7 +33,7 @@ public class PuzzleInput {
     public SpanSplitEnumerable9 GetSectionsAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => Text.AsSpan().SplitAnySpan(s_doubleNewlineSeparators, splitOptions);
 
-    public IEnumerable<long> AsNumbers { get => Text.Split("\r\n").Where(l => l.Length > 0).Select(l => long.Parse(l)); }
+    public IEnumerable<long> AsNumbers { get => Text.Split(s_newlineSeparators, StringSplitOptions.None).Where(l => l.Length > 0).Select(l => long.Parse(l)); }
 
     public long[] AsNumberArray { get => AsNumbers.ToArray(); }
 
@@ -41,12 +41,12 @@ public class PuzzleInput {
 }
 
 public ref struct PuzzleSection {
-    private readonly SpanSplitEnumerable9 _lines;
+    private readonly ReadOnlySpan<char> _text;
     private readonly SpanSplitOptions _splitOptions;
     private int? _length;
 
     public PuzzleSection(ReadOnlySpan<char> text, SpanSplitOptions splitOptions = SpanSplitOptions.None) {
-        _lines = text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions);
+        _text = text;
         _splitOptions = splitOptions;
     }
 
@@ -64,19 +64,27 @@ public ref struct PuzzleSection {
         }
     }
 
+    public static implicit operator ReadOnlySpan<char>(PuzzleSection section) => section._text;
+
     public readonly SpanSplitEnumerable9 GetLines()
-        => _lines;
+        => _text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions);
 
     public readonly SpanSplitEnumerable9.SpanSplitEnumerator GetEnumerator()
-        => _lines.GetEnumerator();
+        => _text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions).GetEnumerator();
+
+    public override readonly string ToString() => _text.ToString();
 }
 
 public ref struct PuzzleSections {
-    private SpanSplitEnumerable9 _sections;
     private int? _length;
+    private ReadOnlySpan<char> _text;
+    private readonly string[] _separators;
+    private readonly SpanSplitOptions _splitOptions;
 
     internal PuzzleSections(ReadOnlySpan<char> text, string[] separators, SpanSplitOptions splitOptions = SpanSplitOptions.None) {
-        _sections = text.SplitAnySpan(separators, splitOptions);
+        _text = text;
+        _separators = separators;
+        _splitOptions = splitOptions;
     }
 
     public int Length {
@@ -97,10 +105,11 @@ public ref struct PuzzleSections {
         var enumerator = GetEnumerator();
         if (!enumerator.MoveNext())
             goto failed;
-        section1 = new(enumerator.Current);
+        section1 = enumerator.Current;
         if (!enumerator.MoveNext())
             goto failed;
-        section2 = new(enumerator.Current);
+        section2 = enumerator.Current;
+        _text = enumerator.GetRemainder();
         return true;
     failed:
         section1 = section2 = default;
@@ -111,5 +120,22 @@ public ref struct PuzzleSections {
         _ = TryTake(out section1, out section2);
     }
 
-    public readonly SpanSplitEnumerable9.SpanSplitEnumerator GetEnumerator() => _sections.GetEnumerator();
+    public readonly SectionEnumerator GetEnumerator() => new(_text, _separators, _splitOptions);
+
+    public ref struct SectionEnumerator {
+        private SpanSplitEnumerable9.SpanSplitEnumerator _enumerator;
+
+        internal SectionEnumerator(ReadOnlySpan<char> text, string[] separators, SpanSplitOptions splitOptions) : this() {
+            _enumerator = text.SplitAnySpan(separators, splitOptions).GetEnumerator();
+        }
+
+        public readonly PuzzleSection Current
+            => new(_enumerator.Current);
+
+        public readonly ReadOnlySpan<char> GetRemainder()
+            => _enumerator.GetRemainder();
+
+        public bool MoveNext()
+            => _enumerator.MoveNext();
+    }
 }
