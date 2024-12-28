@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace RvB.AoC2024;
 
 public class Day06 : AoCDay {
@@ -18,19 +20,25 @@ public class Day06 : AoCDay {
         return visited.Count;
     }
 
-    bool HasLoop(Grid<char> grid, Dictionary<GridPos, HashSet<(int, int)>> visited, GridPos pos, GridPos block, (int Col, int Row) dir) {
-        var newlyVisited = new Dictionary<GridPos, HashSet<(int, int)>>();
+    const int North = 0;
+    const int East = 1;
+    const int South = 2;
+    const int West = 3;
+    private static readonly List<(int Col, int Row)> s_directionMap = [(0, -1), (1, 0), (0, 1), (-1, 0)];
+
+    private static bool HasLoop(Grid<char> grid, Dictionary<GridPos, int> visited, GridPos pos, GridPos block, int dir) {
+        var newlyVisited = new Dictionary<GridPos, int>();
         while (grid.InBounds(pos)) {
-            newlyVisited.AddOrUpdate(pos, dir);
-            var nextPos = (pos.Col + dir.Col, pos.Row + dir.Row);
+            newlyVisited.AddOrUpdateValueBits(pos, 1 << dir);
+            GridPos nextPos = pos.Move(s_directionMap[dir]);
             while (grid.InBounds(nextPos) && (grid[nextPos] == '#' || nextPos == block)) {
-                dir = dir.TurnRight();
-                nextPos = (pos.Col + dir.Col, pos.Row + dir.Row);
+                dir = (dir + 1) % 4;
+                nextPos = pos.Move(s_directionMap[dir]);
             }
-            if (newlyVisited.TryGetValue(nextPos, out var directions) && directions.Contains(dir)) {
+            if (newlyVisited.HasValueBits(nextPos, 1 << dir)) {
                 return true;
             }
-            if (visited.TryGetValue(nextPos, out directions) && directions.Contains(dir)) {
+            if (visited.HasValueBits(nextPos, 1 << dir)) {
                 return true;
             }
             pos = nextPos;
@@ -41,25 +49,41 @@ public class Day06 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var grid = GridFactory.CreateCharGrid(input.AsSpan());
         var (_, pos) = grid.Where(c => c.Value == '^').First();
-        (int Col, int Row) dir = (0, -1);
-        var visited = new Dictionary<GridPos, HashSet<(int, int)>>();
+        var dir = North;
+        var visited = new Dictionary<GridPos, int>();
         var count = 0;
         while (grid.InBounds(pos)) {
-            var nextPos = (pos.Col + dir.Col, pos.Row + dir.Row);
+            var nextPos = pos.Move(s_directionMap[dir]);
             var nextDir = dir;
             while (grid.InBounds(nextPos) && grid[nextPos] == '#') {
-                nextDir = nextDir.TurnRight();
-                nextPos = (pos.Col + nextDir.Col, pos.Row + nextDir.Row);
+                nextDir = (nextDir + 1) % 4;
+                nextPos = pos.Move(s_directionMap[nextDir]);
             }
             if (grid.InBounds(nextPos) && !visited.ContainsKey(nextPos) && nextPos != pos) {
                 if (HasLoop(grid, visited, pos, nextPos, dir)) {
                     count += 1;
                 }
             }
-            visited.AddOrUpdate(pos, dir);
+            visited.AddOrUpdateValueBits(pos, 1 << dir);
             pos = nextPos;
             dir = nextDir;
         }
         return count;
+    }
+}
+
+public static class DictionaryBitExtension {
+    public static void AddOrUpdateValueBits<T, U>(this Dictionary<T, U> dict, T key, U value) where U : IBinaryNumber<U> where T : notnull {
+        if (!dict.TryGetValue(key, out var dictValue)) {
+            dict[key] = value;
+        } else {
+            dict[key] = dictValue | value;
+        }
+    }
+    public static bool HasValueBits<T, U>(this Dictionary<T, U> dict, T key, U value) where U : IBinaryNumber<U> where T : notnull {
+        if (!dict.TryGetValue(key, out var dictValue)) {
+            return false;
+        }
+        return (dictValue & value) == value;
     }
 }
