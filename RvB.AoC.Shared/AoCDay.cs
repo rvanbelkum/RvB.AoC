@@ -16,33 +16,28 @@ public enum HandleOutput {
 public class AoCDay {
     public HandleOutput HandleOutput { get; set; } = Shared.HandleOutput.Validate;
 
-    public (object? Result, long TimeInMs) DoPart1(PuzzleInput input, int benchmark) => DoPart("Part 1", input, Part1, benchmark);
+    public (object? Result, long TimeInMs) DoPart1(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 1", input, Part1, microSeconds, benchmark);
 
-    public (object? Result, long TimeInMs) DoPart2(PuzzleInput input, int benchmark) => DoPart("Part 2", input, Part2, benchmark);
+    public (object? Result, long TimeInMs) DoPart2(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 2", input, Part2, microSeconds, benchmark);
 
-    private static (object? Result, long TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part, int benchmark) {
+    private static (object? Result, long TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part, bool microSeconds, int benchmark) {
         Display($"\t{name}", ConsoleColor.Yellow);
-        object? result;
-        long timing = long.MaxValue;
-        do {
-            GC.Collect();
-            var stopWatch = Stopwatch.StartNew();
-            result = part(input);
-            stopWatch.Stop();         
-            //timing = Math.Min(stopWatch.ElapsedTicks * 1000000 / Stopwatch.Frequency, timing);
-            timing = Math.Min(stopWatch.ElapsedMilliseconds, timing);
-            benchmark -= 1;
-        } while (benchmark > 0);
+        object? result = null;
+        var timing = Benchmark.BenchmarkTime(() => result = part(input), benchmark, Benchmark.Measure.Min);
+        if (!microSeconds) {
+            timing /= 1000;
+        }
         if (result is not null) {
+            var metric = microSeconds ? "μs" : "ms";
             Display($"\tresult = {result}");
-            //Display($"\tFinished in {timing}μs\r\n", ConsoleColor.Green);
-            Display($"\tFinished in {timing}ms\r\n", ConsoleColor.Green);
+            Display($"\tFinished in {timing}{metric}\r\n", ConsoleColor.Green);
             if (result is string strResult) {
                 result = strResult.Replace(Environment.NewLine, "_");
             }
         }
         return (result, timing);
     }
+
 
     public virtual object? Part1(PuzzleInput input) => null;
     public virtual object? Part2(PuzzleInput input) => null;

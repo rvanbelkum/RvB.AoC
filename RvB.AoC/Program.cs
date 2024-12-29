@@ -48,7 +48,7 @@ internal class Program {
         }
     }
 
-    static (long, long) RunDay(int year, Type dayClass, int benchmark) {
+    static (long, long) RunDay(int year, Type dayClass, bool microSeconds, int benchmark) {
         long part1 = 0;
         long part2 = 0;
         if (dayClass is not null) {
@@ -66,9 +66,9 @@ internal class Program {
                 return (0, 0);
             }
             Display($"{year} - {dayClass.Name}");
-            (var result1, part1) = @base.DoPart1(input, benchmark);
+            (var result1, part1) = @base.DoPart1(input, microSeconds, benchmark);
             HandleResult(result1, dayClass.Name, "Part 1", assetsPath);
-            (var result2, part2) = @base.DoPart2(input, benchmark);
+            (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
             HandleResult(result2, dayClass.Name, "Part 2", assetsPath);
         }
         return (part1, part2);
@@ -91,7 +91,10 @@ internal class Program {
         public bool Validate { get; set; } = false;
 
         [Option('b', "Benchmark")]
-        public int Benchmark { get; set; } = 0;
+        public int Benchmark { get; set; } = 1;
+
+        [Option('u', "Micro", IsSwitch = true)]
+        public bool Microseconds { get; set; } = false;
     }
 
     static void Main(string[] args) {
@@ -117,15 +120,15 @@ internal class Program {
                 .OrderBy(t => int.Parse(t.Name.AsSpan()[3..]));
 
             if (parsedArgs.AllDays) {
-                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Benchmark))));
+                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Microseconds, parsedArgs.Benchmark))));
             } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}")!;
-                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Benchmark)));
+                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark)));
                 }
             } else if (parsedArgs.Latest) {
                 var dayClass = dayClasses.LastOrDefault()!;
-                timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Benchmark)));
+                timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark)));
             }
         }
         if (timings.Count > 1) {
