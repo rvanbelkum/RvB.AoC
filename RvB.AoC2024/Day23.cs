@@ -24,14 +24,10 @@ public class Day23 : AoCDay {
         return visited.Count;
     }
 
-    private static (string Id, int Count) GetLargestSet(HashSet<int> edges, ReadOnlySpan<int> vertices, List<int> set, Dictionary<string, (string Id, int Count)> cache) {
-        var id = string.Join(',', set);
-        if (cache.TryGetValue(id, out var value)) {
-            return value;
+    private static void GetLargestSet(HashSet<int> edges, ReadOnlySpan<int> vertices, List<int> set, ref List<int> maxSet) {
+        if (set.Count + vertices.Length <= maxSet.Count) {
+            return;
         }
-
-        string? maxSet = null;
-        int maxSetCount = 0;
         int i = 0;
         foreach (var vertex in vertices) {
             i += 1;
@@ -45,20 +41,13 @@ public class Day23 : AoCDay {
             }
             if (allConnected) {
                 set.Add(vertex);
-                var (nextId, count) = GetLargestSet(edges, vertices.Slice(i), set, cache);
-                if (count > maxSetCount) {
-                    maxSet = nextId;
-                    maxSetCount = count;
+                if (set.Count > maxSet.Count) {
+                    maxSet = new(set);
                 }
-                set.Remove(vertex);
+                GetLargestSet(edges, vertices.Slice(i), set, ref maxSet);
+                set.RemoveAt(set.Count - 1);
             }
         }
-        if (maxSet is null) {
-            cache[id] = (id, set.Count);
-            return (id, set.Count);
-        }
-        cache[id] = (maxSet, maxSetCount);
-        return (maxSet, maxSetCount);
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -82,19 +71,12 @@ public class Day23 : AoCDay {
             edges.Add((eId << 16) + sId);
         }
 
-        var maxSet = string.Empty;
-        var maxSetCount = 0;
-        var cache = new Dictionary<string, (string, int)>();
+        List<int> maxSet = [];
         var vertices = nodeName2Id.Select(v => v.Value).ToArray().AsSpan();
         int i = 0;
         foreach (var vertex in vertices) {
-            i += 1;
-            var (nextSet, count) = GetLargestSet(edges, vertices.Slice(i), [vertex], cache);
-            if (count > maxSetCount) {
-                maxSet = nextSet;
-                maxSetCount= count;
-            }
+            GetLargestSet(edges, vertices.Slice(i++), [vertex], ref maxSet);
         }
-        return string.Join(',', maxSet.Split(',').Select(m => nodeId2Name[int.Parse(m)]).Order());
+        return string.Join(',', maxSet!.Select(m => nodeId2Name[m]).Order());
     }
 }
