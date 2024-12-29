@@ -69,8 +69,8 @@ public class Day09 : AoCDay {
             position += length;
         }
         var checksum = 0L;
-        while (blocks.Count > 0) {
-            var blockToProcess = blocks[^1];
+        for (var block = blocks.Count - 1; block >= 0; block -= 1) {
+            var blockToProcess = blocks[block];
             if (TryExtractSpace(blockToProcess, out var emptySize, out var emptyPosition)) {
                 checksum += BlockChecksum((blockToProcess.Id, emptyPosition, blockToProcess.Length));
                 emptySize -= blockToProcess.Length;
@@ -81,7 +81,6 @@ public class Day09 : AoCDay {
             } else {
                 checksum += BlockChecksum((blockToProcess.Id, blockToProcess.StartPosition, blockToProcess.Length));
             }
-            blocks.Remove(blockToProcess);
         }
         return checksum;
 
@@ -91,7 +90,7 @@ public class Day09 : AoCDay {
             long positionFound = block.StartPosition;
             while (requested < spacesBySize.Length) {
                 if (spacesBySize[requested].Count > 0) {
-                    var pos = spacesBySize[requested].ElementAt(0);
+                    var pos = spacesBySize[requested].Min;
                     if (pos < positionFound) {
                         sizeFound = requested;
                         positionFound = pos;
