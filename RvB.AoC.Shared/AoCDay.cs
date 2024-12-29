@@ -22,18 +22,20 @@ public class AoCDay {
 
     private static (object? Result, long TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part, int benchmark) {
         Display($"\t{name}", ConsoleColor.Yellow);
-        GC.Collect();
         object? result;
         long timing = long.MaxValue;
         do {
+            GC.Collect();
             var stopWatch = Stopwatch.StartNew();
             result = part(input);
-            stopWatch.Stop();
+            stopWatch.Stop();         
+            //timing = Math.Min(stopWatch.ElapsedTicks * 1000000 / Stopwatch.Frequency, timing);
             timing = Math.Min(stopWatch.ElapsedMilliseconds, timing);
             benchmark -= 1;
         } while (benchmark > 0);
         if (result is not null) {
             Display($"\tresult = {result}");
+            //Display($"\tFinished in {timing}μs\r\n", ConsoleColor.Green);
             Display($"\tFinished in {timing}ms\r\n", ConsoleColor.Green);
             if (result is string strResult) {
                 result = strResult.Replace(Environment.NewLine, "_");
