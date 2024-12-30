@@ -21,11 +21,11 @@ public class Day22 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var pricesBySeq = new Dictionary<int, int>();
-        var priceBySeq = new HashSet<int>(2000);
-        foreach (var numStr in input.GetLinesAsSpans()) {
-            priceBySeq.Clear();
-            var secret = int.Parse(numStr);
+        var prices = new int[0xFFFFF];
+
+        Parallel.ForEach(input.AsLineArray, line => {
+            var priceBySeq = new Dictionary<int, int>(2000);
+            var secret = int.Parse(line);
             var prevPrice = 1;
             var last4Seq = 0;
             for (var i = 0; i < 4; i += 1) {
@@ -42,11 +42,11 @@ public class Day22 : AoCDay {
                 prevPrice = price;
                 last4Seq = (last4Seq << 5) + (diff + 9);
                 last4Seq &= 0xFFFFF;
-                if (priceBySeq.Add(last4Seq)) {
-                    pricesBySeq.AddOrUpdate(last4Seq, price);
+                if (priceBySeq.TryAdd(last4Seq, price)) {
+                    Interlocked.Add(ref prices[last4Seq], price);
                 }
             }
-        }
-        return pricesBySeq.Max(k => k.Value);
+        });
+        return prices.Max();
     }
 }
