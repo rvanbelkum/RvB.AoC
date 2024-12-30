@@ -23,13 +23,39 @@ public class Day16 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var grid = GridFactory.CreateCharGrid(input.AsSpan());
-        (GridPos Pos, GridPos Dir) start = (grid.Where(c => c.Value == 'S').Select(c => c.Pos).First(), Neighbors.East);
+        var startEnd = grid.Where(c => c.Value == 'S' | c.Value == 'E').ToArray();
+        var startIndex = startEnd[0].Value == 'S' ? 0 : 1;
+        var start = (startEnd[startIndex].Pos, Neighbors.East);
+        var endPos = startEnd[1 - startIndex].Pos;
 
-        var minDistance = Dijkstra.CalcMinimalDistance(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), 0);
+        var minDistance = Dijkstra.CalcMinimalDistance(start, n => n.Pos == endPos, GetNext, 0);
         var pathNodes = new HashSet<GridPos>();
-        foreach (var path in Dijkstra.GetMinimalPaths(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), minDistance)) {
+        foreach (var path in Dijkstra.GetMinimalPathsNodes(start, n => n.Pos == endPos, GetNext, minDistance)) {
             pathNodes.UnionWith(path.Select(p => p.Node.Pos));
         }
         return pathNodes.Count;
+
+        IEnumerable<((GridPos Pos, GridPos Dir) Node, int Distance)> GetNext((GridPos Pos, GridPos Dir) node) {
+            var dir = node.Dir;
+            var n = node.Pos.Shift(dir);
+            if (grid.TryGetValue(n, out var value) && value != '#') {
+                yield return ((n, dir), 1);
+            }
+            dir = dir.TurnRight();
+            n = node.Pos.Shift(dir);
+            if (grid.TryGetValue(n, out value) && value != '#') {
+                yield return ((n, dir), 1001);
+            }
+            dir = dir.TurnRight();
+            n = node.Pos.Shift(dir);
+            if (grid.TryGetValue(n, out value) && value != '#') {
+                yield return ((n, dir), 2001);
+            }
+            dir = dir.TurnRight();
+            n = node.Pos.Shift(dir);
+            if (grid.TryGetValue(n, out value) && value != '#') {
+                yield return ((n, dir), 1001);
+            }
+        }
     }
 }
