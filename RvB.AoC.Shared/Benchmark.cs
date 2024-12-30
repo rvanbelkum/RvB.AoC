@@ -98,8 +98,10 @@ public class Benchmark {
         //clean Garbage
         GC.Collect();
 
-        //warm up
-        action();
+        if (iterations > 1) {
+            //warm up
+            action();
+        }
 
         var timings = new long[iterations];
         using (var stopwatch = new TimeWatch()) {
