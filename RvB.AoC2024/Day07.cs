@@ -33,8 +33,8 @@ public class Day07 : AoCDay {
     private static bool Calc3(long target, long first, ReadOnlySpan<long> rest) {
         var res1 = first + rest[0];
         var res2 = first * rest[0];
-        var nrOfDigits = (int)Math.Floor(Math.Log10(rest[0])) + 1;
-        var res3 = first * (long)Math.Pow(10, nrOfDigits) + rest[0];
+        var nrOfDigits = MathEx.GetDigitCount(rest[0]);
+        var res3 = first * MathEx.Pow(10, nrOfDigits) + rest[0];
 
         if (rest.Length == 1) {
             return res1 == target || res2 == target || res3 == target;
@@ -57,7 +57,7 @@ public class Day07 : AoCDay {
         foreach (var line in input.GetLinesAsSpans()) {
             var (result, parts) = line.SplitSpan(": ");
             var target = long.Parse(result);
-            var numbers = parts.SplitSpan(" ").ToNumberArray<long>();
+            var numbers = parts.SplitSpan(' ').ToNumberArray<long>();
             if (Calc3(target, numbers[0], numbers.AsSpan()[1..])) {
                 sum += target;
             }

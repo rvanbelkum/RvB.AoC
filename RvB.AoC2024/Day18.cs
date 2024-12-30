@@ -1,14 +1,6 @@
 namespace RvB.AoC2024;
 
 public class Day18 : AoCDay {
-    private static IEnumerable<(GridPos Pos, int Distance)> GetNext(Grid<bool> grid, GridPos pos) {
-        foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
-            if (grid[n])
-                continue;
-            yield return (n, 1);
-        }
-    }
-
     public override object? Part1(PuzzleInput input) {
         const int Width = 71;
         const int Height = 71;
@@ -26,7 +18,15 @@ public class Day18 : AoCDay {
         }
         GridPos start = (0, 0);
         GridPos end = (Width - 1, Height - 1);
-        return Dijkstra.CalcMinimalDistance(start, end, n => GetNext(grid, n));
+        return Dijkstra.CalcMinimalDistance(start, end, GetNext);
+
+        IEnumerable<(GridPos Pos, int Distance)> GetNext(GridPos pos) {
+            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
+                if (grid[n])
+                    continue;
+                yield return (n, 1);
+            }
+        }
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -45,9 +45,9 @@ public class Day18 : AoCDay {
             grid[x, y] = true;
             n += 1;
             if (n == Steps) {
-                potentialBlockers = Dijkstra.GetMinimalPath(start, end, n => GetNext(grid, n)).Select(p => p.Node).ToHashSet();
+                potentialBlockers = Dijkstra.GetMinimalPathNodes(start, end, GetNext,0).Select(p => p.Node).ToHashSet();
             } else if (n > Steps && potentialBlockers.Contains((x, y))) {
-                potentialBlockers = Dijkstra.GetMinimalPath(start, end, n => GetNext(grid, n)).Select(p => p.Node).ToHashSet();
+                potentialBlockers = Dijkstra.GetMinimalPathNodes(start, end, GetNext, 0).Select(p => p.Node).ToHashSet();
                 if (potentialBlockers.Count == 0) {
                     blocking = (x, y);
                     break;
@@ -55,5 +55,13 @@ public class Day18 : AoCDay {
             }
         }
         return $"{blocking.Col},{blocking.Row}";
+
+        IEnumerable<(GridPos Pos, int Distance)> GetNext(GridPos pos) {
+            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
+                if (grid[n])
+                    continue;
+                yield return (n, 1);
+            }
+        }
     }
 }
