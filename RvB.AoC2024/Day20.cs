@@ -9,12 +9,15 @@ public class Day20 : AoCDay {
         }
     }
 
-    private static int GetCheats(Grid<char> grid, GridPos source, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
+    private static int CountCheats(Grid<char> grid, GridPos source, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
         var count = 0;
+        // Visit all open cells at most a manhattan distance of maxDistance away from source and determine if it's a potential cheat path end.
         for (var dRow = -maxCheatLength; dRow <= maxCheatLength; dRow += 1) {
-            for (var dCol = -maxCheatLength + Math.Abs(dRow); dCol <= maxCheatLength - Math.Abs(dRow); dCol += 1) {
-                var pos = source.Shift(dCol, dRow);
-                if (grid.InBounds(pos) && grid[pos] == '.') {
+            var cStart = Math.Max(-source.Col, -maxCheatLength + Math.Abs(dRow));
+            var cEnd = Math.Min(maxCheatLength - Math.Abs(dRow), grid.Width - 1 - source.Col);
+            for (var dCol = cStart; dCol <= cEnd; dCol += 1) {
+                var pos = source.Move(dCol, dRow);
+                if (grid.TryGetValue(pos, out var value) && value == '.') {
                     var dist = Math.Abs(dRow) + Math.Abs(dCol);
                     if (dist + distances[pos] <= maxDistance)
                         count += 1;
@@ -24,11 +27,12 @@ public class Day20 : AoCDay {
         return count;
     }
 
-    private static int GetCheatPathCount(Grid<char> grid, IEnumerable<(GridPos Node, int Distance)> minPath, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
+    private static int GetCheatPathCount(Grid<char> grid, (GridPos Node, int Distance)[] minPath, Dictionary<GridPos, int> distances, int maxCheatLength, int maxDistance) {
         var cheatCount = 0;
-        foreach (var (pos, dist) in minPath) {
-            cheatCount += GetCheats(grid, pos, distances, maxCheatLength, maxDistance - dist);
-        }
+        Parallel.ForEach(minPath, p => {
+            var count = CountCheats(grid, p.Node, distances, maxCheatLength, maxDistance - p.Distance);
+            Interlocked.Add(ref cheatCount, count);
+        });
         return cheatCount;
     }
 
@@ -38,8 +42,8 @@ public class Day20 : AoCDay {
         var end = grid.Where(c => c.Value == 'E').Select(c => c.Pos).First();
         grid[start] = grid[end] = '.';
 
-        var minPath = Dijkstra.GetMinimalPath(start, end, n => GetNext(grid, n), 0);
-        var minPathLength = minPath.Last().Distance;
+        var minPath = Dijkstra.GetMinimalPath(start, end, n => GetNext(grid, n), 0).ToArray();
+        var minPathLength = minPath[^1].Distance;
         var distances = minPath.ToDictionary(p => p.Node, p => minPathLength - p.Distance);
         return GetCheatPathCount(grid, minPath, distances, maxCheatLength, minPathLength - minSave);
     }
