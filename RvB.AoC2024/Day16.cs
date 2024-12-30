@@ -25,11 +25,10 @@ public class Day16 : AoCDay {
         var grid = GridFactory.CreateCharGrid(input.AsSpan());
         (GridPos Pos, GridPos Dir) start = (grid.Where(c => c.Value == 'S').Select(c => c.Pos).First(), Neighbors.East);
 
+        var minDistance = Dijkstra.CalcMinimalDistance(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), 0);
         var pathNodes = new HashSet<GridPos>();
-        foreach (var path in Dijkstra.GetMinimalPaths(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), 0)) {
-            foreach (var (node, _) in path) {
-                pathNodes.Add(node.Pos);
-            }
+        foreach (var path in Dijkstra.GetMinimalPaths(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), minDistance)) {
+            pathNodes.UnionWith(path.Select(p => p.Node.Pos));
         }
         return pathNodes.Count;
     }

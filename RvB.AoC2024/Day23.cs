@@ -24,6 +24,8 @@ public class Day23 : AoCDay {
         return visited.Count;
     }
 
+    private static Lock s_lock = new();
+
     private static void GetLargestSet(HashSet<int> edges, ReadOnlySpan<int> vertices, List<int> set, ref List<int> maxSet) {
         if (set.Count + vertices.Length <= maxSet.Count) {
             return;
@@ -42,7 +44,12 @@ public class Day23 : AoCDay {
             if (allConnected) {
                 set.Add(vertex);
                 if (set.Count > maxSet.Count) {
-                    maxSet = new(set);
+                    lock (s_lock) {
+                        // Test again since we now have the lock
+                        if (set.Count > maxSet.Count) {
+                            maxSet = new(set);
+                        }
+                    }
                 }
                 GetLargestSet(edges, vertices.Slice(i), set, ref maxSet);
                 set.RemoveAt(set.Count - 1);
@@ -72,11 +79,11 @@ public class Day23 : AoCDay {
         }
 
         List<int> maxSet = [];
-        var vertices = nodeName2Id.Select(v => v.Value).ToArray().AsSpan();
-        int i = 0;
-        foreach (var vertex in vertices) {
-            GetLargestSet(edges, vertices.Slice(i++), [vertex], ref maxSet);
-        }
+        var vertices = nodeName2Id.Select(v => v.Value).ToArray();
+        Parallel.ForEach(Enumerable.Range(0, vertices.Length), index => {
+            GetLargestSet(edges, vertices.AsSpan().Slice(index + 1), [vertices[index]], ref maxSet);
+
+        });
         return string.Join(',', maxSet!.Select(m => nodeId2Name[m]).Order());
     }
 }
