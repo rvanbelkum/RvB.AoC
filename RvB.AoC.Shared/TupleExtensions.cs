@@ -22,6 +22,10 @@ public static class TupleExtensions {
         => (position.X + distance.X, position.Y + distance.Y);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static (T X, T Y) Move<T>(this (T X, T Y) position, T distanceX, T distanceY) where T : INumber<T>
+        => (position.X + distanceX, position.Y + distanceY);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static (int X, int Y) Move(this (int X, int Y) position, (int X, int Y) distance)
         => (position.X + distance.X, position.Y + distance.Y);
 }
