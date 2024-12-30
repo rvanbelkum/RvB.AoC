@@ -69,6 +69,24 @@ public static class MathEx {
         };
     }
 
+    public static long Pow(long num, int exp) {
+        if (exp == 0)
+            return 1;
+        var result = num;
+        exp -= 1;
+        while (exp > 0) {
+            var (div, rem) = Math.DivRem(exp, 2);
+            if (rem == 0) {
+                result *= result;
+                exp = div;
+            } else {
+                result *= num;
+                exp -= 1;
+            }
+        }
+        return result;
+    }
+
     public static T GCD<T>(T a, T b) where T : INumber<T> {
         while (b != T.Zero) {
             (a, b) = (b, a % b);
