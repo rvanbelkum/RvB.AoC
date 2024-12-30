@@ -16,7 +16,7 @@ public class Day17 : AoCDay {
 
         Node start = ((0, 0), string.Empty);
 
-        var paths = Dijkstra.GetMinimalPath(start, n => n.Pos.X == 3 && n.Pos.Y == 3, GetNext, 0).ToArray();
+        var paths = Dijkstra.GetMinimalPath(start, n => n.Pos == (3, 3), GetNext, 0).ToArray();
         return paths.Last().Node.Path;
 
         IEnumerable<(Node, int)> GetNext(Node node) {
