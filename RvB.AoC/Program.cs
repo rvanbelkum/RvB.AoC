@@ -141,23 +141,19 @@ internal class Program {
             }
         }
         if (timings.Count > 1) {
-            var table = new ASCIITable([
-                (6, ASCIITable.Alignment.Center, ConsoleColor.Gray),
-                (4, ASCIITable.Alignment.Center, ConsoleColor.Gray),
-                (8, ASCIITable.Alignment.Right, ConsoleColor.White),
-                (8, ASCIITable.Alignment.Right, ConsoleColor.White)
-                ], ConsoleColor.Cyan);
-            table.DrawHeader([
-                ("Year", ASCIITable.Alignment.Center),
-                ("Day", ASCIITable.Alignment.Center),
-                ("Part 1", ASCIITable.Alignment.Center),
-                ("Part 2", ASCIITable.Alignment.Center),
-                ], ConsoleColor.Yellow);
-            foreach (var (year, day, time) in timings) {
-                table.DrawRow([year.ToString(), day[3..], time.Part1.ToString(), time.Part2.ToString()]);
-            }
-            table.DrawFooter();
-            WriteLine();
+            var tableOptions = new ASCIITableOptions() {
+                ColumnCount = 4,
+                BorderColor = ConsoleColor.Cyan,
+                HorizontalPadding = 2,
+                DefaultHeaderAlignment = Alignment.Center,
+                ColumnAlignments = [Alignment.Center, Alignment.Center, Alignment.Right, Alignment.Right],
+                ColumnColors = [ConsoleColor.Gray, ConsoleColor.Gray, ConsoleColor.White, ConsoleColor.White],
+            };
+            ASCIITable.DrawTable(
+                tableOptions,
+                ["Year", "Day", "Part 1", "Part 2"],
+                timings.Select(t => new string[] { $"{t.Year}", $"{t.Day[3..]}", $"{t.Time.Part1:n0}", $"{t.Time.Part2:n0}" })
+                );
         }
         if (validationErrors.Count > 0) {
             WriteLine("Valudation Errors");
