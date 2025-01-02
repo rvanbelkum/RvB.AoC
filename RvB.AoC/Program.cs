@@ -1,7 +1,7 @@
 ﻿#pragma warning disable IDE0005
 global using System.Diagnostics;
 global using RvB.AoC.Shared;
-global using static RvB.AoC.Shared.Utils;
+global using static RvB.AoC.Shared.Display;
 #pragma warning restore IDE0005
 
 using System.Reflection;
@@ -12,7 +12,7 @@ namespace RvB.AoC;
 internal class Program {
     private static HandleOutput s_handleOutput = HandleOutput.Save;
 
-    private static void HandleResult(object? result, string day, string part, string assetsPath) {
+    private static void HandleResult(object? result, int year, string day, string part, string assetsPath, List<string> validationErrors) {
         if (result is not null) {
             var filename = Path.Combine(assetsPath, "Results.txt");
             Dictionary<string, string> results = [];
@@ -37,18 +37,26 @@ internal class Program {
                             result = valueArray.Item1;
                         }
                         if (value != result.ToString()) {
-                            Display($"Validation failed. Expected: [{value}], result: [{result}]", ConsoleColor.Red);
+                            validationErrors.Add($"[{year} {key}] Validation failed. Expected: [{value}], result: [{result}]");
+                            WriteLine($"Validation failed. Expected: [{value}], result: [{result}]", ConsoleColor.Red);
                             if (Debugger.IsAttached) {
                                 Debugger.Break();
                             }
                         }
+                    } else {
+                        validationErrors.Add($"[{year} {key}] Validation failed: Known good result not found.");
+                    }
+                } else {
+                    var error = $"[{year}] Validation failed: Cannot find results file.";
+                    if (!validationErrors.Contains(error)) {
+                        validationErrors.Add(error);
                     }
                 }
             }
         }
     }
 
-    static (long, long) RunDay(int year, Type dayClass, bool microSeconds, int benchmark) {
+    static (long, long) RunDay(int year, Type dayClass, bool microSeconds, int benchmark, List<string> validationErrors) {
         long part1 = 0;
         long part2 = 0;
         if (dayClass is not null) {
@@ -62,14 +70,14 @@ internal class Program {
             }
             var @base = (AoCDay?)Activator.CreateInstance(dayClass);
             if (@base is null) {
-                Display($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
+                WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
                 return (0, 0);
             }
-            Display($"{year} - {dayClass.Name}");
+            WriteLine($"{year} - {dayClass.Name}");
             (var result1, part1) = @base.DoPart1(input, microSeconds, benchmark);
-            HandleResult(result1, dayClass.Name, "Part 1", assetsPath);
+            HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath, validationErrors);
             (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
-            HandleResult(result2, dayClass.Name, "Part 2", assetsPath);
+            HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath, validationErrors);
         }
         return (part1, part2);
     }
@@ -110,6 +118,7 @@ internal class Program {
         if (parsedArgs.Years is null) {
             return;
         }
+        List<string> validationErrors = [];
         if (parsedArgs.Validate) {
             s_handleOutput = HandleOutput.Validate;
         }
@@ -120,30 +129,44 @@ internal class Program {
                 .OrderBy(t => int.Parse(t.Name.AsSpan()[3..]));
 
             if (parsedArgs.AllDays) {
-                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Microseconds, parsedArgs.Benchmark))));
+                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
             } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}")!;
-                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark)));
+                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
                 }
             } else if (parsedArgs.Latest) {
                 var dayClass = dayClasses.LastOrDefault()!;
-                timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark)));
+                timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
             }
         }
         if (timings.Count > 1) {
-            Console.WriteLine();
-            Console.WriteLine("Timing overview");
-            Console.WriteLine();
-            Console.WriteLine($"|  Year  | Day  |  Part1  |  Part2  |");
-            Console.WriteLine($"|-----------------------------------|");
+            var table = new ASCIITable([
+                (6, ASCIITable.Alignment.Center, ConsoleColor.Gray),
+                (4, ASCIITable.Alignment.Center, ConsoleColor.Gray),
+                (8, ASCIITable.Alignment.Right, ConsoleColor.White),
+                (8, ASCIITable.Alignment.Right, ConsoleColor.White)
+                ], ConsoleColor.Cyan);
+            table.DrawHeader([
+                ("Year", ASCIITable.Alignment.Center),
+                ("Day", ASCIITable.Alignment.Center),
+                ("Part 1", ASCIITable.Alignment.Center),
+                ("Part 2", ASCIITable.Alignment.Center),
+                ], ConsoleColor.Yellow);
             foreach (var (year, day, time) in timings) {
-                Console.WriteLine($"|  {year}  |  {day[3..]}  | {time.Part1,7:n0} | {time.Part2,7:n0} |");
+                table.DrawRow([year.ToString(), day[3..], time.Part1.ToString(), time.Part2.ToString()]);
             }
-            Console.WriteLine($"|-----------------------------------|");
-            Console.WriteLine();
+            table.DrawFooter();
+            WriteLine();
         }
-        Display("Program finished. Press [enter] to quit.");
+        if (validationErrors.Count > 0) {
+            WriteLine("Valudation Errors");
+            foreach (var error in validationErrors) {
+                WriteLine(error, ConsoleColor.Red);
+            }
+            WriteLine();
+        }
+        WriteLine("Program finished. Press [enter] to quit.");
         Console.ReadLine();
     }
 }
