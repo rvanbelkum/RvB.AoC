@@ -1,9 +1,4 @@
-﻿#pragma warning disable IDE0005
-
-#pragma warning restore IDE0005
-using System.Diagnostics;
-using System.Reflection;
-using static RvB.AoC.Shared.Utils;
+﻿using static RvB.AoC.Shared.Display;
 
 namespace RvB.AoC.Shared;
 
@@ -14,14 +9,14 @@ public enum HandleOutput {
 }
 
 public class AoCDay {
-    public HandleOutput HandleOutput { get; set; } = Shared.HandleOutput.Validate;
+    public HandleOutput HandleOutput { get; set; } = HandleOutput.Validate;
 
     public (object? Result, long TimeInMs) DoPart1(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 1", input, Part1, microSeconds, benchmark);
 
     public (object? Result, long TimeInMs) DoPart2(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 2", input, Part2, microSeconds, benchmark);
 
     private static (object? Result, long TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part, bool microSeconds, int benchmark) {
-        Display($"\t{name}", ConsoleColor.Yellow);
+        WriteLine($"\t{name}", ConsoleColor.Yellow);
         object? result = null;
         var timing = Benchmark.BenchmarkTime(() => result = part(input), benchmark, Benchmark.Measure.Min);
         if (!microSeconds) {
@@ -29,8 +24,8 @@ public class AoCDay {
         }
         if (result is not null) {
             var metric = microSeconds ? "μs" : "ms";
-            Display($"\tresult = {result}");
-            Display($"\tFinished in {timing}{metric}\r\n", ConsoleColor.Green);
+            WriteLine($"\tresult = {result}");
+            WriteLine($"\tFinished in {timing}{metric}\r\n", ConsoleColor.Green);
             if (result is string strResult) {
                 result = strResult.Replace(Environment.NewLine, "_");
             }
