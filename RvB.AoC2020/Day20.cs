@@ -142,8 +142,8 @@ class Day20 : AoCDay {
 
     private static List<ImageTile> ParseTiles(PuzzleInput input) {
         List<ImageTile> tiles = [];
-        foreach (var tilesDef in input.GetSectionsAsSpans()) {
-            var enumerator = tilesDef.SplitAnySpan(["\r\n", "\n"]);
+        foreach (var tilesDef in input.AsSections()) {
+            var enumerator = tilesDef.GetLines();
             _ = enumerator.TryTake(out var title);
             var id = int.Parse(title.SplitSpan(' ').Last()[..^1]);
 

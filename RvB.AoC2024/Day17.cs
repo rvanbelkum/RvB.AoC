@@ -59,12 +59,12 @@ public class Day17 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (registerSection, programSection) = input.GetSectionsAsSpans();
-        var (regASpan, regBSpan, regCSpan) = registerSection.SplitAnySpan(["\r\n", "\n"]);
+        var (registerSection, programSection) = input.AsSections();
+        var (regASpan, regBSpan, regCSpan) = registerSection.GetLines();
         regASpan.SplitSpan(": ").Skip(1).TryTake(out long regA);
         regBSpan.SplitSpan(": ").Skip(1).TryTake(out long regB);
         regCSpan.SplitSpan(": ").Skip(1).TryTake(out long regC);
-        var program = programSection.SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
+        var program = programSection.AsSpan().SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
 
         return string.Join(',', RunProgram(program, regA, regB, regC));
     }
@@ -78,11 +78,11 @@ public class Day17 : AoCDay {
          * These values can then be used to determine the values of A that produce the last 2 digits (range: 8*previous .. 8*previous+7)
          * Etc.
          */
-        var (registerSection, programSection) = input.GetSectionsAsSpans();
-        var (_, regBSpan, regCSpan) = registerSection.SplitAnySpan(["\r\n", "\n"]);
+        var (registerSection, programSection) = input.AsSections();
+        var (_, regBSpan, regCSpan) = registerSection.GetLines();
         regBSpan.SplitSpan(": ").Skip(1).TryTake(out long regB);
         regCSpan.SplitSpan(": ").Skip(1).TryTake(out long regC);
-        var program = programSection.SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
+        var program = programSection.AsSpan().SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
 
         var expected = new List<int>();
         List<long> possibleRegA = [0];

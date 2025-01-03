@@ -8,11 +8,12 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (rules, mol) = input.GetSectionsAsSpans();
+        var (rules, m) = input.AsSections();
+        var mol = m.AsSpan();
         var molecule = mol.ToString();
 
         HashSet<string> mutations = [];
-        foreach (var rule in rules.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var rule in rules.GetLines()) {
             var (l, r) = rule.SplitSpan(" => ");
             var i = mol.IndexOf(l);
             while (i != -1 && i < mol.Length) {
@@ -21,8 +22,8 @@ public class Day19 : AoCDay {
                     break;
                 }
                 i += j;
-                var m = molecule[..i] + r.ToString() + molecule[(i + l.Length)..];
-                mutations.Add(m);
+                var mutation = molecule[..i] + r.ToString() + molecule[(i + l.Length)..];
+                mutations.Add(mutation);
                 i += 1;
             }
         }
@@ -30,11 +31,12 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (rules, mol) = input.GetSectionsAsSpans();
+        var (rules, m) = input.AsSections();
+        var mol = m.AsSpan();
         var molecule = Reverse(mol.ToString());
 
         Dictionary<string, string> reps = [];
-        foreach (var rule in rules.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var rule in rules.GetLines()) {
             var (l, r) = rule.SplitSpan(" => ");
             reps.Add(Reverse(r.ToString()), Reverse(l.ToString()));
         }

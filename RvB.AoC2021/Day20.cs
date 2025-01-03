@@ -4,7 +4,8 @@ public class Day20 : AoCDay {
     private Grid<bool> EnhanceImage(PuzzleInput input, int passes) {
         const int margin = 1;
 
-        var (algorithm, inputImage) = input.GetSectionsAsSpans();
+        var (algo, inputImage) = input.AsSections();
+        var algorithm = algo.AsSpan();
 
         /* If algorithm[0] == '#' && algorithm[^1] == '.', all "outerspace" will toggle on and off on each pass.
          * After each odd number of passes, all outerspace equals '#'

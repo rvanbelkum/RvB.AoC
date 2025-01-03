@@ -21,12 +21,12 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
-        var towels = section1.SplitSpan(", ").ToArray();
+        var (section1, section2) = input.AsSections();
+        var towels = section1.AsSpan().SplitSpan(", ").ToArray();
 
         var cache = new Dictionary<string, bool>();
         var valid = 0;
-        foreach (var pattern in section2.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var pattern in section2.GetLines()) {
             if (CanBeCreated(pattern, towels, cache)) {
                 valid += 1;
             }
@@ -53,12 +53,12 @@ public class Day19 : AoCDay {
 
 
     public override object? Part2(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
-        var towels = section1.SplitSpan(", ").ToArray();
+        var (section1, section2) = input.AsSections();
+        var towels = section1.AsSpan().SplitSpan(", ").ToArray();
 
         var cache = new Dictionary<string, long>();
         var combinations = 0L;
-        foreach (var pattern in section2.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var pattern in section2.GetLines()) {
             combinations += CountCombinations(pattern, towels, cache);
         }
         return combinations;

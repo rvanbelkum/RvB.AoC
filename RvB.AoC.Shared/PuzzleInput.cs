@@ -66,6 +66,8 @@ public ref struct PuzzleSection {
 
     public static implicit operator ReadOnlySpan<char>(PuzzleSection section) => section._text;
 
+    public ReadOnlySpan<char> AsSpan() => _text;
+
     public readonly SpanSplitEnumerable9 GetLines()
         => _text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions);
 
@@ -99,6 +101,18 @@ public ref struct PuzzleSections {
             }
             return _length.Value;
         }
+    }
+
+    public bool TryTake(out PuzzleSection section1) {
+        var enumerator = GetEnumerator();
+        if (!enumerator.MoveNext())
+            goto failed;
+        section1 = enumerator.Current;
+        _text = enumerator.GetRemainder();
+        return true;
+    failed:
+        section1 = default;
+        return false;
     }
 
     public bool TryTake(out PuzzleSection section1, out PuzzleSection section2) {

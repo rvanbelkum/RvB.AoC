@@ -3,8 +3,8 @@ namespace RvB.AoC2020;
 class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         List<List<int>> decks = [];
-        foreach (var section in input.GetSectionsAsSpans()) {
-            decks.Add(section.SplitAnySpan(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
+        foreach (var section in input.AsSections()) {
+            decks.Add(section.GetLines().Skip(1).ToNumberList<int>());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;
@@ -22,7 +22,7 @@ class Day22 : AoCDay {
         return score;
     }
 
-    int SubGameWinner(List<int>[] decks) {
+    static int SubGameWinner(List<int>[] decks) {
         var prevs = new List<string>();
         while (decks[0].Count > 0 && decks[1].Count > 0) {
 
@@ -48,8 +48,8 @@ class Day22 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         List<List<int>> decks = [];
-        foreach (var section in input.GetSectionsAsSpans()) {
-            decks.Add(section.SplitAnySpan(["\r\n", "\n"]).Skip(1).ToNumberList<int>());
+        foreach (var section in input.AsSections()) {
+            decks.Add(section.GetLines().Skip(1).ToNumberList<int>());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;
@@ -58,7 +58,7 @@ class Day22 : AoCDay {
                     decks[0].Skip(1).Take(decks[0][0]).ToList(),
                     decks[1].Skip(1).Take(decks[1][0]).ToList()
                 };
-                winDeckNr = SubGameWinner(subDecks);
+                winDeckNr = Day22.SubGameWinner(subDecks);
             } else if (decks[0][0] < decks[1][0]) {
                 winDeckNr = 1;
             }

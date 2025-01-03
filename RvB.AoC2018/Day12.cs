@@ -11,15 +11,16 @@ class Day12 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        string[] items = input.AsLineArray;
-        string initialState = items[0].Split(": ")[1];
+        var (section1, section2) = input.AsSections();
+        var (_, initialState) = section1.AsSpan().SplitSpan(": ");
+
         var rules = new List<Rule>();
-        for (int i = 2; i < items.Length; ++i) {
-            string[] parts = items[i].Split(" => ");
-            rules.Add(new Rule(parts[0], parts[1][0]));
+        foreach (var ruleDef in section2.GetLines()) {
+            var (rule, outcome) = ruleDef.SplitSpan(" => ");
+            rules.Add(new Rule(rule.ToString(), outcome[0]));
         }
 
-        string state = ".........." + initialState + ".....";
+        string state = ".........." + initialState.ToString() + ".....";
         int leftOffset = 10;
         //Console.WriteLine(state);
         for (int g = 0; g < 20; ++g) {
@@ -60,9 +61,9 @@ class Day12 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
+        var (section1, section2) = input.AsSections();
 
-        var (_, stateSpan) = section1.SplitSpan(": ");
+        var (_, stateSpan) = section1.AsSpan().SplitSpan(": ");
 
         var grid = new SparseGrid<bool>(stateSpan.Length, 1) {
             AutoGrow = SparseGridBehavior.Autogrow
@@ -72,7 +73,7 @@ class Day12 : AoCDay {
         }
 
         var rules = new HashSet<int>(32);
-        foreach (var ruleDef in section2.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var ruleDef in section2.GetLines()) {
             var (rule, outcome) = ruleDef.SplitSpan(" => ");
             if (outcome[0] == '#') {
                 var v = 0;

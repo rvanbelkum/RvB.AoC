@@ -6,8 +6,8 @@ public class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var puzzleParts = input.AsSplitEmptyLines;
-        var gridLines = puzzleParts[0].AsLineArray;
+        var (section1, section2) = input.AsSections();
+        var gridLines = section1.GetLines().ToArray();
         char[][] grid = new char[gridLines.Length][];
         int lineNr = 0;
         foreach (var line in gridLines) {
@@ -16,19 +16,16 @@ public class Day22 : AoCDay {
         int y = 0;
         int x = grid[y].Select((c, i) => new { c, i }).Where(p => p.c == '.').Select(p => p.i).First();
 
-        var re = new Regex("(\\d+)+");
-        var matches = re.Matches(puzzleParts[1]);
-        var lengths = matches.Select(c => int.Parse(c.Value)).ToArray();
-
-        re = new Regex("([^\\d]+)+");
-        matches = re.Matches(puzzleParts[1]);
-        var rotations = matches.Select(c => c.Value[0]).ToArray();
+        var directions = section2.AsSpan();
 
         var dirs = new (int, int)[] { (1, 0), (0, 1), (-1, 0), (0, -1) };
-        var dirChars = new char[] { '>', 'v', '<', '^' };
         int dirIndex = 0;
-        for (int n = 0; n < lengths.Length; n++) {
-            var l = lengths[n];
+        while (directions.Length > 0) {
+            var l = 0;
+            while (directions.Length > 0 && char.IsDigit(directions[0])) {
+                l = 10 * l + (directions[0] - '0');
+                directions = directions.Slice(1);
+            }
             var (dx, dy) = dirs[dirIndex];
             for (int i = 0; i < l; i++) {
                 var (x1, y1) = (x + dx, y + dy);
@@ -52,11 +49,13 @@ public class Day22 : AoCDay {
                     break;
                 }
             }
-            if (n < rotations.Length) {
-                if (rotations[n] == 'R')
+            if (directions.Length > 0) {
+                if (directions[0] == 'R') {
                     dirIndex = (dirIndex + 1) % dirs.Length;
-                else
+                } else {
                     dirIndex = (dirIndex + dirs.Length - 1) % dirs.Length;
+                }
+                directions = directions.Slice(1);
             }
         }
         result = 1000 * (y + 1) + 4 * (x + 1) + dirIndex;
@@ -68,8 +67,8 @@ public class Day22 : AoCDay {
         long result = 0;
 
         int blockSize = 50;
-        var puzzleParts = input.AsSplitEmptyLines;
-        var gridLines = puzzleParts[0].AsLineArray;
+        var (section1, section2) = input.AsSections();
+        var gridLines = section1.GetLines().ToArray();
         char[][] grid = new char[gridLines.Length][];
         int lineNr = 0;
         foreach (var line in gridLines) {
@@ -78,16 +77,9 @@ public class Day22 : AoCDay {
         int y = 0;
         int x = grid[y].Select((c, i) => new { c, i }).Where(p => p.c == '.').Select(p => p.i).First();
 
-        var re = new Regex("(\\d+)+");
-        var matches = re.Matches(puzzleParts[1]);
-        var lengths = matches.Select(c => int.Parse(c.Value)).ToArray();
-
-        re = new Regex("([^\\d]+)+");
-        matches = re.Matches(puzzleParts[1]);
-        var rotations = matches.Select(c => c.Value[0]).ToArray();
+        var directions = section2.AsSpan();
 
         var dirs = new (int, int)[] { (1, 0), (0, 1), (-1, 0), (0, -1) };
-        var dirChars = new char[] { '>', 'v', '<', '^' };
         int dirIndex = 0;
 
         /*
@@ -132,7 +124,7 @@ public class Day22 : AoCDay {
             (c) => (0, 3 * BS - c.Item2 - 1, 0),
             (c) => (c.Item2 - BS, 2 * BS, 1),
             (c) => (BS, 3 * BS - c.Item2 - 1, 0),
-            (c) => (c.Item2 - 2 * BS, 0, 1) 
+            (c) => (c.Item2 - 2 * BS, 0, 1)
         };
         var Top = new Func<(int, int), (int, int, int)>[] {
             (c) => (BS, BS + c.Item1, 0),
@@ -140,8 +132,12 @@ public class Day22 : AoCDay {
             (c) => (c.Item1 - 2 * BS, 4 * BS - 1, 3)
         };
 
-        for (int n = 0; n < lengths.Length; n++) {
-            var l = lengths[n];
+        while (directions.Length > 0) {
+            var l = 0;
+            while (directions.Length > 0 && char.IsDigit(directions[0])) {
+                l = 10 * l + (directions[0] - '0');
+                directions = directions.Slice(1);
+            }
             var (dx, dy) = dirs[dirIndex];
             for (int i = 0; i < l; i++) {
                 var (x1, y1) = (x + dx, y + dy);
@@ -169,11 +165,13 @@ public class Day22 : AoCDay {
                 }
                 dirIndex = newDirIndex;
             }
-            if (n < rotations.Length) {
-                if (rotations[n] == 'R')
+            if (directions.Length > 0) {
+                if (directions[0] == 'R') {
                     dirIndex = (dirIndex + 1) % dirs.Length;
-                else
+                } else {
                     dirIndex = (dirIndex + dirs.Length - 1) % dirs.Length;
+                }
+                directions = directions.Slice(1);
             }
         }
         result = 1000 * (y + 1) + 4 * (x + 1) + dirIndex;

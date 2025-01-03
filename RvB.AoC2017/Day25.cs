@@ -2,15 +2,15 @@ namespace RvB.AoC2017;
 
 public class Day25 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var sections = input.GetSectionsAsSpans();
+        var sections = input.AsSections();
         sections.TryTake(out var prolog);
-        var (stateLine, stepLine) = prolog.SplitAnySpan(["\r\n", "\n"]);
+        var (stateLine, stepLine) = prolog.GetLines();
         var currState = stateLine[^2];
         stepLine.SplitSpan(' ').Reverse().Skip(1).TryTake<int>(out var stepCount);
 
         Dictionary<char, (int Value, int Move, char NextState)[]> states = [];
         foreach (var section in sections) {
-            var lines = section.SplitAnySpan(["\r\n", "\n"]);
+            var lines = section.GetLines();
             lines.TryTake(out var line);
             var stateName = line[^2];
             var conditions = new (int Value, int Move, char NextState)[2];

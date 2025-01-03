@@ -4,25 +4,20 @@ public class Day05 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        bool first = true;
-        ReadOnlySpan<char> section0 = default;
         var maps = new List<List<(long Dst, long Src, long Length)>>();
-        foreach (var section in input.GetSectionsAsSpans(SpanSplitOptions.RemoveEmptyEntries)) {
-            if (first) {
-                section0 = section;
-                first = false;
-            } else {
-                var map = new List<(long Dst, long Src, long Length)>();
-                foreach (var line in section.SplitSpan("\r\n").Skip(1)) {
-                    var (map0, map1, map2) = line.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries);
-                    map.Add((long.Parse(map0), long.Parse(map1), long.Parse(map2)));
-                }
-                maps.Add(map);
+        var sections = input.AsSections();
+        sections.TryTake(out var section0);
+        foreach (var section in sections) {
+            var map = new List<(long Dst, long Src, long Length)>();
+            foreach (var line in section.GetLines().Skip(1)) {
+                var (map0, map1, map2) = line.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries);
+                map.Add((long.Parse(map0), long.Parse(map1), long.Parse(map2)));
             }
+            maps.Add(map);
         }
 
         result = int.MaxValue;
-        foreach (var seed in section0.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries).Skip(1)) {
+        foreach (var seed in section0.AsSpan().SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries).Skip(1)) {
             var v = long.Parse(seed);
             foreach (var map in maps) {
                 foreach (var mapping in map) {
@@ -43,22 +38,17 @@ public class Day05 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        bool first = true;
-        ReadOnlySpan<char> section0 = default;
         var maps = new List<List<(long Dst, long Src, long Length)>>();
-        foreach (var section in input.GetSectionsAsSpans(SpanSplitOptions.RemoveEmptyEntries)) {
-            if (first) {
-                section0 = section;
-                first = false;
-            } else {
-                var map = new List<(long Dst, long Src, long Length)>();
-                foreach (var line in section.SplitSpan("\r\n").Skip(1)) {
-                    var (map0, map1, map2) = line.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries);
-                    map.Add((long.Parse(map0), long.Parse(map1), long.Parse(map2)));
-                }
-                map.Sort((e1, e2) => e1.Src.CompareTo(e2.Src));
-                maps.Add(map);
+        var sections = input.AsSections();
+        sections.TryTake(out var section0);
+        foreach (var section in sections) {
+            var map = new List<(long Dst, long Src, long Length)>();
+            foreach (var line in section.GetLines().Skip(1)) {
+                var (map0, map1, map2) = line.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries);
+                map.Add((long.Parse(map0), long.Parse(map1), long.Parse(map2)));
             }
+            map.Sort((e1, e2) => e1.Src.CompareTo(e2.Src));
+            maps.Add(map);
         }
         /*
 	 XXXXXXXXX
@@ -71,7 +61,7 @@ public class Day05 : AoCDay {
         */
         result = int.MaxValue;
 
-        var splitter = section0.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries).Skip(1);
+        var splitter = section0.AsSpan().SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries).Skip(1);
         while (splitter.TryTake(out var start, out var end)) {
             var seedStart = long.Parse(start);
             var seedEnd = seedStart + long.Parse(end) - 1;

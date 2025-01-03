@@ -12,8 +12,8 @@ public class Day13 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var tokens = 0L;
-        foreach (var section in input.GetSectionsAsSpans()) {
-            var (buttonA, buttonB, prize) = section.SplitAnySpan(["\r\n", "\n"]);
+        foreach (var section in input.AsSections()) {
+            var (buttonA, buttonB, prize) = section.GetLines();
             var (dx, dy) = buttonA.SplitSpan(' ').Skip(2);
             var dxA = int.Parse(dx[1..^1]);
             var dyA = int.Parse(dy[1..]);
@@ -35,8 +35,8 @@ public class Day13 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         const long offset = 10_000_000_000_000;
         var tokens = 0L;
-        foreach (var section in input.GetSectionsAsSpans()) {
-            var (buttonA, buttonB, prize) = section.SplitAnySpan(["\r\n", "\n"]);
+        foreach (var section in input.AsSections()) {
+            var (buttonA, buttonB, prize) = section.GetLines();
             var (dx, dy) = buttonA.SplitSpan(' ').Skip(2);
             var dxA = int.Parse(dx[1..^1]);
             var dyA = int.Parse(dy[1..]);

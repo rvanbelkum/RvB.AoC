@@ -8,7 +8,7 @@ public class Day11 : AoCDay {
         public int Divisable;
         public int NotDivisable;
         public long Inspected = 0;
-        public long DestMonkey(long i) {
+        public int DestMonkey(long i) {
             if (i % Divisor == 0)
                 return Divisable;
             else
@@ -16,34 +16,38 @@ public class Day11 : AoCDay {
         }
     }
 
-    static Monkey[] MakeMonkeys(PuzzleInput[] monkeyInfos) {
-        var monkeys = new Monkey[monkeyInfos.Length];
-        int m = 0;
-        foreach (var monkeyInfo in monkeyInfos) {
+    static List<Monkey> MakeMonkeys(PuzzleInput input) {
+        var monkeys = new List<Monkey>();
+        foreach (var monkeyInfo in input.AsSections()) {
             var monkey = new Monkey();
-            var aspects = monkeyInfo.AsLineArray;
-            foreach (var item in aspects[1].Substring("  Starting items: ".Length).Split(',').Select(s => int.Parse(s.Trim()))) {
-                monkey.Items.Add(item);
+            var aspects = monkeyInfo.GetLines().Skip(1);
+            aspects.TryTake(out var starting);
+            foreach (var item in starting.Slice("  Starting items: ".Length).SplitSpan(',')) {
+                monkey.Items.Add(int.Parse(item.Trim()));
             }
-            var calc = aspects[2].Substring("  Operation: new = ".Length).Split(' ').ToArray();
-            if (calc[1] == "*") {
-                if (calc[2] == "old") {
+            aspects.TryTake(out var operation);
+            var (op, source) = operation.Slice("  Operation: new = old ".Length).SplitSpan(' ');
+            if (op[0] == '*') {
+                if (source.SequenceEqual("old")) {
                     monkey.NewValue = c => c * c;
                 } else {
-                    monkey.NewValue = c => c * int.Parse(calc[2]);
+                    var value = int.Parse(source);
+                    monkey.NewValue = c => c * value;
                 }
-            } else if (calc[1] == "+") {
-                if (calc[2] == "old") {
+            } else if (op[0] == '+') {
+                if (source.SequenceEqual("old")) {
                     monkey.NewValue = c => c + c;
                 } else {
-                    monkey.NewValue = c => c + int.Parse(calc[2]);
+                    var value = int.Parse(source);
+                    monkey.NewValue = c => c + value;
                 }
             }
-            monkey.Divisor = int.Parse(aspects[3].Substring("  Test: divisible by ".Length));
-            monkey.Divisable = int.Parse(aspects[4].Substring("    If true: throw to monkey ".Length));
-            monkey.NotDivisable = int.Parse(aspects[5].Substring("    If false: throw to monkey ".Length));
+            aspects.TryTake(out var divisor, out var divisable, out var notDivisable);
+            monkey.Divisor = int.Parse(divisor.Slice("  Test: divisible by ".Length));
+            monkey.Divisable = int.Parse(divisable.Slice("    If true: throw to monkey ".Length));
+            monkey.NotDivisable = int.Parse(notDivisable.Slice("    If false: throw to monkey ".Length));
 
-            monkeys[m++] = monkey;
+            monkeys.Add(monkey);
         }
         return monkeys;
     }
@@ -51,9 +55,9 @@ public class Day11 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var monkeys = MakeMonkeys(input.AsSplitEmptyLines);
+        var monkeys = MakeMonkeys(input);
         for (var round = 0; round < 20; round++) {
-            for (int m = 0; m < monkeys.Length; m++) {
+            for (int m = 0; m < monkeys.Count; m++) {
                 var monkey = monkeys[m];
                 foreach (var item in monkey.Items) {
                     var v = monkey.NewValue!(item);
@@ -83,18 +87,18 @@ public class Day11 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var monkeys = MakeMonkeys(input.AsSplitEmptyLines);
+        var monkeys = MakeMonkeys(input);
 
         int gcd = monkeys[0].Divisor;
         int lcm = gcd;
-        for (int i = 1; i < monkeys.Length; i++) {
+        for (int i = 1; i < monkeys.Count; i++) {
             lcm *= monkeys[i].Divisor;
             gcd = GCD(gcd, monkeys[i].Divisor);
         }
         lcm /= gcd;
 
         for (var round = 0; round < 10_000; round++) {
-            for (int m = 0; m < monkeys.Length; m++) {
+            for (int m = 0; m < monkeys.Count; m++) {
                 var monkey = monkeys[m];
                 foreach (var item in monkey.Items) {
                     var v = monkey.NewValue!(item);

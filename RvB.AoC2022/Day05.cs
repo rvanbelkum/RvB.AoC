@@ -4,8 +4,8 @@ namespace RvB.AoC2022;
 
 public class Day05 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var puzzleParts = input.AsSplitEmptyLines;
-        var stacksInput = puzzleParts[0].AsLineArray;
+        var (section1, section2) = input.AsSections();
+        var stacksInput = section1.GetLines().ToArray();
 
         var nrOfStacks = (stacksInput[^1].Length + 1) / 4;
         Stack<char>[] stacks = new Stack<char>[nrOfStacks];
@@ -22,8 +22,8 @@ public class Day05 : AoCDay {
         //move N from A to B
         var regex = new Regex("move (\\d+) from (\\d+) to (\\d+)", RegexOptions.Compiled);
 
-        foreach (var line in puzzleParts[1].AsLineArray) {
-            var match = regex.Match(line);
+        foreach (var line in section2.GetLines()) {
+            var match = regex.Match(line.ToString());
             Debug.Assert(match.Success);
             var n = int.Parse(match.Groups[1].Value);
             var from = int.Parse(match.Groups[2].Value);
@@ -38,8 +38,8 @@ public class Day05 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var puzzleParts = input.AsSplitEmptyLines;
-        var stacksInput = puzzleParts[0].AsLineArray;
+        var (section1, section2) = input.AsSections();
+        var stacksInput = section1.GetLines().ToArray();
 
         var nrOfStacks = (stacksInput[^1].Length + 1) / 4;
         Stack<char>[] stacks = new Stack<char>[nrOfStacks];
@@ -56,8 +56,8 @@ public class Day05 : AoCDay {
         //move N from A to B
         var regex = new Regex("move (\\d+) from (\\d+) to (\\d+)", RegexOptions.Compiled);
 
-        foreach (var line in puzzleParts[1].AsLineArray) {
-            var match = regex.Match(line);
+        foreach (var line in section2.GetLines()) {
+            var match = regex.Match(line.ToString());
             Debug.Assert(match.Success);
             var n = int.Parse(match.Groups[1].Value);
             var from = int.Parse(match.Groups[2].Value);

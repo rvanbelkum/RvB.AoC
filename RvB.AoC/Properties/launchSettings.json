@@ -2,7 +2,11 @@
   "profiles": {
     "RvB.AoC": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2024 -l -w"
+      "commandLineArgs": "-y 2022 -d 22 -w -b 1"
+    },
+    "RvB.AoC.All": {
+      "commandName": "Project",
+      "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024 -a -w -b 1"
     }
   }
 }

@@ -8,13 +8,13 @@ public class Day24 : AoCDay {
     }
     public override object? Part1(PuzzleInput input) {
         Dictionary<string, bool> resolved = [];
-        var (section1, section2) = input.GetSectionsAsSpans();
-        foreach (var item in section1.SplitAnySpan(["\r\n", "\n"])) {
+        var (section1, section2) = input.AsSections();
+        foreach (var item in section1.GetLines()) {
             var (name, value) = item.SplitSpan(": ");
             resolved[name.ToString()] = value[0] == '1';
         }
         var rules = new Dictionary<(string, string), List<(Operator, string)>>();
-        foreach (var item in section2.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var item in section2.GetLines()) {
             var (expr, output) = item.SplitSpan(" -> ");
             var (i1, op, i2) = expr.SplitSpan(' ');
             rules.AddOrUpdate((i1.ToString(), i2.ToString()), (Enum.Parse<Operator>(op.ToString()), output.ToString()));
@@ -71,10 +71,10 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
+        var (_, section2) = input.AsSections();
         List<Node> nodes = [];
         int maxX = 0, maxY = 0, maxZ = 0;
-        foreach (var item in section2.SplitAnySpan(["\r\n", "\n"])) {
+        foreach (var item in section2.GetLines()) {
             var (expr, output) = item.SplitSpan(" -> ");
             var (i1, op, i2) = expr.SplitSpan(' ');
             var outputName = output.ToString();

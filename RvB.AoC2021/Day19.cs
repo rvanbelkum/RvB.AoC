@@ -80,9 +80,9 @@ public class Day19 : AoCDay {
     private List<Scanner> ReadAndInitScanners(PuzzleInput input) {
         List<Scanner> scanners = [];
 
-        foreach (var scannerSection in input.GetSectionsAsSpans()) {
+        foreach (var scannerSection in input.AsSections()) {
             List<Point3D<int>> beacons = [];
-            foreach (var position in scannerSection.SplitAnySpan(["\r\n", "\n"]).Skip(1)) {
+            foreach (var position in scannerSection.GetLines().Skip(1)) {
                 var coord = position.SplitSpan(",").ToNumberArray<int>();
                 beacons.Add(new(coord[0], coord[1], coord[2]));
             }

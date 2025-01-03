@@ -52,7 +52,7 @@ public class Day13 : AoCDay {
         }
     }
 
-    static IItem ParseItem(string packet, ref int index) {
+    static IItem ParseItem(ReadOnlySpan<char> packet, ref int index) {
         if (packet[index] == '[') {
             return ParseList(packet, ref index);
         }
@@ -64,9 +64,9 @@ public class Day13 : AoCDay {
         return new IntItem() { Value = v };
     }
 
-    static IntList ParseList(string packet, ref int index) {
+    static IntList ParseList(ReadOnlySpan<char> packet, ref int index) {
         // packet[0] == '['
-        List<IItem> items = new();
+        List<IItem> items = [];
         if (packet[index + 1] == ']') {
             index += 2;
         } else {
@@ -80,7 +80,7 @@ public class Day13 : AoCDay {
         return new IntList(items);
     }
 
-    static IntList ParseList(string packet) {
+    static IntList ParseList(ReadOnlySpan<char> packet) {
         int index = 0;
         return ParseList(packet, ref index);
     }
@@ -88,12 +88,11 @@ public class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var packetPairs = input.AsSplitEmptyLines;
         int pairIndex = 1;
-        foreach (var pair in packetPairs) {
-            var lines = pair.AsLineArray;
-            var items1 = ParseList(lines[0]);
-            var items2 = ParseList(lines[1]);
+        foreach (var pair in input.AsSections()) {
+            var (line1, line2) = pair.GetLines();
+            var items1 = ParseList(line1);
+            var items2 = ParseList(line2);
             if (items1.Compare(items2) < 0) {
                 result += pairIndex;
             }
@@ -105,11 +104,13 @@ public class Day13 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var packets = input.AsSplitEmptyLines.SelectMany(s => s.AsLineArray).ToArray();
-        List<IItem> packetList = new();
-        foreach (var packet in packets) {
-            packetList.Add(ParseList(packet));
+        List<IItem> packetList = [];
+        foreach (var pair in input.AsSections()) {
+            var (line1, line2) = pair.GetLines();
+            packetList.Add(ParseList(line1));
+            packetList.Add(ParseList(line2));
         }
+
         var s1 = ParseList("[[2]]");
         packetList.Add(s1);
         var s2 = ParseList("[[6]]");

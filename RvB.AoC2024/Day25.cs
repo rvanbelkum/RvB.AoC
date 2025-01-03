@@ -5,7 +5,7 @@ public class Day25 : AoCDay {
         const int Size = 5;
         var locks = new List<int[]>();
         var keys = new List<int[]>();
-        foreach (var section in input.GetSectionsAsSpans()) {
+        foreach (var section in input.AsSections()) {
             var grid = GridFactory.Create(section, c => c == '.' ? 0 : 1);
             Debug.Assert(grid.Height == Size + 2);
             Debug.Assert(grid.Width == Size);

@@ -168,11 +168,11 @@ public class Day19 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var (part0, part1) = input.GetSectionsAsSpans();
-        var rules = ParseRules(part0.SplitSpan("\r\n"));
+        var (part0, part1) = input.AsSections();
+        var rules = ParseRules(part0.GetLines());
         var startRule = rules["in"];
 
-        foreach (var ruleString in part1.SplitSpan("\r\n")) {
+        foreach (var ruleString in part1.GetLines()) {
             //{x=787,m=2655,a=1222,s=2876}
             int[] vals = new int[4];
             int i = 0;
@@ -216,8 +216,8 @@ public class Day19 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
 
-        var (part0, part1) = input.GetSectionsAsSpans();
-        var rules = ParseRules(part0.SplitSpan("\r\n"));
+        var (part0, part1) = input.AsSections();
+        var rules = ParseRules(part0.GetLines());
 
         var rangeValues = new RangeValues();
 

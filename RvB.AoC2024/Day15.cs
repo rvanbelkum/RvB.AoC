@@ -51,11 +51,11 @@ public class Day15 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
+        var (section1, section2) = input.AsSections();
         var grid = GridFactory.CreateCharGrid(section1);
 
         GridPos pos = grid.Where(c => c.Value == '@').Select(c => c.Pos).First();
-        foreach (var move in section2) {
+        foreach (var move in section2.AsSpan()) {
             if (move == '\r' || move == '\n') {
                 continue;
             }
@@ -133,7 +133,7 @@ public class Day15 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (section1, section2) = input.GetSectionsAsSpans();
+        var (section1, section2) = input.AsSections();
         var grid = GridFactory.CreateCharGrid(section1);
         grid = grid.Stretch(2, 1, (v, dc, dr) => {
             return v switch {
@@ -144,7 +144,7 @@ public class Day15 : AoCDay {
         });
 
         GridPos pos = grid.Where(c => c.Value == '@').Select(c => c.Pos).First();
-        foreach (var move in section2) {
+        foreach (var move in section2.AsSpan()) {
             if (move == '\r' || move == '\n') {
                 continue;
             }

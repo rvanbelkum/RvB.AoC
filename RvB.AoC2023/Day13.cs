@@ -8,7 +8,7 @@ public class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var block in input.GetSectionsAsSpans()) {
+        foreach (var block in input.AsSections()) {
             var grid = GridFactory.CreateCharGrid(block);
             for (var row = 1; row < grid.Height; ++row) {
                 if (RowsDiff(grid, row, row - 1) == 0) {
@@ -54,7 +54,7 @@ public class Day13 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var block in input.GetSectionsAsSpans()) {
+        foreach (var block in input.AsSections()) {
             var grid = GridFactory.CreateCharGrid(block);
             for (var row = 1; row < grid.Height; ++row) {
                 var diffs = RowsDiff(grid, row, row - 1);
