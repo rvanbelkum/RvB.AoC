@@ -93,61 +93,58 @@ class Computer {
 
 class Day16 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        string[] items = input.AsLineArray;
-        int i = 0;
-        int TotalMatches = 0;
-        int Total = 0;
+        int totalMatches = 0;
         var comp = new Computer();
 
-        while (i < items.Length) {
-            if (items[i].StartsWith("Before: ")) {
-                ++Total;
-                int[] before = items[i++].Substring(9, 10).Split(", ").Select(x => int.Parse(x)).ToArray();
-                int[] oper = items[i++].Split(" ").Select(x => int.Parse(x)).ToArray();
-                int[] after = items[i++].Substring(9, 10).Split(", ").Select(x => int.Parse(x)).ToArray();
+        var sections = input.AsSections();
+        while (sections.TryTake(out var section)) {
+            if (section.AsSpan().Length == 0)
+                break;
+            var (b, o, a) = section.GetLines();
+            var before = b["Before: [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
+            var oper = o.SplitSpan(' ').ToNumberArray<int>();
+            var after = a["After:  [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
 
-                int matches = 0;
-                for (int opcode = 0; opcode < comp.Opcodes.Length; ++opcode) {
-                    before.CopyTo(comp.Register, 0);
-                    comp.Execute(comp.Opcodes[opcode], oper[1], oper[2], oper[3]);
-                    if (comp.Register[0] == after[0] && comp.Register[1] == after[1] && comp.Register[2] == after[2] && comp.Register[3] == after[3]) {
-                        if (++matches == 3) {
-                            TotalMatches++;
-                            break;
-                        }
+            int matches = 0;
+            for (int opcode = 0; opcode < comp.Opcodes.Length; ++opcode) {
+                before.CopyTo(comp.Register, 0);
+                comp.Execute(comp.Opcodes[opcode], oper[1], oper[2], oper[3]);
+                if (comp.Register[0] == after[0] && comp.Register[1] == after[1] && comp.Register[2] == after[2] && comp.Register[3] == after[3]) {
+                    if (++matches == 3) {
+                        totalMatches++;
+                        break;
                     }
                 }
-            } else {
-                i++;
             }
         }
-        return TotalMatches;
+        return totalMatches;
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] items = input.AsLineArray;
         int itemNr = 0;
         var comp = new Computer();
 
         var candidates = new Dictionary<int, List<int>>();
-        while (itemNr < items.Length && items[itemNr].Length > 0) {
-            if (items[itemNr].StartsWith("Before: ")) {
-                int[] before = items[itemNr++].Substring(9, 10).Split(", ").Select(x => int.Parse(x)).ToArray();
-                int[] oper = items[itemNr++].Split(" ").Select(x => int.Parse(x)).ToArray();
-                int[] after = items[itemNr++].Substring(9, 10).Split(", ").Select(x => int.Parse(x)).ToArray();
+        var sections = input.AsSections();
+        while (sections.TryTake(out var section)) {
+            if (section.AsSpan().Length == 0)
+                break;
+            var (b, o, a) = section.GetLines();
+            var before = b["Before: [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
+            var oper = o.SplitSpan(' ').ToNumberArray<int>();
+            var after = a["After:  [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
 
-                for (int opcode = 0; opcode < comp.Opcodes.Length; ++opcode) {
-                    before.CopyTo(comp.Register, 0);
-                    comp.Execute(comp.Opcodes[opcode], oper[1], oper[2], oper[3]);
-                    if (comp.Register[0] == after[0] && comp.Register[1] == after[1] && comp.Register[2] == after[2] && comp.Register[3] == after[3]) {
-                        if (!candidates.ContainsKey(oper[0]))
-                            candidates[oper[0]] = new List<int>();
-                        if (!candidates[oper[0]].Contains(opcode))
-                            candidates[oper[0]].Add(opcode);
-                    }
+            for (int opcode = 0; opcode < comp.Opcodes.Length; ++opcode) {
+                before.CopyTo(comp.Register, 0);
+                comp.Execute(comp.Opcodes[opcode], oper[1], oper[2], oper[3]);
+                if (comp.Register[0] == after[0] && comp.Register[1] == after[1] && comp.Register[2] == after[2] && comp.Register[3] == after[3]) {
+                    if (!candidates.ContainsKey(oper[0]))
+                        candidates[oper[0]] = new List<int>();
+                    if (!candidates[oper[0]].Contains(opcode))
+                        candidates[oper[0]].Add(opcode);
                 }
-                itemNr++;
             }
+            itemNr++;
         }
         var map = new Dictionary<int, int>();
         int count;
@@ -166,14 +163,15 @@ class Day16 : AoCDay {
             }
         } while (count > 0);
 
-        comp.Register = new int[] { 0, 0, 0, 0 };
-        while (itemNr < items.Length) {
-            if (items[itemNr].Length > 0) {
-                int[] oper = items[itemNr].Split(" ").Select(x => int.Parse(x)).ToArray();
-                comp.Execute(comp.Opcodes[map[oper[0]]], oper[1], oper[2], oper[3]);
-                //Console.WriteLine($"Registers: {string.Join(", ", comp.Register)}");
+        comp.Register = [0, 0, 0, 0];
+        while (sections.TryTake(out var section)) {
+            if (section.AsSpan().Length == 0) {
+                continue;
             }
-            itemNr++;
+            foreach (var line in section) {
+                var oper = line.SplitSpan(' ').ToNumberArray<int>();
+                comp.Execute(comp.Opcodes[map[oper[0]]], oper[1], oper[2], oper[3]);
+            }
         }
         return comp.Register[0];
     }

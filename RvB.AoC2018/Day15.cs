@@ -283,7 +283,7 @@ class Day15 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        string[] rows = input.AsLineArray;
+        string[] rows = input.GetLinesAsSpans().ToArray();
         var bf = new BattleField(rows[0].Length, rows.Length);
         int elf = 0, goblin = 0;
         for (int y = 0; y < rows.Length; ++y) {
@@ -316,7 +316,7 @@ class Day15 : AoCDay {
         int elfPower = 4;
         //Console.WriteLine($"Elf Power={elfPower}");
 
-        string[] rows = input.AsLineArray;
+        string[] rows = input.GetLinesAsSpans().ToArray();
         var bf0 = new BattleField(rows[0].Length, rows.Length);
         int elf = 0, goblin = 0;
         for (int y = 0; y < rows.Length; ++y) {

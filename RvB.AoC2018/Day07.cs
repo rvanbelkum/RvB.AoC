@@ -12,7 +12,7 @@ class Day07 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var nodes = new Dictionary<char, Node>();
-        foreach (string line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             //Step F must be finished before step E can begin.
             char stepBefore = line[5];
             char stepAfter = line[36];
@@ -55,7 +55,7 @@ class Day07 : AoCDay {
     }
     public override object Part2(PuzzleInput input) {
         var nodes = new Dictionary<char, Node>();
-        foreach (string line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             //Step F must be finished before step E can begin.
             char stepBefore = line[5];
             char stepAfter = line[36];

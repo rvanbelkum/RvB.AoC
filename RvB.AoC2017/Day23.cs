@@ -3,12 +3,15 @@ namespace RvB.AoC2017;
 public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray;
-        long line = 0;
+        List<string[]> program = [];
+        foreach (var stmt in input.GetLinesAsSpans()) {
+            program.Add(stmt.SplitSpan(' ').ToArray());
+        }
+        int line = 0;
         bool finished = false;
         var result = 0;
-        while (!finished && (uint)line < (uint)program.Length) {
-            var parts = program[line].Split(' ');
+        while (!finished && (uint)line < (uint)program.Count) {
+            var parts = program[line];
             switch (parts[0]) {
                 case "set":
                     SetValue(parts[1], GetValue(parts[2]));
@@ -22,7 +25,7 @@ public class Day23 : AoCDay {
                     break;
                 case "jnz":
                     if (GetValue(parts[1]) != 0) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 default:

@@ -16,8 +16,8 @@ class Day04 : AoCDay {
         var actions = new Dictionary<DateTime, Action>();
         var re = new Regex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$");
         int? guardId = null;
-        foreach (string line in input.AsLineArray) {
-            var match = re.Match(line);
+        foreach (var line in input.GetLinesAsSpans()) {
+            var match = re.Match(line.ToString());
             var dateTime = DateTime.Parse(match.Groups[1].Value);
             guardId = null;
             if (match.Groups[3].Value != "") {
@@ -76,8 +76,8 @@ class Day04 : AoCDay {
         var actions = new Dictionary<DateTime, Action>();
         var re = new Regex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$");
         int? guardId = null;
-        foreach (string line in input.AsLineArray) {
-            var match = re.Match(line);
+        foreach (var line in input.GetLinesAsSpans()) {
+            var match = re.Match(line.ToString());
             var dateTime = DateTime.Parse(match.Groups[1].Value);
             guardId = null;
             if (match.Groups[3].Value != "") {

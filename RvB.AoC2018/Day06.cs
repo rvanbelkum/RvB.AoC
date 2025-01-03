@@ -42,14 +42,15 @@ class Day06 : AoCDay {
         }
         return size;
     }
+
     public override object Part1(PuzzleInput input) {
         var points = new List<Point>();
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
-        foreach (string coord in input.AsLineArray) {
-            string[] parts = coord.Split(", ");
-            int x = int.Parse(parts[0]);
-            int y = int.Parse(parts[1]);
+        foreach (var coord in input.GetLinesAsSpans()) {
+            var (xPart, yPart) = coord.SplitSpan(", ");
+            int x = int.Parse(xPart);
+            int y = int.Parse(yPart);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);
@@ -68,7 +69,7 @@ class Day06 : AoCDay {
         return maxSize;
     }
 
-    private int GetSafePoints(List<Point> points, int maxDist) {
+    private static int GetSafePoints(List<Point> points, int maxDist) {
         int size = 0;
 
         var visited = new Dictionary<string, int>();
@@ -106,10 +107,10 @@ class Day06 : AoCDay {
         var points = new List<Point>();
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
-        foreach (string coord in input.AsLineArray) {
-            string[] parts = coord.Split(", ");
-            int x = int.Parse(parts[0]);
-            int y = int.Parse(parts[1]);
+        foreach (var coord in input.GetLinesAsSpans()) {
+            var (xPart, yPart) = coord.SplitSpan(", ");
+            int x = int.Parse(xPart);
+            int y = int.Parse(yPart);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);

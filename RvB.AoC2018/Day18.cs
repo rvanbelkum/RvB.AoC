@@ -3,147 +3,96 @@
 namespace RvB.AoC2018;
 
 class Day18 : AoCDay {
-    void DisplayGrid(char[,] grid, int width, int height) {
-        int openGround = 0, lumberyards = 0, trees = 0;
-        for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x) {
-                switch (grid[x, y]) {
-                    case '.': { openGround++; break; }
-                    case '#': { lumberyards++; break; }
-                    case '|': { trees++; break; }
-                }
-                Console.Write(grid[x, y]);
-            }
-            Console.WriteLine();
-        }
-        Console.WriteLine($"Score: {trees * lumberyards}");
-    }
-
     public override object Part1(PuzzleInput input) {
-        string[] items = input.AsLineArray;
-        int width = items[0].Length;
-        int height = items.Length;
-        char[,] grid = new char[width, height];
-        for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x) {
-                grid[x, y] = items[y][x];
-            }
-        }
+        var grid = GridFactory.CreateCharGrid(input.AsSpan());
         for (int s = 0; s < 10; ++s) {
-            char[,] newGrid = (char[,])grid.Clone();
-            for (int y = 0; y < height; ++y) {
-                for (int x = 0; x < width; ++x) {
-                    int openGround = 0, lumberyards = 0, trees = 0;
-                    for (int dy = -1; dy <= 1; dy++) {
-                        for (int dx = -1; dx <= 1; dx++) {
-                            if ((dy != 0 || dx != 0) && y + dy >= 0 && y + dy < height && x + dx >= 0 && x + dx < width) {
-                                switch (grid[x + dx, y + dy]) {
-                                    case '.': { openGround++; break; }
-                                    case '#': { lumberyards++; break; }
-                                    case '|': { trees++; break; }
-                                }
-                            }
+            var newGrid = grid.Clone();
+            foreach (var (value, pos) in grid) {
+                int openGround = 0, lumberyards = 0, trees = 0;
+                foreach (var neighbor in grid.GetAllNeighbors(pos)) {
+                    switch (grid[neighbor]) {
+                        case '.': { openGround++; break; }
+                        case '#': { lumberyards++; break; }
+                        case '|': { trees++; break; }
+                    }
+                }
+                switch (value) {
+                    case '.':
+                        if (trees >= 3) {
+                            newGrid[pos] = '|';
                         }
-                    }
-                    switch (grid[x, y]) {
-                        case '.':
-                            if (trees >= 3) {
-                                newGrid[x, y] = '|';
-                            }
-                            break;
-                        case '|':
-                            if (lumberyards >= 3) {
-                                newGrid[x, y] = '#';
-                            }
-                            break;
-                        case '#':
-                            if (lumberyards == 0 || trees == 0) {
-                                newGrid[x, y] = '.';
-                            }
-                            break;
-                    }
+                        break;
+                    case '|':
+                        if (lumberyards >= 3) {
+                            newGrid[pos] = '#';
+                        }
+                        break;
+                    case '#':
+                        if (lumberyards == 0 || trees == 0) {
+                            newGrid[pos] = '.';
+                        }
+                        break;
                 }
             }
             grid = newGrid;
-            //DisplayGrid(grid, width, height); Console.WriteLine();
         }
-        int result = 0;
-        {
-            int newLumberyards = 0;
-            int newTrees = 0;
-            for (int y = 0; y < height; ++y) {
-                for (int x = 0; x < width; ++x) {
-                    if (grid[x, y] == '#') {
-                        newLumberyards += 1;
-                    } else if (grid[x, y] == '|') {
-                        newTrees += 1;
-                    }
-                }
+        int newLumberyards = 0;
+        int newTrees = 0;
+        foreach (var (value, pos) in grid) {
+            if (grid[pos] == '#') {
+                newLumberyards += 1;
+            } else if (grid[pos] == '|') {
+                newTrees += 1;
             }
-            result = newTrees * newLumberyards;
         }
-        return result;
+        return newTrees * newLumberyards;
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] items = input.AsLineArray;
-        int width = items[0].Length;
-        int height = items.Length;
-        char[,] grid = new char[width, height];
-        for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x) {
-                grid[x, y] = items[y][x];
-            }
-        }
-        
+        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+
         Dictionary<string, (int Step, int Result)> cache = [];
         int result = 0;
         for (int s = 0; s < 1_000_000_000; ++s) {
             StringBuilder idBuilder = new();
-            char[,] newGrid = (char[,])grid.Clone();
+            var newGrid = grid.Clone();
             int openGroundTotal = 0, lumberyardsTotal = 0, treesTotal = 0;
-            for (int y = 0; y < height; ++y) {
-                for (int x = 0; x < width; ++x) {
-                    int openGround = 0, lumberyards = 0, trees = 0;
-                    for (int dy = -1; dy <= 1; dy++) {
-                        for (int dx = -1; dx <= 1; dx++) {
-                            if ((dy != 0 || dx != 0) && y + dy >= 0 && y + dy < height && x + dx >= 0 && x + dx < width) {
-                                switch (grid[x + dx, y + dy]) {
-                                    case '.': { openGround++; break; }
-                                    case '#': { lumberyards++; break; }
-                                    case '|': { trees++; break; }
-                                }
-                            }
-                        }
+            foreach (var (value, pos) in grid) {
+                int openGround = 0, lumberyards = 0, trees = 0;
+                foreach (var neighbor in grid.GetAllNeighbors(pos)) {
+                    switch (grid[neighbor]) {
+                        case '.': { openGround++; break; }
+                        case '#': { lumberyards++; break; }
+                        case '|': { trees++; break; }
                     }
-                    switch (grid[x, y]) {
-                        case '.': {
-                            if (trees >= 3) {
-                                newGrid[x, y] = '|';
-                                treesTotal++;
-                            } else
-                                openGroundTotal++;
-                            break;
-                        }
-                        case '|': {
-                            if (lumberyards >= 3) {
-                                newGrid[x, y] = '#';
-                                lumberyardsTotal++;
-                            } else
-                                treesTotal++;
-                            break;
-                        }
-                        case '#': {
-                            if (lumberyards == 0 || trees == 0) {
-                                newGrid[x, y] = '.';
-                                openGroundTotal++;
-                            } else
-                                lumberyardsTotal++;
-                            break;
-                        }
-                    }
-                    idBuilder.Append(grid[x, y]);
                 }
+                switch (grid[pos]) {
+                    case '.': {
+                        if (trees >= 3) {
+                            newGrid[pos] = '|';
+                            treesTotal++;
+                        } else
+                            openGroundTotal++;
+                        break;
+                    }
+                    case '|': {
+                        if (lumberyards >= 3) {
+                            newGrid[pos] = '#';
+                            lumberyardsTotal++;
+                        } else
+                            treesTotal++;
+                        break;
+                    }
+                    case '#': {
+                        if (lumberyards == 0 || trees == 0) {
+                            newGrid[pos] = '.';
+                            openGroundTotal++;
+                        } else
+                            lumberyardsTotal++;
+                        break;
+                    }
+                }
+                idBuilder.Append(grid[pos]);
             }
             grid = newGrid;
             var id = idBuilder.ToString();

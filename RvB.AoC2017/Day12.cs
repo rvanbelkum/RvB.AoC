@@ -3,10 +3,10 @@ namespace RvB.AoC2017;
 public class Day12 : AoCDay {
     private static Dictionary<int, HashSet<int>> ProcessInput(PuzzleInput input) {
         Dictionary<int, HashSet<int>> pipes = [];
-        foreach (var item in input.AsLineArray) {
-            var (source, targets) = item.Split(" <-> ");
+        foreach (var item in input.GetLinesAsSpans()) {
+            var (source, targets) = item.SplitSpan(" <-> ");
             var iSource = int.Parse(source);
-            foreach (var target in targets.Split(", ")) {
+            foreach (var target in targets.SplitSpan(", ")) {
                 var iTarget = int.Parse(target);
                 pipes.AddOrUpdate(iSource, iTarget);
                 pipes.AddOrUpdate(iTarget, iSource);

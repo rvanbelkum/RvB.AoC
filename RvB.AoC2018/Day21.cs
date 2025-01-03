@@ -96,12 +96,12 @@ class Day21 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var result = 0;
 
-        string[] items = input.AsLineArray;
-        int idx = 1;
+        var items = input.GetLinesAsSpans().ToArray();
         int idxReg = idxReg = int.Parse(items[0].Split(" ")[1]);
         var comp = new Computer();
         comp.Register[0] = 0;
 
+        int idx = 1;
         while (idx >= 1 && idx < items.Length) {
             string instruction = items[idx];
             string[] parts = instruction.Split(" ");
@@ -112,9 +112,7 @@ class Day21 : AoCDay {
                 break;
             }
             idx = comp.Register[idxReg] + 1;
-            //Console.WriteLine(idx);
         }
-        //Console.WriteLine(comp.Register[0]);
         return result;
     }
 

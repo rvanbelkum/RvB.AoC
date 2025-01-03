@@ -1,10 +1,10 @@
 namespace RvB.AoC2016;
 
 public class Day12 : AoCDay {
-    private void Run(string[][] program, Dictionary<char, long> registers) {
-        long line = 0;
+    private static void Run(List<string[]> program, Dictionary<char, long> registers) {
+        int line = 0;
         var result = 0;
-        while ((uint)line < (uint)program.Length) {
+        while ((uint)line < (uint)program.Count) {
             var parts = program[line];
             switch (parts[0]) {
                 case "cpy":
@@ -19,7 +19,7 @@ public class Day12 : AoCDay {
                     break;
                 case "jnz":
                     if (GetValue(parts[1]) != 0) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 default:
@@ -43,14 +43,22 @@ public class Day12 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray.Select(l => l.Split(' ')).ToArray();
+
+        List<string[]> program = [];
+        foreach (var line in input.GetLinesAsSpans()) {
+            program.Add(line.SplitSpan(' ').ToArray());
+        }
         Run(program, registers);
         return registers['a'];
     }
 
     public override object? Part2(PuzzleInput input) {
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray.Select(l => l.Split(' ')).ToArray();
+
+        List<string[]> program = [];
+        foreach (var line in input.GetLinesAsSpans()) {
+            program.Add(line.SplitSpan(' ').ToArray());
+        }
         registers['c'] = 1;
         Run(program, registers);
         return registers['a'];

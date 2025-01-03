@@ -33,9 +33,11 @@ public class PuzzleInput {
     public SpanSplitEnumerable9 GetSectionsAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => Text.AsSpan().SplitAnySpan(s_doubleNewlineSeparators, splitOptions);
 
-    public IEnumerable<long> AsNumbers { get => Text.Split(s_newlineSeparators, StringSplitOptions.None).Where(l => l.Length > 0).Select(l => long.Parse(l)); }
+    public IEnumerable<long> AsNumbers
+        => Text.Split(s_newlineSeparators, StringSplitOptions.None).Where(l => l.Length > 0).Select(l => long.Parse(l));
 
-    public long[] AsNumberArray { get => AsNumbers.ToArray(); }
+    public long[] AsNumberArray
+        => AsNumbers.ToArray();
 
     public static implicit operator string(PuzzleInput input) => input.Text;
 }
@@ -104,6 +106,9 @@ public ref struct PuzzleSections {
     }
 
     public bool TryTake(out PuzzleSection section1) {
+        if (_text.Length == 0) {
+            goto failed;
+        }
         var enumerator = GetEnumerator();
         if (!enumerator.MoveNext())
             goto failed;

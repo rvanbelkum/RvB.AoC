@@ -1,14 +1,14 @@
 namespace RvB.AoC2016;
 
 public class Day25 : AoCDay {
-    private static bool Run(string[][] program, Dictionary<char, long> registers) {
-        long line = 0;
+    private static bool Run(List<string[]> program, Dictionary<char, long> registers) {
+        int line = 0;
         var result = 0;
 
         var lastOutput = 1;
         var seqCount = 0;
 
-        while ((uint)line < (uint)program.Length && seqCount < 10) {
+        while ((uint)line < (uint)program.Count && seqCount < 10) {
             var parts = program[line];
             switch (parts[0]) {
                 case "cpy":
@@ -23,12 +23,12 @@ public class Day25 : AoCDay {
                     break;
                 case "jnz":
                     if (GetValue(parts[1]) != 0) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 case "tgl": {
-                    var tglLine = line + GetValue(parts[1]);
-                    if ((uint)tglLine < (uint)program.Length) {
+                    var tglLine = line + (int)GetValue(parts[1]);
+                    if ((uint)tglLine < (uint)program.Count) {
                         switch (program[tglLine][0]) {
                             case "inc": {
                                 program[tglLine][0] = "dec";
@@ -87,7 +87,10 @@ public class Day25 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var program = input.AsLineArray.Select(l => l.Split(' ')).ToArray();
+        List<string[]> program = [];
+        foreach (var stmt in input.GetLinesAsSpans()) {
+            program.Add(stmt.SplitSpan(' ').ToArray());
+        }
 
         int i = 0;
         while (true) {

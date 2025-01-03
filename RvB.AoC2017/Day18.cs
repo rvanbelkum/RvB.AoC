@@ -4,11 +4,15 @@ public class Day18 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var lastSound = 0L;
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray;
-        long line = 0;
+
+        List<string[]> program = [];
+        foreach (var stmt in input.GetLinesAsSpans()) {
+            program.Add(stmt.SplitSpan(' ').ToArray());
+        }
+        int line = 0;
         bool finished = false;
-        while (!finished && (uint)line < (uint)program.Length) {
-            var parts = program[line].Split(' ');
+        while (!finished && (uint)line < (uint)program.Count) {
+            var parts = program[line];
             switch (parts[0]) {
                 case "snd":
                     lastSound = GetValue(parts[1]);
@@ -32,7 +36,7 @@ public class Day18 : AoCDay {
                     break;
                 case "jgz":
                     if (GetValue(parts[1]) > 0) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 default:
@@ -45,8 +49,8 @@ public class Day18 : AoCDay {
 
         long GetValue(string key) {
             if (char.IsLetter(key[0])) {
-                if (registers.ContainsKey(key[0])) {
-                    return registers[key[0]];
+                if (registers.TryGetValue(key[0], out long value)) {
+                    return value;
                 }
                 return 0;
             }
@@ -63,23 +67,23 @@ public class Day18 : AoCDay {
             Finished,
             InputNeeded
         }
-        private long _line;
-        private readonly string[] _program;
+        private int _line;
+        private readonly List<string[]> _program;
 
         public Dictionary<char, long> _registers = [];
         public Queue<long> InputQueue = [];
         public Queue<long> OutputQueue = [];
         public int SendCount = 0;
 
-        public Program(string[] program, long id) {
+        public Program(List<string[]> program, long id) {
             _line = 0;
             _program = program;
             _registers['p'] = id;
         }
 
         public Result Execute() {
-            while ((uint)_line < (uint)_program.Length) {
-                var parts = _program[_line].Split(' ');
+            while ((uint)_line < (uint)_program.Count) {
+                var parts = _program[_line];
                 switch (parts[0]) {
                     case "snd":
                         OutputQueue.Enqueue(GetValue(parts[1]));
@@ -105,7 +109,7 @@ public class Day18 : AoCDay {
                         break;
                     case "jgz":
                         if (GetValue(parts[1]) > 0) {
-                            _line += GetValue(parts[2]) - 1;
+                            _line += (int)GetValue(parts[2]) - 1;
                         }
                         break;
                     default:
@@ -117,8 +121,8 @@ public class Day18 : AoCDay {
 
             long GetValue(string key) {
                 if (char.IsLetter(key[0])) {
-                    if (_registers.ContainsKey(key[0])) {
-                        return _registers[key[0]];
+                    if (_registers.TryGetValue(key[0], out long value)) {
+                        return value;
                     }
                     return 0;
                 }
@@ -131,10 +135,13 @@ public class Day18 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var p0 = input.AsLineArray;
-        var program0 = new Program(p0, 0);
-        var p1 = input.AsLineArray;
-        var program1 = new Program(p1, 1);
+        List<string[]> program = [];
+        foreach (var stmt in input.GetLinesAsSpans()) {
+            program.Add(stmt.SplitSpan(' ').ToArray());
+        }
+
+        var program0 = new Program(program, 0);
+        var program1 = new Program(program, 1);
 
         program0.OutputQueue = program1.InputQueue;
         program1.OutputQueue = program0.InputQueue;

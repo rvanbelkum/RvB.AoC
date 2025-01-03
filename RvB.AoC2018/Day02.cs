@@ -4,8 +4,8 @@ class Day02 : AoCDay {
     public override object Part1(PuzzleInput input) {
         int count2 = 0;
         int count3 = 0;
-        foreach (string line in input.AsLineArray) {
-            char[] chars = line.ToCharArray();
+        foreach (var line in input.GetLinesAsSpans()) {
+            var chars = line.ToArray();
             Array.Sort(chars);
             bool found2 = false;
             bool found3 = false;
@@ -30,7 +30,7 @@ class Day02 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] ids = input.AsLineArray;
+        string[] ids = input.GetLinesAsSpans().ToArray();
         int minDist = int.MaxValue;
         string minRemainder = "";
         for (int i = 0; i < ids.Length; ++i) {
@@ -38,9 +38,11 @@ class Day02 : AoCDay {
                 int diff = 0;
                 string remainder = "";
                 for (int c = 0; c < ids[i].Length; ++c) {
-                    if (ids[i][c] != ids[j][c])
-                        diff++;
-                    else { remainder += ids[i][c]; }
+                    if (ids[i][c] != ids[j][c]) {
+                        diff += 1;
+                    } else {
+                        remainder += ids[i][c];
+                    }
                 }
                 if (diff < minDist) {
                     minDist = diff;

@@ -100,23 +100,25 @@ class Day13 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        string[] lines = input.AsLineArray;
         var map = new Map();
-        for (int y = 0; y < lines.Length; ++y) {
-            string line = lines[y];
-            string l = "";
-            for (int x = 0; x < line.Length; ++x) {
-                if ("<>".Contains(line[x])) {
+        var y = 0;
+        foreach (var line in input.GetLinesAsSpans()) {
+            string l = string.Empty;
+            var x = 0;
+            foreach (var ch in line) {
+                if ("<>".Contains(ch)) {
                     l += '-';
-                    map.Carts.Add(new Cart((x, y), line[x]));
-                } else if ("^v".Contains(line[x])) {
+                    map.Carts.Add(new Cart((x, y), ch));
+                } else if ("^v".Contains(ch)) {
                     l += '|';
-                    map.Carts.Add(new Cart((x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), ch));
                 } else {
-                    l += line[x];
+                    l += ch;
                 }
+                x += 1;
             }
             map.Grid.Add(l);
+            y += 1;
         }
 
         while (map.NextTick(false)) {
@@ -127,23 +129,25 @@ class Day13 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] lines = input.AsLineArray;
         var map = new Map();
-        for (int y = 0; y < lines.Length; ++y) {
-            string line = lines[y];
-            string l = "";
-            for (int x = 0; x < line.Length; ++x) {
-                if ("<>".Contains(line[x])) {
+        var y = 0;
+        foreach (var line in input.GetLinesAsSpans()) {
+            string l = string.Empty;
+            var x = 0;
+            foreach (var ch in line) {
+                if ("<>".Contains(ch)) {
                     l += '-';
-                    map.Carts.Add(new Cart((x, y), line[x]));
-                } else if ("^v".Contains(line[x])) {
+                    map.Carts.Add(new Cart((x, y), ch));
+                } else if ("^v".Contains(ch)) {
                     l += '|';
-                    map.Carts.Add(new Cart((x, y), line[x]));
+                    map.Carts.Add(new Cart((x, y), ch));
                 } else {
-                    l += line[x];
+                    l += ch;
                 }
+                x += 1;
             }
             map.Grid.Add(l);
+            y += 1;
         }
         var result = (0, 0);
         while (map.Carts.Count > 1) {

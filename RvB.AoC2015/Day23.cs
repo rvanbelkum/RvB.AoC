@@ -1,9 +1,9 @@
 namespace RvB.AoC2015;
 
 public class Day23 : AoCDay {
-    private void Run(string[][] program, Dictionary<char, long> registers) {
-        long line = 0;
-        while ((uint)line < (uint)program.Length) {
+    private static void Run(List<string[]> program, Dictionary<char, long> registers) {
+        var line = 0;
+        while ((uint)line < (uint)program.Count) {
             var parts = program[line];
             switch (parts[0]) {
                 case "hlf":
@@ -16,16 +16,16 @@ public class Day23 : AoCDay {
                     SetValue(parts[1], GetValue(parts[1]) + 1);
                     break;
                 case "jmp":
-                    line += GetValue(parts[1]) - 1;
+                    line += (int)GetValue(parts[1]) - 1;
                     break;
                 case "jie":
                     if (GetValue(parts[1][..^1]) % 2 == 0) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 case "jio":
                     if (GetValue(parts[1][..^1]) == 1) {
-                        line += GetValue(parts[2]) - 1;
+                        line += (int)GetValue(parts[2]) - 1;
                     }
                     break;
                 default:
@@ -49,14 +49,22 @@ public class Day23 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray.Select(l => l.Split(' ')).ToArray();
+
+        List<string[]> program = [];
+        foreach (var line in input.GetLinesAsSpans()) {
+            program.Add(line.SplitSpan(' ').ToArray());
+        }
         Run(program, registers);
         return registers['b'];
     }
 
     public override object? Part2(PuzzleInput input) {
         Dictionary<char, long> registers = [];
-        var program = input.AsLineArray.Select(l => l.Split(' ')).ToArray();
+
+        List<string[]> program = [];
+        foreach (var line in input.GetLinesAsSpans()) {
+            program.Add(line.SplitSpan(' ').ToArray());
+        }
         registers['a'] = 1;
         Run(program, registers);
         return registers['b'];

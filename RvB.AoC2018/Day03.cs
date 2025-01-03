@@ -8,10 +8,14 @@ class Day03 : AoCDay {
         var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
         var intersections = new Dictionary<string, int>();
         var claims = new Dictionary<int, Rectangle>();
-        foreach (string claimString in input.AsLineArray) {
-            var match = re.Match(claimString);
+        foreach (var claimString in input.GetLinesAsSpans()) {
+            var match = re.Match(claimString.ToString());
             int claimId = int.Parse(match.Groups[1].Value);
-            var rect = new Rectangle(int.Parse(match.Groups[2].Value), int.Parse(match.Groups[3].Value), int.Parse(match.Groups[4].Value), int.Parse(match.Groups[5].Value));
+            var rect = new Rectangle(
+                int.Parse(match.Groups[2].Value),
+                int.Parse(match.Groups[3].Value),
+                int.Parse(match.Groups[4].Value),
+                int.Parse(match.Groups[5].Value));
 
             foreach (var claim in claims.Values) {
                 if (rect.IntersectsWith(claim)) {
@@ -33,10 +37,14 @@ class Day03 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
         var claims = new Dictionary<int, Rectangle>();
-        foreach (string claimString in input.AsLineArray) {
-            var match = re.Match(claimString);
+        foreach (var claimString in input.GetLinesAsSpans()) {
+            var match = re.Match(claimString.ToString());
             int claimId = int.Parse(match.Groups[1].Value);
-            var rect = new Rectangle(int.Parse(match.Groups[2].Value), int.Parse(match.Groups[3].Value), int.Parse(match.Groups[4].Value), int.Parse(match.Groups[5].Value));
+            var rect = new Rectangle(
+                int.Parse(match.Groups[2].Value),
+                int.Parse(match.Groups[3].Value),
+                int.Parse(match.Groups[4].Value),
+                int.Parse(match.Groups[5].Value));
             claims.Add(claimId, rect);
         }
         var result = 0;
