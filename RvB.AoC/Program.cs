@@ -39,9 +39,6 @@ internal class Program {
                         if (value != result.ToString()) {
                             validationErrors.Add($"[{year} {key}] Validation failed. Expected: [{value}], result: [{result}]");
                             WriteLine($"Validation failed. Expected: [{value}], result: [{result}]", ConsoleColor.Red);
-                            if (Debugger.IsAttached) {
-                                Debugger.Break();
-                            }
                         }
                     } else {
                         validationErrors.Add($"[{year} {key}] Validation failed: Known good result not found.");
@@ -141,22 +138,24 @@ internal class Program {
             }
         }
         if (timings.Count > 1) {
-            var tableOptions = new ASCIITableOptions() {
-                ColumnCount = 4,
+            WriteLine($"Timing results in {(parsedArgs.Microseconds ? "μs" : "ms")}");
+            var tableOptions = new ASCIITableOptions([
+                    new() { Title = "Year", Alignment = Alignment.Center, Color = ConsoleColor.Gray },
+                    new() { Title = "Day", Alignment = Alignment.Center, Color = ConsoleColor.Gray },
+                    new() { Title = "Part 1", Alignment = Alignment.Right, Color = ConsoleColor.White },
+                    new() { Title = "Part 2", Alignment = Alignment.Right, Color = ConsoleColor.White }
+                    ]) {
                 BorderColor = ConsoleColor.Cyan,
                 HorizontalPadding = 2,
-                DefaultHeaderAlignment = Alignment.Center,
-                ColumnAlignments = [Alignment.Center, Alignment.Center, Alignment.Right, Alignment.Right],
-                ColumnColors = [ConsoleColor.Gray, ConsoleColor.Gray, ConsoleColor.White, ConsoleColor.White],
+                DefaultHeaderAlignment = Alignment.Center
             };
             ASCIITable.DrawTable(
                 tableOptions,
-                ["Year", "Day", "Part 1", "Part 2"],
                 timings.Select(t => new string[] { $"{t.Year}", $"{t.Day[3..]}", $"{t.Time.Part1:n0}", $"{t.Time.Part2:n0}" })
                 );
         }
         if (validationErrors.Count > 0) {
-            WriteLine("Valudation Errors");
+            WriteLine("Validation Errors");
             foreach (var error in validationErrors) {
                 WriteLine(error, ConsoleColor.Red);
             }
