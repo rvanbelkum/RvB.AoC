@@ -16,12 +16,11 @@ static class Point3DExtensions {
 
 public class Day18 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        var points = input.AsLineArray
-            .Select(l => l.Split(',').ToArray())
-            .Select(p => new Point3D<int>(int.Parse(p[0]), int.Parse(p[1]), int.Parse(p[2])))
-            .ToArray();
+        var points = new List<Point3D<int>>();
+        foreach (var point in input.GetLinesAsSpans()) {
+            _ = point.SplitSpan(',').TryTake(out int x, out int y, out int z);
+            points.Add(new(x, y, z));
+        }
 
         int neighbors = 0;
         foreach (var p1 in points) {
@@ -32,18 +31,15 @@ public class Day18 : AoCDay {
                 }
             }
         }
-        result = 6 * points.Length - neighbors;
-
-        return result;
+        return 6 * points.Count - neighbors;
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
-        var points = input.AsLineArray
-            .Select(l => l.Split(',').ToArray())
-            .Select(p => new Point3D<int>(int.Parse(p[0]), int.Parse(p[1]), int.Parse(p[2])))
-            .ToArray();
+        var points = new List<Point3D<int>>();
+        foreach (var point in input.GetLinesAsSpans()) {
+            _ = point.SplitSpan(',').TryTake(out int x, out int y, out int z);
+            points.Add(new(x, y, z));
+        }
 
         HashSet<string> ids = [];
         Point3D<int> min = new(int.MaxValue), max = new(int.MinValue);
@@ -81,8 +77,6 @@ public class Day18 : AoCDay {
                     covered += 1;
             }
         }
-        result = covered;
-
-        return result;
+        return covered;
     }
 }

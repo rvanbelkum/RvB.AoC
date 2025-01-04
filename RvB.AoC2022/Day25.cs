@@ -21,14 +21,14 @@ public class Day25 : AoCDay {
             _ => throw new NotImplementedException(),
         };
     }
-    static long FromSnafu(string snafu) {
-        var digits = snafu.ToCharArray();
+    static long FromSnafu(ReadOnlySpan<char> snafu) {
         long n = 0;
-        for (int i = 0; i < digits.Length; i++) {
-            n = 5 * n + FromSnafu(digits[i]);
+        foreach (var d in snafu) {
+            n = 5 * n + FromSnafu(d);
         }
         return n;
     }
+
     static string ToSnafu(long num) {
         var snafu = string.Empty;
         while (num != 0) {
@@ -41,10 +41,11 @@ public class Day25 : AoCDay {
         }
         return snafu;
     }
+
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             result += FromSnafu(line);
         }
         return ToSnafu(result);

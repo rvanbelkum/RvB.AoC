@@ -117,8 +117,8 @@ public class Day19 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.AsLineArray) {
-            var match = s_regex.Match(line);
+        foreach (var line in input.GetLinesAsSpans()) {
+            var match = s_regex.Match(line.ToString());
             var blueprint = new Blueprint() {
                 Id = int.Parse(match.Groups[1].Value),
                 OreRobotOreCost = int.Parse(match.Groups[2].Value),
@@ -138,8 +138,9 @@ public class Day19 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 1;
 
-        foreach (var line in input.AsLineArray.Take(3)) {
-            var match = s_regex.Match(line);
+        var n = 0;
+        foreach (var line in input.GetLinesAsSpans()) {
+            var match = s_regex.Match(line.ToString());
             var blueprint = new Blueprint() {
                 Id = int.Parse(match.Groups[1].Value),
                 OreRobotOreCost = int.Parse(match.Groups[2].Value),
@@ -151,6 +152,8 @@ public class Day19 : AoCDay {
             };
             int maxGeodes = Execute(blueprint, 32);
             result *= maxGeodes;
+            if (++n == 3)
+                break;
         }
 
         return result;

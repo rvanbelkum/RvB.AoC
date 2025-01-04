@@ -12,9 +12,6 @@ public class PuzzleInput {
         Text = text;
     }
 
-    public string[] AsLineArray
-        => Text.Split(s_newlineSeparators, StringSplitOptions.None);
-
     public PuzzleSection AsSection(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => new(Text.AsSpan(), splitOptions);
 
@@ -26,9 +23,6 @@ public class PuzzleInput {
 
     public SpanSplitEnumerable9 GetLinesAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => Text.AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
-
-    public SpanSplitEnumerable9 GetSectionsAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
-        => Text.AsSpan().SplitAnySpan(s_doubleNewlineSeparators, splitOptions);
 
     public IEnumerable<long> AsNumbers
         => Text.Split(s_newlineSeparators, StringSplitOptions.None).Where(l => l.Length > 0).Select(l => long.Parse(l));

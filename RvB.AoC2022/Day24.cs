@@ -5,7 +5,6 @@ namespace RvB.AoC2022;
 public class Day24 : AoCDay {
     class State {
         static readonly (int, int)[] s_directions = [(1, 0), (0, 1), (-1, 0), (0, -1)];
-        static readonly char[] s_chars = ['.', '>', 'v', '2', '<', '2', '2', '3', '^', '2', '2', '3', '2', '3', '3', '4'];
 
         public static int[][]? Map;
         public static State? StartState;
@@ -22,17 +21,6 @@ public class Day24 : AoCDay {
         public static bool IsEndState(int x, int y) => EndState is not null && (x == EndState.X && y == EndState.Y);
 
         public State() { }
-
-        static void PrintMap(int[][] map) {
-            for (var r = 0; r < map.Length; r++) {
-                for (var c = 0; c < map[r].Length; c++) {
-                    char t = s_chars[map[r][c]];
-                    Console.Write(t);
-                }
-                Console.WriteLine();
-            }
-            Console.WriteLine("---\r\n");
-        }
 
         public IEnumerable<(State, int)> GetConnectedNodes() {
             if (Map is null)
@@ -103,62 +91,10 @@ public class Day24 : AoCDay {
         public override string ToString() => $"{Distance}: ({X},{Y})";
     }
 
-    static int[][] GetNextMap(int[][] map) {
-        int[][] newMap = new int[map.Length][];
-
-        for (var r = 0; r < map.Length; r++) {
-            newMap[r] = new int[map[r].Length];
-        }
-        for (var r = 0; r < map.Length; r++) {
-            for (var c = 0; c < map[r].Length; c++) {
-                if (map[r][c] > 0) {
-                    var (x, y) = (c, r);
-                    if ((map[r][c] & 1) == 1) {
-                        if (x == map[r].Length - 2)
-                            newMap[y][1] |= 1;
-                        else
-                            newMap[y][x + 1] |= 1;
-                    }
-                    if ((map[r][c] & 2) == 2) {
-                        if (y == map.Length - 2)
-                            newMap[1][x] |= 2;
-                        else
-                            newMap[y + 1][x] |= 2;
-                    }
-                    if ((map[r][c] & 4) == 4) {
-                        if (x == 1)
-                            newMap[y][map[r].Length - 2] |= 4;
-                        else
-                            newMap[y][x - 1] |= 4;
-                    }
-                    if ((map[r][c] & 8) == 8) {
-                        if (y == 1)
-                            newMap[map.Length - 2][x] |= 8;
-                        else
-                            newMap[y - 1][x] |= 8;
-                    }
-                } else if (map[r][c] < 0) {
-                    newMap[r][c] = map[r][c];
-                }
-            }
-        }
-        return newMap;
-    }
-
-    static int GCD(int a, int b) {
-        while (b != 0) {
-            (a, b) = (b, a % b);
-        }
-        return a;
-    }
-    static int LCM(int a, int b) {
-        return (a * b) / GCD(a, b);
-    }
-
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.AsLineArray;
+        var lines = input.GetLinesAsSpans().ToArray();
         var map = lines
             .Select(l => l.Select(c => c switch {
                 '.' => 0,
@@ -188,7 +124,7 @@ public class Day24 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.AsLineArray;
+        var lines = input.GetLinesAsSpans().ToArray();
         var map = lines
             .Select(l => l.Select(c => c switch {
                 '.' => 0,

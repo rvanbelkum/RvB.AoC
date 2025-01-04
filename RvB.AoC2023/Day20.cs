@@ -68,16 +68,18 @@ public class Day20 : AoCDay {
 
     static Dictionary<string, Module> Parse(PuzzleInput input) {
         Dictionary<string, Module> modules = [];
-        foreach (var line in input.AsLineArray) {
-            var parts = line.Split(" -> ");
-            var modName = parts[0];
-            var outputNames = parts[1].Split(", ");
+        foreach (var line in input.GetLinesAsSpans()) {
+            _ = line.SplitSpan(" -> ").TryTake(out var modName, out var names);
+            var outputNames = names.SplitSpan(", ").ToArray();
             if (modName[0] == '%') {
-                modules.Add(modName[1..], new FlipFlop(modName[1..]) { OutputNames = outputNames });
+                var name = modName[1..].ToString();
+                modules.Add(name, new FlipFlop(name) { OutputNames = outputNames });
             } else if (modName[0] == '&') {
-                modules.Add(modName[1..], new Conjunction(modName[1..]) { OutputNames = outputNames });
-            } else if (modName == "broadcaster") {
-                modules.Add(modName, new Broadcast(modName) { OutputNames = outputNames });
+                var name = modName[1..].ToString();
+                modules.Add(name, new Conjunction(name) { OutputNames = outputNames });
+            } else if (modName.SequenceEqual("broadcaster")) {
+                var name = modName.ToString();
+                modules.Add(name, new Broadcast(name) { OutputNames = outputNames });
             }
         }
 

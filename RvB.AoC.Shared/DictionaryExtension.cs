@@ -14,6 +14,15 @@ public static class DictionaryExtension {
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static U GetOrAdd<T, U>(this Dictionary<T, U> dict, T key, Func<U> create) where T : notnull {
+        if (!dict.TryGetValue(key, out var currentValue)) {
+            currentValue = create();
+            dict[key] = currentValue;
+        }
+        return currentValue;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void AddOrUpdate<T>(this Dictionary<T, int> dict, T key, int value) where T : notnull {
         if (!dict.TryGetValue(key, out var currentValue)) {
             dict[key] = value;

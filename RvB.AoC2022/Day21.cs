@@ -72,25 +72,17 @@ public class Day21 : AoCDay {
         }
     }
     public override object Part1(PuzzleInput input) {
-        long result = 0;
+        Dictionary<string, Monkey> monkeys = [];
+        foreach (var monkeyLine in input.GetLinesAsSpans()) {
+            var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
+            var name = nameSpan.ToString();
+            var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));
+            var instruction = expr.SplitSpan(' ');
 
-        var lines = input.AsLineArray;
-        Dictionary<string, Monkey> monkeys = new();
-        foreach (var monkeyLine in input.AsLineArray) {
-            var parts = monkeyLine.Split(": ");
-            var name = parts[0];
-            monkeys[name] = new Monkey(name);
-        }
-        foreach (var monkeyLine in input.AsLineArray) {
-            var parts = monkeyLine.Split(": ");
-            var name = parts[0];
-            var instruction = parts[1].Split(' ');
-            if (instruction.Length == 1) {
-                monkeys[name].Num = int.Parse(instruction[0]);
-            } else {
-                monkeys[name].op1 = monkeys[instruction[0]];
-                monkeys[name].op2 = monkeys[instruction[2]];
-                switch (instruction[1]) {
+            if (instruction.TryTakeStrings(out string? part1, out string? part2, out string? part3)) {
+                monkey.op1 = monkeys.GetOrAdd(part1, () => new Monkey(part1));
+                monkey.op2 = monkeys.GetOrAdd(part3, () => new Monkey(part3));
+                switch (part2) {
                     case "+":
                         monkeys[name].Op = new Add();
                         break;
@@ -104,50 +96,46 @@ public class Day21 : AoCDay {
                         monkeys[name].Op = new Divide();
                         break;
                 }
+            } else {
+                monkey.Num = int.Parse(instruction.First());
             }
         }
-        result = monkeys["root"].Value;
-
-        return result;
+        return monkeys["root"].Value;
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
-        var lines = input.AsLineArray;
-        Dictionary<string, Monkey> monkeys = new();
-        foreach (var monkeyLine in input.AsLineArray) {
-            var parts = monkeyLine.Split(": ");
-            var name = parts[0];
-            monkeys[name] = new Monkey(name);
-        }
+        Dictionary<string, Monkey> monkeys = [];
         var compares = new Monkey[2];
-        foreach (var monkeyLine in input.AsLineArray) {
-            var parts = monkeyLine.Split(": ");
-            var name = parts[0];
-            var instruction = parts[1].Split(' ');
-            if (instruction.Length == 1) {
-                monkeys[name].Num = int.Parse(instruction[0]);
-            } else if (name == "root") {
-                compares[0] = monkeys[instruction[0]];
-                compares[1] = monkeys[instruction[2]];
-            } else {
-                monkeys[name].op1 = monkeys[instruction[0]];
-                monkeys[name].op2 = monkeys[instruction[2]];
-                switch (instruction[1]) {
-                    case "+":
-                        monkeys[name].Op = new Add();
-                        break;
-                    case "-":
-                        monkeys[name].Op = new Substract();
-                        break;
-                    case "*":
-                        monkeys[name].Op = new Multiply();
-                        break;
-                    case "/":
-                        monkeys[name].Op = new Divide();
-                        break;
+        foreach (var monkeyLine in input.GetLinesAsSpans()) {
+            var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
+            var name = nameSpan.ToString();
+            var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));
+            var instruction = expr.SplitSpan(' ');
+
+            if (instruction.TryTakeStrings(out string? part1, out string? part2, out string? part3)) {
+                if (name.SequenceEqual("root")) {
+                    compares[0] = monkeys.GetOrAdd(part1, () => new Monkey(part1));
+                    compares[1] = monkeys.GetOrAdd(part3, () => new Monkey(part3));
+                } else {
+                    monkey.op1 = monkeys.GetOrAdd(part1, () => new Monkey(part1));
+                    monkey.op2 = monkeys.GetOrAdd(part3, () => new Monkey(part3));
+                    switch (part2) {
+                        case "+":
+                            monkeys[name].Op = new Add();
+                            break;
+                        case "-":
+                            monkeys[name].Op = new Substract();
+                            break;
+                        case "*":
+                            monkeys[name].Op = new Multiply();
+                            break;
+                        case "/":
+                            monkeys[name].Op = new Divide();
+                            break;
+                    }
                 }
+            } else {
+                monkeys[name].Num = int.Parse(instruction.First());
             }
         }
 
@@ -161,10 +149,6 @@ public class Day21 : AoCDay {
         long constant = compares[1].Value;
         var variable = compares[0];
 
-        result = compares[0].Solve(constant, human);
-        human.Num = result;
-        Debug.Assert(variable.Value == constant);
-
-        return result;
+        return compares[0].Solve(constant, human);
     }
 }

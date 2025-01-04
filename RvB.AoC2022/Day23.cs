@@ -64,6 +64,50 @@ public class Day23 : AoCDay {
             return null;
         }
     }
+
+    public override object Part1(PuzzleInput input) {
+        var elveDict = new Dictionary<Position, Elve>();
+
+        int row = 0;
+        foreach (var line in input.GetLinesAsSpans()) {
+            var col = 0;
+            foreach (var c in line){
+                if (c == '#') {
+                    elveDict.Add(new(col, row), new(col, row));
+                }
+                col += 1;
+            }
+            row += 1;
+        }
+
+        for (var round = 0; round < 10; round += 1) {
+            Dictionary<Position, List<Elve>> choicesByPos = [];
+            foreach (var elve in elveDict.Values) {
+                var p = elve.Choose(elveDict);
+                if (p.HasValue) {
+                    if (choicesByPos.TryGetValue(p.Value, out var choices)) {
+                        choices.Add(elve);
+                    } else {
+                        choicesByPos[p.Value] = [elve];
+                    }
+                }
+            }
+            foreach (var x in choicesByPos.Where(c => c.Value.Count == 1)) {
+                foreach (var elve in x.Value) {
+                    bool b = elveDict.Remove(elve.Position);
+                    Debug.Assert(b);
+                    elveDict.Add(x.Key, elve);
+                    elve.Position = x.Key;
+                }
+            }
+        }
+        var minX = elveDict.Keys.Min(e => e.X);
+        var maxX = elveDict.Keys.Max(e => e.X);
+        var minY = elveDict.Keys.Min(e => e.Y);
+        var maxY = elveDict.Keys.Max(e => e.Y);
+        return (maxX - minX + 1) * (maxY - minY + 1) - elveDict.Count;
+    }
+
     class Elve2 {
         static Position[] s_dirs = new Position[] {
             new(0, -1),
@@ -73,11 +117,11 @@ public class Day23 : AoCDay {
         };
         int _dirIndex = 0;
 
-        public (int,int) Position { get; set; }
+        public (int, int) Position { get; set; }
         public Elve2(int x, int y) {
             Position = new(x, y);
         }
-        public (int,int)? Choose(Dictionary<(int,int), Elve2> elves) {
+        public (int, int)? Choose(Dictionary<(int, int), Elve2> elves) {
             int dirIndex = _dirIndex;
             _dirIndex = (_dirIndex + 1) % s_dirs.Length;
 
@@ -119,84 +163,25 @@ public class Day23 : AoCDay {
             return null;
         }
     }
-    public override object Part1(PuzzleInput input) {
-        long result = 0;
-        bool draw = false;
-
-        int row = 0;
-        var elveDict = new Dictionary<Position, Elve>();
-
-        foreach (var line in input.AsLineArray) {
-            foreach (var col in line.Select((c, i) => new { c, i }).Where(p => p.c == '#').Select(p => p.i)) {
-                elveDict.Add(new(col, row), new(col, row));
-            }
-            row += 1;
-        }
-
-        for (var round = 0; round < 10; ++round) {
-            Dictionary<Position, List<Elve>> choicesByPos = new();
-            foreach (var elve in elveDict.Values) {
-                var p = elve.Choose(elveDict);
-                if (p.HasValue) {
-                    //Console.WriteLine($"({elve.Position.X}, {elve.Position.Y}) => ({p.Value.X}, {p.Value.Y})");
-                    if (choicesByPos.TryGetValue(p.Value, out var choices)) {
-                        choices.Add(elve);
-                    } else {
-                        choicesByPos[p.Value] = new() { elve };
-                    }
-                }
-            }
-            foreach (var x in choicesByPos.Where(c => c.Value.Count == 1)) {
-                foreach (var elve in x.Value) {
-                    bool b = elveDict.Remove(elve.Position);
-                    Debug.Assert(b);
-                    elveDict.Add(x.Key, elve);
-                    elve.Position = x.Key;
-                }
-            }
-            if (draw) {
-                var minXd = elveDict.Keys.Min(e => e.X);
-                var maxXd = elveDict.Keys.Max(e => e.X);
-                var minYd = elveDict.Keys.Min(e => e.Y);
-                var maxYd = elveDict.Keys.Max(e => e.Y);
-                Console.WriteLine($"After round: {round + 1}");
-                for (var y = minYd; y <= maxYd; ++y) {
-                    for (var x = minXd; x <= maxXd; ++x) {
-                        if (elveDict.ContainsKey(new(x, y))) {
-                            Console.Write('#');
-                        } else
-                            Console.Write('.');
-                    }
-                    Console.WriteLine();
-                }
-                Console.WriteLine();
-            }
-        }
-        var minX = elveDict.Keys.Min(e => e.X);
-        var maxX = elveDict.Keys.Max(e => e.X);
-        var minY = elveDict.Keys.Min(e => e.Y);
-        var maxY = elveDict.Keys.Max(e => e.Y);
-        result = (maxX - minX + 1) * (maxY - minY + 1) - elveDict.Count;
-
-        return result;
-    }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
+        var elveDict = new Dictionary<(int, int), Elve2>();
 
         int row = 0;
-        var elveDict = new Dictionary<(int,int), Elve2>();
-
-        foreach (var line in input.AsLineArray) {
-            foreach (var col in line.Select((c, i) => new { c, i }).Where(p => p.c == '#').Select(p => p.i)) {
-                elveDict.Add(new(col, row), new(col, row));
+        foreach (var line in input.GetLinesAsSpans()) {
+            var col = 0;
+            foreach (var c in line) {
+                if (c == '#') {
+                    elveDict.Add(new(col, row), new(col, row));
+                }
+                col += 1;
             }
             row += 1;
         }
 
         var round = 1;
         while (true) {
-            Dictionary<(int,int), List<Elve2>> choicesByPos = new();
+            Dictionary<(int, int), List<Elve2>> choicesByPos = new();
             foreach (var elve in elveDict.Values) {
                 var p = elve.Choose(elveDict);
                 if (p.HasValue) {
@@ -225,8 +210,6 @@ public class Day23 : AoCDay {
         var maxX = elveDict.Keys.Max(e => e.Item1);
         var minY = elveDict.Keys.Min(e => e.Item2);
         var maxY = elveDict.Keys.Max(e => e.Item2);
-        result = round;
-
-        return result;
+        return round;
     }
 }
