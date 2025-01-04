@@ -9,9 +9,9 @@ public class Day10 : AoCDay {
         int cycle = 0;
         int cyclePeriod = 0;
         int x = 1;
-        foreach (var instruction in input.AsLineArray) {
+        foreach (var instruction in input.GetLinesAsSpans()) {
             int diff = 0;
-            if (instruction == "noop") {
+            if (instruction.SequenceEqual("noop")) {
                 cycle += 1;
             } else {
                 cycle += 2;
@@ -34,10 +34,10 @@ public class Day10 : AoCDay {
         result.AppendLine();
         int cycle = 0;
         int spriteX = 1;
-        foreach (var instruction in input.AsLineArray) {
+        foreach (var instruction in input.GetLinesAsSpans()) {
             int diff = 0;
             int n = 1;
-            if (instruction != "noop") {
+            if (!instruction.SequenceEqual("noop")) {
                 n = 2;
                 diff = int.Parse(instruction[5..]);
             }

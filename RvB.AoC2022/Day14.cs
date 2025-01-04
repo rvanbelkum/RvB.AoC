@@ -1,62 +1,47 @@
 namespace RvB.AoC2022;
 
+using HSegment = (int Y, int X1, int X2);
+using VSegment = (int X, int Y1, int Y2);
+
 public class Day14 : AoCDay {
-    struct HSegment {
-        public int Y { get; }
-        public int X1 { get; }
-        public int X2 { get; }
-        public HSegment(int y, int x1, int x2) {
-            Y = y;
-            if (x1 > x2)
-                (x1, x2) = (x2, x1);
-            X1 = x1;
-            X2 = x2;
-        }
-    }
-    struct VSegment {
-        public int X { get; }
-        public int Y1 { get; }
-        public int Y2 { get; }
-        public VSegment(int x, int y1, int y2) {
-            X = x;
-            if (y1 > y2)
-                (y1, y2) = (y2, y1);
-            Y1 = y1;
-            Y2 = y2;
-        }
-    }
     class RockMap {
-        public Dictionary<int, List<VSegment>> VSegments { get; } = new();
-        public Dictionary<int, List<HSegment>> HSegments { get; } = new();
+        public Dictionary<int, List<VSegment>> VSegments { get; } = [];
+
+        public Dictionary<int, List<HSegment>> HSegments { get; } = [];
+
+        public HashSet<(int, int)> Sand = [];
+
         public int MaxY { get; private set; }
+
         public void AddVSegment(VSegment vSegment) {
             if (!VSegments.TryGetValue(vSegment.X, out var segmentList)) {
-                segmentList = new();
+                segmentList = [];
                 VSegments[vSegment.X] = segmentList;
             }
             segmentList.Add(vSegment);
         }
+
         public void AddHSegment(HSegment hSegment) {
             if (!HSegments.TryGetValue(hSegment.Y, out var segmentList)) {
-                segmentList = new();
+                segmentList = [];
                 HSegments[hSegment.Y] = segmentList;
             }
             segmentList.Add(hSegment);
             MaxY = Math.Max(MaxY, hSegment.Y);
         }
-        public HashSet<(int,int)> Sand = new();
+
         public bool PosIsFree(int x, int y) {
-            if (Sand.Contains((x,y)))
+            if (Sand.Contains((x, y)))
                 return false;
-            if (VSegments.TryGetValue(x, out var vsegments) ) {
-                foreach (var segment in vsegments) {
-                    if (segment.Y1 <= y && y <= segment.Y2)
+            if (VSegments.TryGetValue(x, out var vsegments)) {
+                foreach (var (_, y1, y2) in vsegments) {
+                    if (y1 <= y && y <= y2)
                         return false;
                 }
             }
             if (HSegments.TryGetValue(y, out var hsegments)) {
-                foreach (var segment in hsegments) {
-                    if (segment.X1 <= x && x <= segment.X2)
+                foreach (var (_, x1, x2) in hsegments) {
+                    if (x1 <= x && x <= x2)
                         return false;
                 }
             }
@@ -64,28 +49,32 @@ public class Day14 : AoCDay {
         }
     }
 
-    public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        List<VSegment> vsegments = new();
-        List<HSegment> hsegments = new();
-
+    private RockMap BuildRockMap(PuzzleInput input) {
         var map = new RockMap();
-
-        foreach (var rock in input.AsLineArray) {
-            var coords = rock.Split(" -> ").Select(c => new { x = int.Parse(c.Split(',')[0]), y = int.Parse(c.Split(',')[1]) }).ToArray();
-            var c = coords[0];
-            for (int i = 1; i < coords.Length; i++) {
-                if (coords[i].x == coords[i - 1].x) {
-                    var segment = new VSegment(coords[i].x, coords[i].y, coords[i - 1].y);
-                    map.AddVSegment(segment);
+        foreach (var rock in input.GetLinesAsSpans()) {
+            var rocks = rock.SplitSpan(" -> ");
+            rocks.First().SplitSpan(',').TryTake(out int x1, out int y1);
+            foreach (var coord in rocks) {
+                _ = coord.SplitSpan(',').TryTake(out int x2, out int y2);
+                if (x2 == x1) {
+                    if (y1 < y2)
+                        map.AddVSegment((x2, y1, y2));
+                    else
+                        map.AddVSegment((x2, y2, y1));
                 } else {
-                    var segment = new HSegment(coords[i].y, coords[i].x, coords[i - 1].x);
-                    map.AddHSegment(segment);
+                    if (x1 < x2)
+                        map.AddHSegment((y2, x1, x2));
+                    else
+                        map.AddHSegment((y2, x2, x1));
                 }
+                (x1, y1) = (x2, y2);
             }
         }
+        return map;
+    }
 
+    public override object Part1(PuzzleInput input) {
+        var map = BuildRockMap(input);
         int x = 500, y = 0;
         while (true) {
             if (!map.PosIsFree(x, y + 1)) {
@@ -107,31 +96,12 @@ public class Day14 : AoCDay {
                 break;
             }
         }
-        result = map.Sand.Count;
-
-        return result;
+        return map.Sand.Count;
     }
+
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
-        List<VSegment> vsegments = new();
-        List<HSegment> hsegments = new();
-
-        var map = new RockMap();
-        foreach (var rock in input.AsLineArray) {
-            var coords = rock.Split(" -> ").Select(c => new { x = int.Parse(c.Split(',')[0]), y = int.Parse(c.Split(',')[1]) }).ToArray();
-            var c = coords[0];
-            for (int i = 1; i < coords.Length; i++) {
-                if (coords[i].x == coords[i - 1].x) {
-                    var segment = new VSegment(coords[i].x, coords[i].y, coords[i - 1].y);
-                    map.AddVSegment(segment);
-                } else {
-                    var segment = new HSegment(coords[i].y, coords[i].x, coords[i - 1].x);
-                    map.AddHSegment(segment);
-                }
-            }
-        }
-        map.AddHSegment(new HSegment(map.MaxY + 2, int.MinValue, int.MaxValue));
+        var map = BuildRockMap(input);
+        map.AddHSegment((map.MaxY + 2, int.MinValue, int.MaxValue));
 
         int x = 500, y = 0;
         while (true) {
@@ -153,8 +123,6 @@ public class Day14 : AoCDay {
                 y += 1;
             }
         }
-        result = map.Sand.Count;
-
-        return result;
+        return map.Sand.Count;
     }
 }

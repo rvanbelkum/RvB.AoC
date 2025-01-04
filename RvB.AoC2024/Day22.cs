@@ -23,7 +23,7 @@ public class Day22 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var prices = new int[0xFFFFF];
 
-        Parallel.ForEach(input.AsLineArray, line => {
+        Parallel.ForEach(input.GetLinesAsSpans().ToArray(), line => {
             var priceBySeq = new Dictionary<int, int>(2000);
             var secret = int.Parse(line);
             var prevPrice = 1;

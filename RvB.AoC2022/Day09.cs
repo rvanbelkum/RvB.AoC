@@ -1,15 +1,13 @@
 namespace RvB.AoC2022;
 
+using Pos = (int X, int Y);
+
 public class Day09 : AoCDay {
-    struct Pos { public int X; public int Y; }
-
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        var hPos = new Pos() { X = 0, Y = 0 };
-        var tPos = new Pos() { X = 0, Y = 0 };
-        HashSet<Pos> visited = new() { tPos };
-        foreach (var instruction in input.AsLineArray) {
+        Pos hPos = (0, 0);
+        Pos tPos = (0, 0);
+        HashSet<Pos> visited = [tPos];
+        foreach (var instruction in input.GetLinesAsSpans()) {
             char direction = instruction[0];
             int len = int.Parse(instruction[2..]);
             for (int i = 0; i < len; i++) {
@@ -38,19 +36,14 @@ public class Day09 : AoCDay {
                 visited.Add(tPos);
             }
         }
-        result = visited.Count;
-
-        return result;
+        return visited.Count;
     }
+
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
         Pos[] positions = new Pos[10];
-        for (var p = 0; p < positions.Length; p++)
-            positions[p] = new();
 
-        HashSet<Pos> visited = new() { positions[^1] };
-        foreach (var instruction in input.AsLineArray) {
+        HashSet<Pos> visited = [positions[^1]];
+        foreach (var instruction in input.GetLinesAsSpans()) {
             char direction = instruction[0];
             int len = int.Parse(instruction[2..]);
             for (int i = 0; i < len; i++) {
@@ -81,8 +74,6 @@ public class Day09 : AoCDay {
                 }
             }
         }
-        result = visited.Count;
-
-        return result;
+        return visited.Count;
     }
 }

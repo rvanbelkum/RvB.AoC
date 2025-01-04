@@ -1,22 +1,10 @@
-using System.Text.RegularExpressions;
-
 namespace RvB.AoC2022;
 
-public class Day15 : AoCDay {
-    //Sensor at x=2, y=18: closest beacon is at x=-2, y=15
-    static Regex s_regex = new(@"Sensor at x=(\d+), y=(\d+): closest beacon is at x=(-?\d+), y=(\d+)");
+using Position = (long X, long Y);
 
-    struct Position {
-        public long X;
-        public long Y;
-        public long Distance(Position other) => Math.Abs(other.X - X) + Math.Abs(other.Y - Y);
-        public long Distance(long y, long x) => Math.Abs(x - X) + Math.Abs(y - Y);
-        public override int GetHashCode() => HashCode.Combine(X, Y);
-        public override bool Equals(object? obj) => obj is Position position && position.X == X && position.Y == Y;
-        public override string ToString() {
-            return $"({Y},{X})";
-        }
-    }
+public class Day15 : AoCDay {
+    public static long Distance(Position p1, Position p2) => Math.Abs(p2.X - p1.X) + Math.Abs(p2.Y - p1.Y);
+
     class Sensor {
         long _beaconDistance;
         public Position Position { get; }
@@ -24,33 +12,35 @@ public class Day15 : AoCDay {
         public Sensor(Position position, Position beacon) {
             Position = position;
             Beacon = beacon;
-            _beaconDistance=Beacon.Distance(Position);
+            _beaconDistance = Distance(Beacon, Position);
         }
 
         public long BeaconDistance => _beaconDistance;
         public bool InRange(Position p) {
-            return (Position.Distance(p) <= _beaconDistance);
+            return (Distance(Position, p) <= _beaconDistance);
         }
         public bool InRange(long y, long x) {
             return Math.Abs(Position.X - x) + Math.Abs(Position.Y - y) <= _beaconDistance;
         }
     }
-    public override object Part1(PuzzleInput input) {
-        long result = 0;
 
+    public override object Part1(PuzzleInput input) {
         long theRow = 2000000;
 
         List<Sensor> sensors = new();
         HashSet<Position> beacons = new();
         long minBx = int.MaxValue;
         long maxBx = int.MinValue;
-        foreach (var line in input.AsLineArray) {
-            var match = s_regex.Match(line);
-            var sensorPos = new Position() { X = long.Parse(match.Groups[1].Value), Y = long.Parse(match.Groups[2].Value) };
-            var beaconPos = new Position() { X = long.Parse(match.Groups[3].Value), Y = long.Parse(match.Groups[4].Value) };
 
-            if (sensorPos.Y - sensorPos.Distance(beaconPos) <= theRow && sensorPos.Y + sensorPos.Distance(beaconPos) >= theRow) {
-                var xdiff = Math.Abs(Math.Abs(sensorPos.Y - theRow) - sensorPos.Distance(beaconPos));
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
+            var (x, y) = pair1.SplitSpan(", ");
+            var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
+            (x, y) = pair2.SplitSpan(", ");
+            var beaconPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
+
+            if (sensorPos.Y - Distance(sensorPos, beaconPos) <= theRow && sensorPos.Y + Distance(sensorPos, beaconPos) >= theRow) {
+                var xdiff = Math.Abs(Math.Abs(sensorPos.Y - theRow) - Distance(sensorPos, beaconPos));
                 minBx = Math.Min(minBx, sensorPos.X - xdiff);
                 maxBx = Math.Max(maxBx, sensorPos.X + xdiff);
             }
@@ -60,7 +50,7 @@ public class Day15 : AoCDay {
         Position pos = new() { X = minBx, Y = theRow };
         long noBeacons = 0;
         while (pos.X <= maxBx) {
-            var minS = sensors.Min(s => Math.Abs(s.Position.Distance(pos) - s.BeaconDistance));
+            var minS = sensors.Min(s => Math.Abs(Distance(s.Position, pos) - s.BeaconDistance));
             if (minS <= 0) {
                 if (!beacons.Contains(pos))
                     noBeacons += 1;
@@ -73,19 +63,7 @@ public class Day15 : AoCDay {
                 noBeacons += (minS - beaconCount);
             }
         }
-        result = noBeacons;
-        return result;
-    }
-
-    static long OutOfRange(IEnumerable<Sensor> sensors, long y, long x) {
-        s_pointsChecked += 1;
-        long maxDist = int.MinValue;
-        foreach (var other in sensors) {
-            var d = Math.Abs(other.Position.X - x) + Math.Abs(other.Position.Y - y) - other.BeaconDistance;
-            if (d > 0)
-                maxDist = Math.Max(maxDist, d);
-        }
-        return maxDist;
+        return noBeacons;
     }
 
     static Position? CheckEdge(List<Sensor> sensors, Sensor sensor, int sy, int sx) {
@@ -113,7 +91,7 @@ public class Day15 : AoCDay {
             var x1 = sensor.Position.X + sx * (dist - Math.Abs(y1 - sensor.Position.Y));
             long maxDist = int.MinValue;
             foreach (var other in sensors.Where(s => s != sensor)) {
-                var d = other.BeaconDistance - other.Position.Distance(y1, x1);
+                var d = other.BeaconDistance - Distance(other.Position, (x1, y1));
                 if (d >= 0)
                     maxDist = Math.Max(maxDist, d);
             }
@@ -125,21 +103,20 @@ public class Day15 : AoCDay {
         return null;
     }
 
-    private static long s_pointsChecked = 0;
-
     public override object Part2(PuzzleInput input) {
-        long result = 0;
+        List<Sensor> sensors = [];
 
-        List<Sensor> sensors = new();
-        foreach (var line in input.AsLineArray) {
-            var match = s_regex.Match(line);
-            var sensorPos = new Position() { X = long.Parse(match.Groups[1].Value), Y = long.Parse(match.Groups[2].Value) };
-            var beaconPos = new Position() { X = long.Parse(match.Groups[3].Value), Y = long.Parse(match.Groups[4].Value) };
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
+            var (x, y) = pair1.SplitSpan(", ");
+            var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
+            (x, y) = pair2.SplitSpan(", ");
+            var beaconPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
+
             sensors.Add(new(sensorPos, beaconPos));
         }
 
         Position? free = null;
-        long pointsConsidered = 0;
         foreach (var sensor in sensors) {
             var dist = sensor.BeaconDistance + 1;
             free = CheckEdge(sensors, sensor, -1, -1);
@@ -150,10 +127,6 @@ public class Day15 : AoCDay {
                 break;
             }
         }
-        result = 4000000 * free!.Value.X + free!.Value.Y;
-
-        Debug.WriteLine($"Considered={pointsConsidered}");
-        Debug.WriteLine($"Checked={pointsConsidered}");
-        return result;
+        return 4000000 * free!.Value.X + free!.Value.Y;
     }
 }
