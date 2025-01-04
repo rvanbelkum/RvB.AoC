@@ -4,21 +4,18 @@ public class Day09 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.AsLineArray;
+        var lines = input.GetLinesAsSpans().ToArray();
         for (var l = 0; l < lines.Length; l++) {
             for (var p = 0; p < lines[l].Length; ++p) {
-                bool lowPoint = true;
                 if (p > 0 && lines[l][p - 1] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (p < lines[l].Length - 1 && lines[l][p + 1] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (l > 0 && p < lines[l - 1].Length && lines[l - 1][p] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (l < lines.Length - 1 && p < lines[l + 1].Length && lines[l + 1][p] <= lines[l][p])
-                    lowPoint = false;
-                if (lowPoint) {
-                    result += 1 + (lines[l][p] - '0');
-                }
+                    continue;
+                result += 1 + (lines[l][p] - '0');
             }
         }
         return result;
@@ -48,22 +45,19 @@ public class Day09 : AoCDay {
         return processed.Count;
     }
     public override object Part2(PuzzleInput input) {
-        var lines = input.AsLineArray;
         var lowPoints = new List<(int, int)>();
+        var lines = input.GetLinesAsSpans().ToArray();
         for (var l = 0; l < lines.Length; l++) {
             for (var p = 0; p < lines[l].Length; ++p) {
-                bool lowPoint = true;
                 if (p > 0 && lines[l][p - 1] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (p < lines[l].Length - 1 && lines[l][p + 1] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (l > 0 && p < lines[l - 1].Length && lines[l - 1][p] <= lines[l][p])
-                    lowPoint = false;
+                    continue;
                 if (l < lines.Length - 1 && p < lines[l + 1].Length && lines[l + 1][p] <= lines[l][p])
-                    lowPoint = false;
-                if (lowPoint) {
-                    lowPoints.Add((l, p));
-                }
+                    continue;
+                lowPoints.Add((l, p));
             }
         }
         var sizes = new List<int>();

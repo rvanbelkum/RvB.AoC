@@ -30,50 +30,38 @@ public class Day13 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        var lines = input.AsLineArray;
-        int lineNr = 0;
+        var (section1, section2) = input.AsSections();
         var points = new List<(int, int)>();
-        while (lines[lineNr].Length > 0) {
-            var parts = lines[lineNr].Split(',').Select(i => int.Parse(i)).ToArray();
-            int x = parts[0];
-            int y = parts[1];
+        foreach (var line in section1) {
+            _ = line.SplitSpan(',').TryTake(out int x, out int y);
             points.Add((x, y));
-            lineNr += 1;
         }
-        lineNr += 1;
+
         var folds = new List<(bool, int)>();
-        while (lineNr < lines.Length) {
-            bool xfold = lines[lineNr][11] == 'x';
-            int fold = int.Parse(lines[lineNr].Substring(13));
+        foreach (var line in section2) {
+            bool xfold = line[11] == 'x';
+            int fold = int.Parse(line.Slice(13));
             folds.Add((xfold, fold));
-            lineNr += 1;
         }
         points = Fold(points, folds[0].Item2, folds[0].Item1);
-        result = points.Count;
-        return result;
+        return points.Count;
     }
 
     public override object Part2(PuzzleInput input) {
-        var lines = input.AsLineArray;
-        int lineNr = 0;
+        var (section1, section2) = input.AsSections();
         var points = new List<(int, int)>();
-        while (lines[lineNr].Length > 0) {
-            var parts = lines[lineNr].Split(',').Select(i => int.Parse(i)).ToArray();
-            int x = parts[0];
-            int y = parts[1];
+        foreach (var line in section1) {
+            _ = line.SplitSpan(',').TryTake(out int x, out int y);
             points.Add((x, y));
-            lineNr += 1;
         }
-        lineNr += 1;
+
         var folds = new List<(bool, int)>();
-        while (lineNr < lines.Length) {
-            bool xfold = lines[lineNr][11] == 'x';
-            int fold = int.Parse(lines[lineNr].Substring(13));
+        foreach (var line in section2) {
+            bool xfold = line[11] == 'x';
+            int fold = int.Parse(line.Slice(13));
             folds.Add((xfold, fold));
-            lineNr += 1;
         }
+
         foreach (var f in folds) {
             points = Fold(points, f.Item2, f.Item1);
         }

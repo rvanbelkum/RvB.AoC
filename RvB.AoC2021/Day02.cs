@@ -2,55 +2,46 @@ namespace RvB.AoC2021;
 
 public class Day02 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
         int h = 0, d = 0;
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             if (line.Length == 0)
                 continue;
-            var parts = line.Split(" ");
-            var dir = parts[0];
-            var len = int.Parse(parts[1]);
+            var (dir, len) = line.SplitSpan(' ');
             switch (dir) {
                 case "forward":
-                    h += len;
+                    h += int.Parse(len);
                     break;
                 case "up":
-                    d -= len;
+                    d -= int.Parse(len);
                     break;
                 case "down":
-                    d += len;
+                    d += int.Parse(len);
                     break;
             }
         }
-        result = h * d;
-        return result;
+        return h * d;
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
         int h = 0, a = 0, d = 0;
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             if (line.Length == 0)
                 continue;
-            var parts = line.Split(" ");
-            var dir = parts[0];
-            var len = int.Parse(parts[1]);
+            var (dir, len) = line.SplitSpan(' ');
             switch (dir) {
                 case "forward":
-                    h += len;
-                    d += a * len;
+                    var l = int.Parse(len);
+                    h += l;
+                    d += a * l;
                     break;
                 case "up":
-                    a -= len;
+                    a -= int.Parse(len);
                     break;
                 case "down":
-                    a += len;
+                    a += int.Parse(len);
                     break;
             }
         }
-        result = h * d;
-        return result;
+        return h * d;
     }
 }

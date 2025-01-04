@@ -12,14 +12,12 @@ public class Day14 : AoCDay {
      * 
      */
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        var lines = input.AsLineArray;
-        var start = lines[0];
+        var (section1, section2) = input.AsSections();
+        var start = section1.AsSpan().ToString();
         var insertion = new Dictionary<string, char>();
-        for (int i = 2; i < lines.Length; ++i) {
-            var parts = lines[i].Split(" -> ");
-            insertion[parts[0]] = parts[1][0];
+        foreach (var line in section2) {
+            var (pair, replacement) = line.SplitSpan(" -> ");
+            insertion[pair.ToString()] = replacement[0];
         }
 
         var counts = start.GroupBy(c => c)
@@ -46,20 +44,16 @@ public class Day14 : AoCDay {
 
         var min = counts.Min(d => d.Value);
         var max = counts.Max(d => d.Value);
-        result = max - min;
-
-        return result;
+        return max - min;
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
-        var lines = input.AsLineArray;
-        var start = lines[0];
+        var (section1, section2) = input.AsSections();
+        var start = section1.AsSpan().ToString();
         var insertion = new Dictionary<string, char>();
-        for (int i = 2; i < lines.Length; ++i) {
-            var parts = lines[i].Split(" -> ");
-            insertion[parts[0]] = parts[1][0];
+        foreach (var line in section2) {
+            var (pair, replacement) = line.SplitSpan(" -> ");
+            insertion[pair.ToString()] = replacement[0];
         }
 
         var counts = start.GroupBy(c => c)
@@ -85,8 +79,6 @@ public class Day14 : AoCDay {
 
         var min = counts.Min(d => d.Value);
         var max = counts.Max(d => d.Value);
-        result = max - min;
-
-        return result;
+        return max - min;
     }
 }

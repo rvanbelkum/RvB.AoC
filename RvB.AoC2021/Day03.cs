@@ -2,14 +2,10 @@ namespace RvB.AoC2021;
 
 public class Day03 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
-        var lines = input.AsLineArray;
         int n = 0;
-        int[] ones = new int[lines[0].Length];
+        var lines = input.GetLinesAsSpans();
+        var ones = new int[lines.First().Length];
         foreach (var line in lines) {
-            if (line.Length == 0)
-                continue;
             for (int i = 0; i < line.Length; ++i) {
                 if (line[i] == '1')
                     ones[i]++;
@@ -26,31 +22,28 @@ public class Day03 : AoCDay {
             else
                 e++;
         }
-        result = e * g;
-
-        return result;
+        return e * g;
     }
-    public override object Part2(PuzzleInput input) {
-        long result = 0;
 
-        var oLines = input.AsLineArray.Where(l => l.Length > 0).ToList();
+    public override object Part2(PuzzleInput input) {
+        var oLines = input.GetLinesAsSpans().ToArray();
         int bit = 0;
         int len = oLines[0].Length;
-        while (bit < len && oLines.Count > 1) {
+        while (bit < len && oLines.Length > 1) {
             var ones = oLines.Count(l => l[bit] == '1');
-            var zeros = oLines.Count - ones;
+            var zeros = oLines.Length - ones;
             var keep = ones >= zeros ? '1' : '0';
-            oLines = oLines.Where(l => l[bit] == keep).ToList();
-            ++bit;
+            oLines = oLines.Where(l => l[bit] == keep).ToArray();
+            bit += 1;
         }
-        var cLines = input.AsLineArray.Where(l => l.Length > 0).ToList();
+        var cLines = input.GetLinesAsSpans().ToArray();
         bit = 0;
-        while (bit < len && cLines.Count > 1) {
+        while (bit < len && cLines.Length > 1) {
             var ones = cLines.Count(l => l[bit] == '1');
-            var zeros = cLines.Count - ones;
+            var zeros = cLines.Length - ones;
             var keep = ones >= zeros ? '0' : '1';
-            cLines = cLines.Where(l => l[bit] == keep).ToList();
-            ++bit;
+            cLines = cLines.Where(l => l[bit] == keep).ToArray();
+            bit += 1;
         }
         var o = 0;
         var c = 0;
@@ -62,8 +55,6 @@ public class Day03 : AoCDay {
             if (cLines[0][i] == '1')
                 c++;
         }
-        result = c * o;
-
-        return result;
+        return c * o;
     }
 }

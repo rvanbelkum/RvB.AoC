@@ -15,7 +15,7 @@ public class Day10 : AoCDay {
             { '}', 1197 },
             { '>', 25137 }
         };
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             var braces = new Stack<int>();
             foreach (var c in line) {
                 if ("({<[".Contains(c)) {
@@ -46,7 +46,7 @@ public class Day10 : AoCDay {
             { 2, 4 }
         };
         var allPoints = new List<long>();
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             var braces = new Stack<char>();
             bool valid = true;
             foreach (var c in line) {

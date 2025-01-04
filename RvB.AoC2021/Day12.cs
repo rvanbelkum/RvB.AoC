@@ -22,24 +22,23 @@ public class Day12 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        long result = 0;
-
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-        foreach (var line in input.AsLineArray) {
-            var parts = line.Split('-');
-            if (!caves.ContainsKey(parts[0])) {
-                caves[parts[0]] = new List<string>();
+        var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (cave1, cave2) = line.SplitSpan('-');
+            if (!cavesLookup.TryGetValue(cave1, out var connected)) {
+                connected = [];
+                cavesLookup[cave1] = connected;
             }
-            caves[parts[0]].Add(parts[1]);
-            if (!caves.ContainsKey(parts[1])) {
-                caves[parts[1]] = new List<string>();
+            connected.Add(cave2.ToString());
+            if (!cavesLookup.TryGetValue(cave2, out connected)) {
+                connected = [];
+                cavesLookup[cave2] = connected;
             }
-            caves[parts[1]].Add(parts[0]);
+            connected.Add(cave1.ToString());
         }
         var visitedSmall = new List<string>();
-        result = PathCount("start", caves, visitedSmall);
-
-        return result;
+        return PathCount("start", caves, visitedSmall);
     }
 
     static int PathCount2(string cave, Dictionary<string, List<string>> caves, List<string> visitedSmall, bool visitedSmallTwice) {
@@ -69,23 +68,22 @@ public class Day12 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-        foreach (var line in input.AsLineArray) {
-            var parts = line.Split('-');
-            if (!caves.ContainsKey(parts[0])) {
-                caves[parts[0]] = new List<string>();
+        var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (cave1, cave2) = line.SplitSpan('-');
+            if (!cavesLookup.TryGetValue(cave1, out var connected)) {
+                connected = [];
+                cavesLookup[cave1] = connected;
             }
-            caves[parts[0]].Add(parts[1]);
-            if (!caves.ContainsKey(parts[1])) {
-                caves[parts[1]] = new List<string>();
+            connected.Add(cave2.ToString());
+            if (!cavesLookup.TryGetValue(cave2, out connected)) {
+                connected = [];
+                cavesLookup[cave2] = connected;
             }
-            caves[parts[1]].Add(parts[0]);
+            connected.Add(cave1.ToString());
         }
         var visitedSmall = new List<string>();
-        result = PathCount2("start", caves, visitedSmall, false);
-
-        return result;
+        return PathCount2("start", caves, visitedSmall, false);
     }
 }
