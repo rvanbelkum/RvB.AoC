@@ -1,5 +1,3 @@
-using System.Text.RegularExpressions;
-
 namespace RvB.AoC2020;
 
 class Day16 : AoCDay {
@@ -19,31 +17,25 @@ class Day16 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        var lines = input.AsLineArray;
-        int lineNr = 0;
-        List<FieldType> fieldTypes = new List<FieldType>();
-        Regex re = new Regex(@"(.+): (\d+)-(\d+) or (\d+)-(\d+)");
-        while (lineNr < lines.Length && lines[lineNr] != "") {
-            var line = lines[lineNr++];
-            MatchCollection mc = re.Matches(line);
-            foreach (Match m in mc) {
-                FieldType type = new FieldType(m.Groups[1].Value);
-                type.ranges.Add(new Range(int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value)));
-                type.ranges.Add(new Range(int.Parse(m.Groups[4].Value), int.Parse(m.Groups[5].Value)));
-                fieldTypes.Add(type);
-            }
+        var (section1, _, section3) = input.AsSections();
+        List<FieldType> fieldTypes = [];
+
+        foreach (var line in section1) {
+            var (name, rest) = line.SplitSpan(": ");
+            FieldType type = new FieldType(name.ToString());
+            var (range1, range2) = rest.SplitSpan(" or ");
+            _ = range1.SplitSpan('-').TryTake(out int start, out int end);
+            type.ranges.Add(new Range(start, end));
+            _ = range2.SplitSpan('-').TryTake(out start, out end);
+            type.ranges.Add(new Range(start, end));
+            fieldTypes.Add(type);
         }
+
         long sum = 0;
-        lineNr += 5;
-        while (lineNr < lines.Length && lines[lineNr] != "") {
-            var line = lines[lineNr++];
-            int[] values = line.Split(",").Select(e => int.Parse(e)).ToArray();
+        foreach (var line in section3.GetLines().Skip(1)) {
+            var values = line.SplitSpan(',').ToNumberArray<int>();
             foreach (var value in values) {
-                bool fitsOne = false;
-                foreach (var fieldType in fieldTypes) {
-                    fitsOne |= fieldType.IsFit(value);
-                }
-                if (!fitsOne) {
+                if (fieldTypes.All(ft => !ft.IsFit(value))) {
                     sum += value;
                 }
             }
@@ -52,42 +44,37 @@ class Day16 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var lines = input.AsLineArray;
-        int lineNr = 0;
+        var (section1, section2, section3) = input.AsSections();
         List<FieldType> fieldTypes = new List<FieldType>();
-        Regex re = new Regex(@"(.+): (\d+)-(\d+) or (\d+)-(\d+)");
-        while (lineNr < lines.Length && lines[lineNr] != "") {
-            var line = lines[lineNr++];
-            MatchCollection mc = re.Matches(line);
-            foreach (Match m in mc) {
-                FieldType type = new FieldType(m.Groups[1].Value);
-                type.ranges.Add(new Range(int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value)));
-                type.ranges.Add(new Range(int.Parse(m.Groups[4].Value), int.Parse(m.Groups[5].Value)));
-                fieldTypes.Add(type);
-            }
+
+        foreach (var line in section1) {
+            var (name, rest) = line.SplitSpan(": ");
+            FieldType type = new FieldType(name.ToString());
+            var (range1, range2) = rest.SplitSpan(" or ");
+            _ = range1.SplitSpan('-').TryTake(out int start, out int end);
+            type.ranges.Add(new Range(start, end));
+            _ = range2.SplitSpan('-').TryTake(out start, out end);
+            type.ranges.Add(new Range(start, end));
+            fieldTypes.Add(type);
         }
 
-        lineNr += 2;
-        int[] myValues = lines[lineNr].Split(",").Select(e => int.Parse(e)).ToArray();
+        var (_, valuesLine) = section2.GetLines();
+        int[] myValues = valuesLine.SplitSpan(',').ToNumberArray<int>();
 
-        lineNr += 3;
         var candidates = new Dictionary<int, List<FieldType>>();
         for (int j = 0; j < myValues.Length; ++j) {
             var allFieldTypes = new List<FieldType>();
             allFieldTypes.AddRange(fieldTypes);
             candidates[j] = allFieldTypes;
         }
-        while (lineNr < lines.Length && lines[lineNr] != "") {
-            var line = lines[lineNr++];
-            int[] values = line.Split(",").Select(e => int.Parse(e)).ToArray();
+
+        foreach (var line in section3.GetLines().Skip(1)) {
+            var values = line.SplitSpan(',').ToNumberArray<int>();
             bool validValues = true;
             foreach (var value in values) {
-                bool fitsOne = false;
-                foreach (var fieldType in fieldTypes) {
-                    fitsOne |= fieldType.IsFit(value);
-                }
-                if (!fitsOne) {
+                if (fieldTypes.All(ft => !ft.IsFit(value))) {
                     validValues = false;
+                    break;
                 }
             }
             if (validValues) {
@@ -100,7 +87,8 @@ class Day16 : AoCDay {
                 }
             }
         }
-        Dictionary<string, int> map = new Dictionary<string, int>();
+
+        Dictionary<string, int> map = [];
         while (candidates.Count > 0) {
             var can = candidates.Where(k => k.Value.Count == 1).ToList();
             foreach (var c in can) {

@@ -4,7 +4,7 @@ class Day01 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        List<int> items = input.AsLineArray.Select(int.Parse).ToList();
+        List<int> items = input.GetLinesAsSpans().ToNumberList<int>();
         items.Sort();
         for (int i = 0; i < items.Count; ++i) {
             for (int j = i + 1; j < items.Count; ++j) {
@@ -20,7 +20,7 @@ class Day01 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        List<int> items = input.AsLineArray.Select(e => int.Parse(e)).ToList();
+        List<int> items = input.GetLinesAsSpans().ToNumberList<int>();
         items.Sort();
         for (int i = 0; i < items.Count; ++i) {
             for (int j = i + 1; j < items.Count; ++j) {

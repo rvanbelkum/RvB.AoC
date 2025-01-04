@@ -7,24 +7,27 @@ class Day18 : AoCDay {
         Multiply
     }
 
-    class ParseExpr {
-        private string _expr;
-        private int _idx = 0;
+    static class ParseExpr {
+        public static long Parse(ReadOnlySpan<char> _expr) {
+            int idx = 0;
+            return Parse(_expr, ref idx);
+        }
 
-        public ParseExpr(string expr) { _expr = expr; }
-
-        public long Parse() {
+        public static long Parse(ReadOnlySpan<char> expr, ref int idx) {
             long result = 0;
             Operation op = Operation.None;
-            while (_idx < _expr.Length) {
+            while (idx < expr.Length) {
                 long val = 0;
-                if (_expr[_idx] == '(') {
-                    _idx++;
-                    val = Parse();
+                while (idx < expr.Length && expr[idx] == ' ') {
+                    idx += 1;
+                }
+                if (expr[idx] == '(') {
+                    idx++;
+                    val = Parse(expr, ref idx);
                 } else {
-                    while (_idx < _expr.Length && _expr[_idx] >= '0' && _expr[_idx] <= '9') {
-                        val = 10 * val + (int)(_expr[_idx] - '0');
-                        _idx++;
+                    while (idx < expr.Length && expr[idx] >= '0' && expr[idx] <= '9') {
+                        val = 10 * val + (expr[idx] - '0');
+                        idx++;
                     }
                 }
                 if (op == Operation.None)
@@ -33,12 +36,25 @@ class Day18 : AoCDay {
                     result += val;
                 else
                     result *= val;
-                if (_idx < _expr.Length) {
-                    switch (_expr[_idx]) {
-                        case ')': _idx++; return result;
-                        case '+': op = Operation.Add; _idx++; break;
-                        case '*': op = Operation.Multiply; _idx++; break;
-                        default: Debugger.Break(); break;
+                while (idx < expr.Length && expr[idx] == ' ') {
+                    idx += 1;
+                }
+                if (idx < expr.Length) {
+                    switch (expr[idx]) {
+                        case ')':
+                            idx++;
+                            return result;
+                        case '+':
+                            op = Operation.Add;
+                            idx++;
+                            break;
+                        case '*':
+                            op = Operation.Multiply;
+                            idx++;
+                            break;
+                        default:
+                            Debugger.Break();
+                            break;
                     }
                 }
             }
@@ -48,18 +64,13 @@ class Day18 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         long sum = 0;
-        foreach (var line in input.AsLineArray) {
-            var trimmedLine = line.Replace(" ", "");
-            ParseExpr p = new ParseExpr(trimmedLine);
-            sum += p.Parse();
+        foreach (var line in input.GetLinesAsSpans()) {
+            sum += ParseExpr.Parse(line);
         }
         return sum;
     }
 
-    class ParseAdvExpr {
-        private string _expr;
-        private int _idx = 0;
-
+    static class ParseAdvExpr {
         /*
          GRAMMAR for expression in which + is stronger than *:
             Expr1  -> Term1 Expr2
@@ -68,59 +79,75 @@ class Day18 : AoCDay {
             Term2  -> + Factor Term2 | epsilon
             Factor -> (Expr1) | int
         */
-        public ParseAdvExpr(string expr) { _expr = expr; }
-
-        public long Parse() {
-            return ParseExpr1();
+        public static long Parse(ReadOnlySpan<char> _expr) {
+            int idx = 0;
+            return Parse(_expr, ref idx);
         }
-        private long ParseExpr1() {
-            long result = ParseTerm1();
+        private static long Parse(ReadOnlySpan<char> _expr, ref int _idx) {
+            return ParseExpr1(_expr, ref _idx);
+        }
+        private static long ParseExpr1(ReadOnlySpan<char> _expr, ref int _idx) {
+            long result = ParseTerm1(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             if (_idx < _expr.Length && _expr[_idx] == '*')
-                result *= ParseExpr2();
+                result *= ParseExpr2(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             return result;
         }
-        private long ParseExpr2() {
+        private static long ParseExpr2(ReadOnlySpan<char> _expr, ref int _idx) {
             _idx++;
-            long result = ParseTerm1();
+            long result = ParseTerm1(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             if (_idx < _expr.Length && _expr[_idx] == '*')
-                result *= ParseExpr2();
+                result *= ParseExpr2(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             return result;
         }
-        private long ParseTerm1() {
-            long result = ParseFactor();
+        private static long ParseTerm1(ReadOnlySpan<char> _expr, ref int _idx) {
+            long result = ParseFactor(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             if (_idx < _expr.Length && _expr[_idx] == '+')
-                result += ParseTerm2();
+                result += ParseTerm2(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             return result;
         }
-        private long ParseTerm2() {
+        private static long ParseTerm2(ReadOnlySpan<char> _expr, ref int _idx) {
             _idx++;
-            long result = ParseFactor();
+            long result = ParseFactor(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             if (_idx < _expr.Length && _expr[_idx] == '+')
-                result += ParseTerm2();
+                result += ParseTerm2(_expr, ref _idx);
+            SkipSpaces(_expr, ref _idx);
             return result;
         }
-        private long ParseFactor() {
+        private static long ParseFactor(ReadOnlySpan<char> _expr, ref int _idx) {
             long result = 0;
+            SkipSpaces(_expr, ref _idx);
             if (_idx < _expr.Length && _expr[_idx] == '(') {
                 ++_idx;
-                result = ParseExpr1();
+                result = ParseExpr1(_expr, ref _idx);
                 ++_idx;
             } else {
                 while (_idx < _expr.Length && _expr[_idx] >= '0' && _expr[_idx] <= '9') {
-                    result = 10 * result + (int)(_expr[_idx] - '0');
+                    result = 10 * result + (_expr[_idx] - '0');
                     _idx++;
                 }
             }
+            SkipSpaces(_expr, ref _idx);
             return result;
+        }
+
+        private static void SkipSpaces(ReadOnlySpan<char> _expr, ref int _idx) {
+            while (_idx < _expr.Length && _expr[_idx] == ' ') {
+                _idx++;
+            }
         }
     }
 
     public override object Part2(PuzzleInput input) {
         long sum = 0;
-        foreach (var line in input.AsLineArray) {
-            var trimmedLine = line.Replace(" ", "");
-            var p = new ParseAdvExpr(trimmedLine);
-            var r = p.Parse();
+        foreach (var line in input.GetLinesAsSpans()) {
+            var r = ParseAdvExpr.Parse(line);
             sum += r;
         }
         return sum;

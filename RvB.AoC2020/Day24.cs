@@ -19,18 +19,19 @@ class Day24 : AoCDay {
             { "e",  (+2, 0) },
             { "w",  (-2, 0) }
         };
+        var moveMaplookup = moveMap.GetAlternateLookup<ReadOnlySpan<char>>();
         var blacks = new HashSet<(int, int)>();
-        foreach (var line in input.AsLineArray) {
+        foreach (var line in input.GetLinesAsSpans()) {
             var (x, y) = (0, 0);
             // e, se, sw, w, nw, and ne
             int idx = 0;
             while (idx < line.Length) {
-                if (idx < line.Length - 1 && moveMap.ContainsKey(line.Substring(idx, 2))) {
-                    var (dx, dy) = moveMap[line.Substring(idx, 2)];
+                if (idx < line.Length - 1 && moveMaplookup.ContainsKey(line.Slice(idx, 2))) {
+                    var (dx, dy) = moveMaplookup[line.Slice(idx, 2)];
                     x += dx; y += dy;
                     idx += 2;
                 } else {
-                    var (dx, dy) = moveMap[line.Substring(idx, 1)];
+                    var (dx, dy) = moveMaplookup[line.Slice(idx, 1)];
                     x += dx; y += dy;
                     idx += 1;
                 }

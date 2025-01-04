@@ -70,21 +70,36 @@ public static class MathEx {
     }
 
     public static long Pow(long num, int exp) {
-        if (exp == 0)
-            return 1;
-        var result = num;
-        exp -= 1;
+        if (num == 2 && exp == 8) {
+            ;
+        }
+        var result = 1L;
         while (exp > 0) {
-            var (div, rem) = Math.DivRem(exp, 2);
-            if (rem == 0) {
-                result *= result;
-                exp = div;
-            } else {
+            if ((exp & 1) == 1) {
                 result *= num;
-                exp -= 1;
             }
+            num *= num;
+            exp >>= 1;
         }
         return result;
+    }
+
+    //From: https://en.wikipedia.org/wiki/Modular_exponentiation
+    public static long ModularPow(long @base, long exponent, long modulus) {
+        if (modulus == 1) {
+            return 0;
+        }
+        Int128 res = 1;
+        Int128 b = @base;
+        b %= modulus;
+        while (exponent > 0) {
+            if ((exponent & 1) == 1) {
+                res = (res * b) % modulus;
+            }
+            exponent >>= 1;
+            b = (b * b) % modulus;
+        }
+        return long.CreateChecked(res);
     }
 
     public static T GCD<T>(T a, T b) where T : INumber<T> {

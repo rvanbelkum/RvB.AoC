@@ -15,9 +15,6 @@ public class PuzzleInput {
     public string[] AsLineArray
         => Text.Split(s_newlineSeparators, StringSplitOptions.None);
 
-    public PuzzleInput[] AsSplitEmptyLines
-        => Text.Split(s_doubleNewlineSeparators, StringSplitOptions.None).Select(p => new PuzzleInput(p)).ToArray();
-
     public PuzzleSection AsSection(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => new(Text.AsSpan(), splitOptions);
 
@@ -135,8 +132,55 @@ public ref struct PuzzleSections {
         return false;
     }
 
+    public bool TryTake(out PuzzleSection section1, out PuzzleSection section2, out PuzzleSection section3) {
+        var enumerator = GetEnumerator();
+        if (!enumerator.MoveNext())
+            goto failed;
+        section1 = enumerator.Current;
+        if (!enumerator.MoveNext())
+            goto failed;
+        section2 = enumerator.Current;
+        if (!enumerator.MoveNext())
+            goto failed;
+        section3 = enumerator.Current;
+        _text = enumerator.GetRemainder();
+        return true;
+    failed:
+        section1 = section2 = section3 = default;
+        return false;
+    }
+
+    public bool TryTake(out PuzzleSection section1, out PuzzleSection section2, out PuzzleSection section3, out PuzzleSection section4) {
+        var enumerator = GetEnumerator();
+        if (!enumerator.MoveNext())
+            goto failed;
+        section1 = enumerator.Current;
+        if (!enumerator.MoveNext())
+            goto failed;
+        section2 = enumerator.Current;
+        if (!enumerator.MoveNext())
+            goto failed;
+        section3 = enumerator.Current;
+        if (!enumerator.MoveNext())
+            goto failed;
+        section4 = enumerator.Current;
+        _text = enumerator.GetRemainder();
+        return true;
+    failed:
+        section1 = section2 = section3 = section4 = default;
+        return false;
+    }
+
     public void Deconstruct(out PuzzleSection section1, out PuzzleSection section2) {
         _ = TryTake(out section1, out section2);
+    }
+
+    public void Deconstruct(out PuzzleSection section1, out PuzzleSection section2, out PuzzleSection section3) {
+        _ = TryTake(out section1, out section2, out section3);
+    }
+
+    public void Deconstruct(out PuzzleSection section1, out PuzzleSection section2, out PuzzleSection section3, out PuzzleSection section4) {
+        _ = TryTake(out section1, out section2, out section3, out section4);
     }
 
     public readonly SectionEnumerator GetEnumerator() => new(_text, _separators, _splitOptions);

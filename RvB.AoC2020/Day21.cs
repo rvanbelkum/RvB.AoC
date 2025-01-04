@@ -4,15 +4,16 @@ class Day21 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
-        foreach (var line in input.AsLineArray) {
-            var parts = line.Split(" (contains ");
-            var ingredients = parts[0].Split(" ").ToList();
-            var allergens = parts[1][..^1].Split(", ");
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (part1,part2) = line.SplitSpan(" (contains ");
+            var ingredients = part1.SplitSpan(' ').ToList();
             foods.Add(ingredients);
+            var allergens = part2[..^1].SplitSpan(", ");
             foreach (var a in allergens) {
-                if (!allergen.ContainsKey(a))
-                    allergen[a] = new List<List<string>>();
-                allergen[a].Add(ingredients);
+                var name = a.ToString();
+                if (!allergen.ContainsKey(name))
+                    allergen[name] = [];
+                allergen[name].Add(ingredients);
             }
         }
         while (true) {
@@ -43,15 +44,16 @@ class Day21 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
-        foreach (var line in input.AsLineArray) {
-            var parts = line.Split(" (contains ");
-            var ingredients = parts[0].Split(" ").ToList();
-            var allergens = parts[1][..^1].Split(", ");
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (part1, part2) = line.SplitSpan(" (contains ");
+            var ingredients = part1.SplitSpan(' ').ToList();
             foods.Add(ingredients);
+            var allergens = part2[..^1].SplitSpan(", ");
             foreach (var a in allergens) {
-                if (!allergen.ContainsKey(a))
-                    allergen[a] = new List<List<string>>();
-                allergen[a].Add(ingredients);
+                var name = a.ToString();
+                if (!allergen.ContainsKey(name))
+                    allergen[name] = [];
+                allergen[name].Add(ingredients);
             }
         }
         var allResolved = new Dictionary<string, string>();

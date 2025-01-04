@@ -54,24 +54,6 @@ public class Day22 : AoCDay {
         return long.CreateChecked(t);
     }
 
-    //From: https://en.wikipedia.org/wiki/Modular_exponentiation
-    private static long ModularPow(long @base, long exponent, long modulus) {
-        if (modulus == 1) {
-            return 0;
-        }
-        Int128 res = 1;
-        Int128 b = @base;
-        b %= modulus;
-        while (exponent > 0) {
-            if ((exponent & 1) == 1) {
-                res = (res * b) % modulus;
-            }
-            exponent >>= 1;
-            b = (b * b) % modulus;
-        }
-        return long.CreateChecked(res);
-    }
-
     public override object? Part2(PuzzleInput input) {
         const long CardCount = 119_315_717_514_047;
         const long ShuffleCount = 101_741_582_076_661;
@@ -115,20 +97,20 @@ public class Day22 : AoCDay {
         long mul = 1;
         long add = 0;
 
-        foreach (var line in input.AsLineArray.Reverse()) {
+        foreach (var line in input.GetLinesAsSpans().Reverse()) {
             if (line.StartsWith("cut")) {
-                var cutSize = long.Parse(line.AsSpan()[4..]);
+                var cutSize = long.Parse(line[4..]);
                 CutReverse(cutSize);
-            } else if (line.StartsWith("deal with")) {
-                var parts = line.Split("increment ");
-                var increment = long.Parse(parts[1]);
+            } else if (line.StartsWith("deal with increment ")) {
+                var num = line.Slice("deal with increment ".Length);
+                var increment = long.Parse(num);
                 IncrementReverse(increment);
             } else {
                 NewStackReverse();
             }
         }
 
-        Int128 mx = ModularPow(mul, ShuffleCount, CardCount);
+        Int128 mx = MathEx.ModularPow(mul, ShuffleCount, CardCount);
         var pmx = (position * mx) % CardCount;
         var amx = (add * mx) % CardCount;
         Int128 inv = MultiplicativeInverse(mul - 1, CardCount);

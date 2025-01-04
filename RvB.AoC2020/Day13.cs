@@ -2,10 +2,10 @@ namespace RvB.AoC2020;
 
 class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        string[] parts = input.AsLineArray;
-        int targetTime = int.Parse(parts[0]);
-        int r;
-        int[] busses = parts[1].Split(",").Where(x => int.TryParse(x, out r)).Select(x => int.Parse(x)).ToArray();
+        var (time, bussesline) = input.GetLinesAsSpans();
+        var targetTime = int.Parse(time);
+        var busses = bussesline.SplitAnySpan([",", "x"], SpanSplitOptions.RemoveEmptyEntries).ToNumberList<int>();
+
         int minBus = 0;
         int minTime = int.MaxValue;
         foreach (var bus in busses) {
@@ -26,13 +26,12 @@ class Day13 : AoCDay {
     }
 
     class ChineseRemainderTheorem {
-        public static long Solve(long[] n, long[] a) {
-            long prod = n.Aggregate<long>((i, j) => i * j);
-            long p;
+        public static long Solve(IEnumerable<(long, long)> values) {
+            long prod = values.Select(i => i.Item1).Aggregate((i, j) => i * j);
             long sm = 0;
-            for (int i = 0; i < n.Length; i++) {
-                p = prod / n[i];
-                sm += a[i] * ModularMultiplicativeInverse(p, n[i]) * p;
+            foreach (var (n, a) in values) {
+                var p = prod / n;
+                sm += a * ModularMultiplicativeInverse(p, n) * p;
             }
             return sm % prod;
         }
@@ -49,21 +48,17 @@ class Day13 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] parts = input.AsLineArray;
-        string[] busses = parts[1].Split(",");
-        List<long> mods = new List<long>();
-        List<long> rems = new List<long>();
-        for (var i = 0; i < busses.Length; ++i) {
-            if (long.TryParse(busses[i], out long bus)) {
-                mods.Add(bus);
+        var (_, bussesline) = input.GetLinesAsSpans();
+        List<(long, long)> busRem = [];
+        int i = 0;
+        foreach (var busItem in bussesline.SplitSpan(',')) {
+            if (long.TryParse(busItem, out long bus)) {
                 long rem = bus - i;
-                rems.Add(rem);
+                busRem.Add((bus, rem));
             }
+            i += 1;
         }
-        long result = ChineseRemainderTheorem.Solve(mods.ToArray(), rems.ToArray());
-
-        return result;
-        // 842186186521918
+        return ChineseRemainderTheorem.Solve(busRem);
     }
 }
 
