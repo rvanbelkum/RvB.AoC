@@ -4,7 +4,7 @@ namespace RvB.AoC2016;
 
 public class Day05 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var doorId = input.Text;
+        var doorId = input.AsSpan();
 
         var result = string.Empty;
         var index = 0;
@@ -22,7 +22,7 @@ public class Day05 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var doorId = input.Text;
+        var doorId = input.AsSpan();
 
         var result = new char[8];
         var index = 0;

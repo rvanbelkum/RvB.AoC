@@ -2,7 +2,7 @@ namespace RvB.AoC2015;
 
 public class Day11 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var password = input.Text.ToCharArray();
+        var password = input.AsSpan().ToArray();
         while (true) {
             var n = password.Length - 1;
             while (password[n] == 'z') {

@@ -4,7 +4,7 @@ namespace RvB.AoC2015;
 
 public class Day04 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var key = input.Text;
+        var key = input.AsSpan();
         var index = 1;
         while (true) {
             var hash = MD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{key}{index}"));
@@ -17,7 +17,7 @@ public class Day04 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var key = input.Text;
+        var key = input.AsSpan();
         var index = 1;
         while (true) {
             var hash = MD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{key}{index}"));
