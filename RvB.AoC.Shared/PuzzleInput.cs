@@ -30,7 +30,7 @@ public class PuzzleInput {
     public long[] AsNumberArray
         => AsNumbers.ToArray();
 
-    public static implicit operator string(PuzzleInput input) => input.Text;
+    public static implicit operator ReadOnlySpan<char>(PuzzleInput input) => input.Text.AsSpan();
 }
 
 public ref struct PuzzleSection {
