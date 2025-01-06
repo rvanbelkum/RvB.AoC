@@ -7,7 +7,7 @@ class Day08 : AoCDay {
         public int metaDataSum = 0;
     }
 
-    int ParseTree(Tree tree) {
+    static int ParseTree(Tree tree) {
         int sum = 0;
         int nrOfChildren = tree.items[tree.idx++];
         int nrOfMetaData = tree.items[tree.idx++];
@@ -22,12 +22,12 @@ class Day08 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var tree = new Tree {
-            items = input.Text.Split(' ').Select(x => int.Parse(x)).ToArray()
+            items = input.AsSpan().SplitSpan(' ').Select(x => int.Parse(x)).ToArray()
         };
         return ParseTree(tree);
     }
 
-    int ParseTree2(Tree tree) {
+    static int ParseTree2(Tree tree) {
         int sum = 0;
         int nrOfChildren = tree.items[tree.idx++];
         int nrOfMetaData = tree.items[tree.idx++];
@@ -51,7 +51,7 @@ class Day08 : AoCDay {
     }
     public override object Part2(PuzzleInput input) {
         var tree = new Tree {
-            items = input.Text.Split(' ').Select(x => int.Parse(x)).ToArray()
+            items = input.AsSpan().SplitSpan(' ').Select(x => int.Parse(x)).ToArray()
         };
         return ParseTree2(tree);
     }
