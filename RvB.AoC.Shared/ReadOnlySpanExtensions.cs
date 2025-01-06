@@ -1,4 +1,7 @@
-﻿namespace RvB.AoC.Shared;
+﻿using RvB.Spans;
+using System.Buffers;
+
+namespace RvB.AoC.Shared;
 
 public static class ReadOnlySpanExtensions {
     public static ReadOnlySpan<TSource> Intersect<TSource>(this ReadOnlySpan<TSource> first, ReadOnlySpan<TSource> second, IEqualityComparer<TSource>? comparer = null) {
@@ -10,5 +13,123 @@ public static class ReadOnlySpanExtensions {
             }
         }
         return intersection.ToArray();
+    }
+
+    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget> Select<TTarget>(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, TTarget> select) {
+        return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget>(new SplitEnumerator(source), select);
+    }
+
+    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>> Where(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, bool> where) {
+        return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>>(new SplitEnumerator(source), c => c, where);
+    }
+
+    public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget> Select<TSource, TTarget>(this ReadOnlySpan<TSource> source, Func<TSource, TTarget> select) {
+        return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget>(new ReadOnlySpanEnumerator<TSource>(source), select);
+    }
+
+    public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource> Where<TSource>(this ReadOnlySpan<TSource> source, Func<TSource, bool> where) {
+        return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource>(new ReadOnlySpanEnumerator<TSource>(source), c => c, where);
+    }
+
+    public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource> Reverse<TSource>(this ReadOnlySpan<TSource> source) {
+        return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource>(new ReadOnlySpanEnumerator<TSource>(source, true), c => c);
+    }
+}
+
+public interface IRefEnumerator<T, U> where T : allows ref struct where U : IRefEnumerator<T, U>, allows ref struct {
+    public T Current { get; }
+    public bool MoveNext();
+
+    public U Reverse();
+}
+
+public ref struct SplitEnumerator : IRefEnumerator<ReadOnlySpan<char>, SplitEnumerator> {
+    private SpanSplitEnumerable9 _source;
+    private SpanSplitEnumerable9.SpanSplitEnumerator _enumerator;
+
+    internal SplitEnumerator(SpanSplitEnumerable9 source) {
+        _source = source;
+        _enumerator = _source.GetEnumerator();
+    }
+
+    public readonly ReadOnlySpan<char> Current => _enumerator.Current;
+
+    public bool MoveNext() {
+        return _enumerator.MoveNext();
+    }
+
+    public readonly SplitEnumerator Reverse() {
+        return new(_source.Reverse());
+    }
+}
+
+public ref struct ReadOnlySpanEnumerator<TSource> : IRefEnumerator<TSource, ReadOnlySpanEnumerator<TSource>> {
+    private readonly ReadOnlySpan<TSource> _source;
+    private int _index;
+    private bool _reverse;
+
+    internal ReadOnlySpanEnumerator(ReadOnlySpan<TSource> source, bool reverse = false) {
+        _source = source;
+        _reverse = reverse;
+        _index = reverse ? _source.Length : -1;
+    }
+
+    public readonly TSource Current => _source[_index];
+
+    public bool MoveNext() {
+        var index = _reverse ? _index - 1 : _index + 1;
+        if ((uint)index < (uint)_source.Length) {
+            _index = index;
+            return true;
+        }
+        return false;
+    }
+
+    public readonly ReadOnlySpanEnumerator<TSource> Reverse() {
+        return new ReadOnlySpanEnumerator<TSource>(_source, !_reverse);
+    }
+}
+
+public ref struct LinqEnumerator<TSourceEnum, TSource, TTarget>
+    : IRefEnumerator<TTarget, LinqEnumerator<TSourceEnum, TSource, TTarget>>
+    where TSourceEnum : IRefEnumerator<TSource, TSourceEnum>, allows ref struct
+    where TSource : allows ref struct
+    where TTarget : allows ref struct {
+#pragma warning disable IDE0044 // Readonly modifier will break MoveNext()
+    private TSourceEnum _source;
+#pragma warning restore IDE0044 // Add readonly modifier
+    private readonly Func<TSource, TTarget> _select;
+    private readonly Func<TSource, bool>? _where;
+
+    internal LinqEnumerator(TSourceEnum source, Func<TSource, TTarget> select, Func<TSource, bool>? where = null) {
+        _source = source;
+        _select = select;
+        _where = where;
+    }
+
+    public LinqEnumerator<TSourceEnum, TSource, TTarget> Reverse() {
+        return new(_source.Reverse(), _select, _where);
+    }
+
+    public readonly LinqEnumerator<LinqEnumerator<TSourceEnum, TSource, TTarget>, TTarget, TNewTarget> Select<TNewTarget>(Func<TTarget, TNewTarget> select) {
+        return new(this, select);
+    }
+
+    public readonly LinqEnumerator<LinqEnumerator<TSourceEnum, TSource, TTarget>, TTarget, TTarget> Where(Func<TTarget, bool> where) {
+        return new(this, c => c, where);
+    }
+
+    public readonly LinqEnumerator<TSourceEnum, TSource, TTarget> GetEnumerator() => this;
+
+    public readonly TTarget Current => _select(_source.Current);
+
+    public bool MoveNext() {
+        while (_source.MoveNext()) {
+            if (_where is not null && !_where(_source.Current)) {
+                continue;
+            }
+            return true;
+        }
+        return false;
     }
 }
