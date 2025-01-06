@@ -34,13 +34,31 @@ public static class ReadOnlySpanExtensions {
     public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource> Reverse<TSource>(this ReadOnlySpan<TSource> source) {
         return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource>(new ReadOnlySpanEnumerator<TSource>(source, true), c => c);
     }
+
+    public static List<T> ToList<TSourceEnum, TSource, T>(this LinqEnumerator<TSourceEnum, TSource, T> enumerator)
+        where TSourceEnum : IRefEnumerator<TSource, TSourceEnum>, allows ref struct
+        where TSource : allows ref struct {
+
+        List<T> items = [];
+        foreach (var item in enumerator) {
+            items.Add(item);
+        }
+        return items;
+    }
+
+    public static T[] ToArray<TSourceEnum, TSource, T>(this LinqEnumerator<TSourceEnum, TSource, T> enumerator)
+        where TSourceEnum : IRefEnumerator<TSource, TSourceEnum>, allows ref struct
+        where TSource : allows ref struct {
+
+        return [.. ToList(enumerator)];
+    }
 }
 
-public interface IRefEnumerator<T, U> where T : allows ref struct where U : IRefEnumerator<T, U>, allows ref struct {
+public interface IRefEnumerator<T, TReverse> where T : allows ref struct where TReverse : IRefEnumerator<T, TReverse>, allows ref struct {
     public T Current { get; }
     public bool MoveNext();
 
-    public U Reverse();
+    public TReverse Reverse();
 }
 
 public ref struct SplitEnumerator : IRefEnumerator<ReadOnlySpan<char>, SplitEnumerator> {
@@ -65,8 +83,8 @@ public ref struct SplitEnumerator : IRefEnumerator<ReadOnlySpan<char>, SplitEnum
 
 public ref struct ReadOnlySpanEnumerator<TSource> : IRefEnumerator<TSource, ReadOnlySpanEnumerator<TSource>> {
     private readonly ReadOnlySpan<TSource> _source;
+    private readonly bool _reverse;
     private int _index;
-    private bool _reverse;
 
     internal ReadOnlySpanEnumerator(ReadOnlySpan<TSource> source, bool reverse = false) {
         _source = source;
@@ -90,8 +108,7 @@ public ref struct ReadOnlySpanEnumerator<TSource> : IRefEnumerator<TSource, Read
     }
 }
 
-public ref struct LinqEnumerator<TSourceEnum, TSource, TTarget>
-    : IRefEnumerator<TTarget, LinqEnumerator<TSourceEnum, TSource, TTarget>>
+public ref struct LinqEnumerator<TSourceEnum, TSource, TTarget> : IRefEnumerator<TTarget, LinqEnumerator<TSourceEnum, TSource, TTarget>>
     where TSourceEnum : IRefEnumerator<TSource, TSourceEnum>, allows ref struct
     where TSource : allows ref struct
     where TTarget : allows ref struct {
