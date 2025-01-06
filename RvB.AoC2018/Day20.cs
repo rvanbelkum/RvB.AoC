@@ -9,7 +9,7 @@ class Day20 : AoCDay {
         public Phrase? NextChars = null;
     }
 
-    Phrase MakePhrases(string expr, ref int idx) {
+    Phrase MakePhrases(ReadOnlySpan<char> expr, ref int idx) {
         var phrase = new Phrase();
         string chars = "";
         while (expr[idx] != '$' && expr[idx] != '|' && expr[idx] != ')') {

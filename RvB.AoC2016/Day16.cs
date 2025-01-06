@@ -13,8 +13,8 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var state = input.Text.Select(c => c == '1').ToArray();
-        var state2 = state.Reverse().Select(c => !c).ToArray();
+        var state1 = input.AsSpan().Select(c => c == '1').ToArray();
+        var state2 = state1.Reverse().Select(c => !c).ToArray();
 
         int n = 272; // => 17 * 2^4 => 4 rounds for checksum
 
@@ -28,7 +28,7 @@ public class Day16 : AoCDay {
 
         bool checksum = true;
         while (n > 0) {
-            if (!ProcessString(state))
+            if (!ProcessString(state1))
                 break;
             if (!ProcessChar(separators[sepIndex++])) {
                 break;
@@ -42,12 +42,15 @@ public class Day16 : AoCDay {
         }
         return result;
 
-        bool ProcessString(IEnumerable<bool> s) {
-            foreach (var c in s)
-                if (!ProcessChar(c))
+        bool ProcessString(bool[] s) {
+            foreach (var c in s) {
+                if (!ProcessChar(c)) {
                     return false;
+                }
+            }
             return true;
         }
+
         bool ProcessChar(bool c) {
             if (n <= 0)
                 return false;
@@ -64,7 +67,7 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var state1 = input.Text.Select(c => c == '1').ToArray();
+        var state1 = input.AsSpan().Select(c => c == '1').ToArray();
         var state2 = state1.Reverse().Select(c => !c).ToArray();
 
         int n = 35_651_584; // => 17 * 2^21 (2_097_152) => 21 rounds for checksum
@@ -94,12 +97,13 @@ public class Day16 : AoCDay {
         }
         return result;
 
-        bool ProcessString(IEnumerable<bool> s) {
+        bool ProcessString(bool[] s) {
             foreach (var c in s)
                 if (!ProcessChar(c))
                     return false;
             return true;
         }
+
         bool ProcessChar(bool c) {
             if (n <= 0)
                 return false;

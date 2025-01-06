@@ -76,7 +76,7 @@ class Parser {
 
 public class Day16 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        string packets = input;
+        var packets = input.AsSpan();
         var binPackets = "";
         foreach (var c in packets) {
             var b = Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2);
@@ -90,7 +90,7 @@ public class Day16 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string packets = input;
+        var packets = input.AsSpan();
         var binPackets = "";
         foreach (var c in packets) {
             var b = Convert.ToString(Convert.ToInt32(c.ToString(), 16), 2);
