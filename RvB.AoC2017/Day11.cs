@@ -5,7 +5,7 @@ public class Day11 : AoCDay {
         var dx = 0;
         var dy = 0;
 
-        foreach (var step in input.Text.Split(',')) {
+        foreach (var step in input.AsSpan().SplitSpan(',')) {
             switch (step) {
                 case "n":
                     dy -= 2;
@@ -43,7 +43,7 @@ public class Day11 : AoCDay {
         var dy = 0;
         var maxDistance = 0;
 
-        foreach (var step in input.Text.Split(',')) {
+        foreach (var step in input.AsSpan().SplitSpan(',')) {
             switch (step) {
                 case "n":
                     dy -= 2;

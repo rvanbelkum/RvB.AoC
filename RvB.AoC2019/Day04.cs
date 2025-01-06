@@ -2,8 +2,7 @@ namespace RvB.AoC2019;
 
 public class Day04 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var range = input.Text.Split("-").Select(int.Parse).ToArray();
-        var (lo, hi) = (range[0], range[1]);
+        _ = input.AsSpan().SplitSpan("-").TryTake(out int lo, out int hi);
 
         var count = 0;
         for (var n = lo; n <= hi; ++n) {
@@ -31,8 +30,7 @@ public class Day04 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var range = input.Text.Split("-").Select(int.Parse).ToArray();
-        var (lo, hi) = (range[0], range[1]);
+        _ = input.AsSpan().SplitSpan("-").TryTake(out int lo, out int hi);
 
         var count = 0;
         for (var n = lo; n <= hi; ++n) {

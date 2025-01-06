@@ -31,11 +31,11 @@ public class Day09 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        return GetScore(input.Text.AsSpan(), out _);
+        return GetScore(input.AsSpan(), out _);
     }
 
     public override object? Part2(PuzzleInput input) {
-        _ = GetScore(input.Text.AsSpan(), out var garbageCount);
+        _ = GetScore(input.AsSpan(), out var garbageCount);
         return garbageCount;
     }
 }

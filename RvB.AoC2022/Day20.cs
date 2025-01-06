@@ -31,7 +31,7 @@ public class Day20 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var array = input.AsNumberArray;
+        var array = input.GetLinesAsSpans().ToNumberArray<int>();
 
         LinkedList<long> list = new();
         LinkedListNode<long>? zero = null;
@@ -70,7 +70,7 @@ public class Day20 : AoCDay {
 
         long decryptionKey = 811_589_153;
 
-        var array = input.AsNumberArray;
+        var array = input.GetLinesAsSpans().ToNumberArray<int>();
 
         LinkedList<long> list = new();
         LinkedListNode<long>? zero = null;

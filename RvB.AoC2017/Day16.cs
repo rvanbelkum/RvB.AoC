@@ -61,7 +61,7 @@ public class Day16 : AoCDay {
         int round = 0;
         var result = string.Empty;
         while (true) {
-            programs = OneRound(input.Text, programs);
+            programs = OneRound(input, programs);
             var id = string.Join("", programs);
             if (seen.TryGetValue(id, out var inRound)) {
                 var index = (1_000_000_000 - 1 - inRound) % (round - inRound) + inRound;

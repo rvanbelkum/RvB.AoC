@@ -6,6 +6,10 @@ public class PuzzleInput {
     internal static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
     internal static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
 
+    public static string[] LineSeparators { get; } = s_newlineSeparators;
+
+    public static string[] SectionSeparators { get; } = s_doubleNewlineSeparators;
+
     public string Text { get; }
 
     public PuzzleInput(string text) {
@@ -13,24 +17,18 @@ public class PuzzleInput {
     }
 
     public PuzzleSection AsSection(SpanSplitOptions splitOptions = SpanSplitOptions.None)
-        => new(Text.AsSpan(), splitOptions);
+        => new(AsSpan(), splitOptions);
 
     public PuzzleSections AsSections(SpanSplitOptions splitOptions = SpanSplitOptions.None) {
-        return new(Text.AsSpan(), s_doubleNewlineSeparators, splitOptions);
+        return new(AsSpan(), s_doubleNewlineSeparators, splitOptions);
     }
 
     public ReadOnlySpan<char> AsSpan() => Text.AsSpan();
 
     public SpanSplitEnumerable9 GetLinesAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
-        => Text.AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
+        => AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
 
-    public IEnumerable<long> AsNumbers
-        => Text.Split(s_newlineSeparators, StringSplitOptions.None).Where(l => l.Length > 0).Select(l => long.Parse(l));
-
-    public long[] AsNumberArray
-        => AsNumbers.ToArray();
-
-    public static implicit operator ReadOnlySpan<char>(PuzzleInput input) => input.Text.AsSpan();
+    public static implicit operator ReadOnlySpan<char>(PuzzleInput input) => input.AsSpan();
 }
 
 public ref struct PuzzleSection {

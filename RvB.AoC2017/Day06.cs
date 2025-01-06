@@ -2,7 +2,7 @@ namespace RvB.AoC2017;
 
 public class Day06 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var banks = input.Text.AsSpan().SplitSpan("\t").ToNumberArray<int>();
+        var banks = input.AsSpan().SplitSpan("\t").ToNumberArray<int>();
         var cycle = 0;
         HashSet<string> visited = [];
         var id = string.Join(",", banks);
@@ -22,7 +22,7 @@ public class Day06 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var banks = input.Text.AsSpan().SplitSpan("\t").ToNumberArray<int>();
+        var banks = input.AsSpan().SplitSpan("\t").ToNumberArray<int>();
         var cycle = 0;
         Dictionary<string, int> visited = [];
         var id = string.Join(",", banks);
