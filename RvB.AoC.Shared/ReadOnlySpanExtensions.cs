@@ -140,6 +140,24 @@ public ref struct LinqEnumerator<TSourceEnum, TSource, TTarget> : IRefEnumerator
 
     public readonly TTarget Current => _select(_source.Current);
 
+    public int Count() {
+        var count = 0;
+        while (MoveNext()) {
+            count += 1;
+        }
+        return count;
+    }
+
+    public int Count(Func<TTarget, bool> where) {
+        var count = 0;
+        while (MoveNext()) {
+            if (where(_select(_source.Current))) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public bool MoveNext() {
         while (_source.MoveNext()) {
             if (_where is not null && !_where(_source.Current)) {
