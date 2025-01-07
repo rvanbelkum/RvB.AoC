@@ -136,10 +136,10 @@ public class Day19 : AoCDay {
         }
     }
 
-    static Dictionary<string, Rule> ParseRules(SpanSplitEnumerable9 lines) {
+    static Dictionary<string, Rule> ParseRules(PuzzleSection section) {
         //Example: px{a<2006:qkq,m>2090:A,rfg}
         var rules = new Dictionary<string, Rule>();
-        foreach (var ruleString in lines) {
+        foreach (var ruleString in section.GetLines()) {
             //var matches = regex.Matches(rule);
             var (name, ruleDef) = ruleString.SplitSpan("{");
             var ruleParts = ruleDef[..^1].SplitSpan(",");
@@ -169,7 +169,7 @@ public class Day19 : AoCDay {
         long result = 0;
 
         var (part0, part1) = input.AsSections();
-        var rules = ParseRules(part0.GetLines());
+        var rules = ParseRules(part0);
         var startRule = rules["in"];
 
         foreach (var ruleString in part1.GetLines()) {
@@ -217,7 +217,7 @@ public class Day19 : AoCDay {
     public override object Part2(PuzzleInput input) {
 
         var (part0, part1) = input.AsSections();
-        var rules = ParseRules(part0.GetLines());
+        var rules = ParseRules(part0);
 
         var rangeValues = new RangeValues();
 

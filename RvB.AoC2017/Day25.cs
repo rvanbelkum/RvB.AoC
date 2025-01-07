@@ -13,30 +13,13 @@ public class Day25 : AoCDay {
             var lines = section.GetLines();
             lines.TryTake(out var line);
             var stateName = line[^2];
+
             var conditions = new (int Value, int Move, char NextState)[2];
-
-            var (ifValue, newValue, move, nextState) = GetCondition(ref lines);
-            conditions[ifValue] = (newValue, move, nextState);
-            (ifValue, newValue, move, nextState) = GetCondition(ref lines);
-            conditions[ifValue] = (newValue, move, nextState);
+            _ = lines.TryTake(out var ifValue, out var newValue, out var move, out var nextState);
+            conditions[ifValue[^2] - '0'] = (newValue[^2] - '0', move.EndsWith("right.") ? 1 : -1, nextState[^2]);
+            _ = lines.TryTake(out ifValue, out newValue, out move, out nextState);
+            conditions[ifValue[^2] - '0'] = (newValue[^2] - '0', move.EndsWith("right.") ? 1 : -1, nextState[^2]);
             states.Add(stateName, conditions);
-
-            static (int, int, int, char) GetCondition(ref SpanSplitEnumerable9 lines) {
-                lines.TryTake(out var line);
-                var ifValue = line[^2] - '0';
-                lines.TryTake(out line);
-                var write = line[^2] - '0';
-                lines.TryTake(out line);
-                int dx;
-                if (line.EndsWith("right.")) {
-                    dx = 1;
-                } else {
-                    dx = -1;
-                }
-                lines.TryTake(out line);
-                var nextState = line[^2];
-                return (ifValue, write, dx, nextState);
-            }
         }
         Dictionary<int, int> values = [];
         int currPos = 0;
