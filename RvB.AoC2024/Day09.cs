@@ -16,7 +16,7 @@ public class Day09 : AoCDay {
         var blocks = new List<Block>();
         var position = 0;
         var idx = 0;
-        foreach (var c in input.Text) {
+        foreach (var c in input) {
             var length = c - '0';
             if (idx % 2 == 0) {
                 blocks.Add((idx / 2, position, length));
@@ -58,7 +58,7 @@ public class Day09 : AoCDay {
         Enumerable.Range(0, 10).ForEach(i => spacesBySize[i] = []);
         var position = 0;
         var idx = 0;
-        foreach (var c in input.Text) {
+        foreach (var c in input) {
             var length = c - '0';
             if (idx % 2 == 0) {
                 blocks.Add((idx / 2, position, length));

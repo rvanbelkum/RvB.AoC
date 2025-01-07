@@ -15,16 +15,16 @@ public static class ReadOnlySpanExtensions {
         return intersection.ToArray();
     }
 
-    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget> Select<TTarget>(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, TTarget> select) {
-        return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget>(new SplitEnumerator(source), select);
+    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget> Select<TTarget>(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, TTarget> select) where TTarget : allows ref struct {
+            return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget>(new SplitEnumerator(source), select);
     }
 
     public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>> Where(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, bool> where) {
         return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>>(new SplitEnumerator(source), c => c, where);
     }
 
-    public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget> Select<TSource, TTarget>(this ReadOnlySpan<TSource> source, Func<TSource, TTarget> select) {
-        return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget>(new ReadOnlySpanEnumerator<TSource>(source), select);
+    public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget> Select<TSource, TTarget>(this ReadOnlySpan<TSource> source, Func<TSource, TTarget> select) where TTarget : allows ref struct {
+            return new LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TTarget>(new ReadOnlySpanEnumerator<TSource>(source), select);
     }
 
     public static LinqEnumerator<ReadOnlySpanEnumerator<TSource>, TSource, TSource> Where<TSource>(this ReadOnlySpan<TSource> source, Func<TSource, bool> where) {

@@ -16,7 +16,7 @@ public partial class Day04 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var words = 0;
         foreach (var (_, pos) in grid.Where(c => c.Value == 'X')) {
             foreach (var dir in Neighbors.AllNeighbors) {
@@ -49,7 +49,7 @@ public partial class Day04 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var words = new HashSet<GridPos>();
         foreach (var (_, pos) in grid.Where(c => c.Value == 'M')) {
             foreach (var dir in Neighbors.DiagonalNeighbors) {

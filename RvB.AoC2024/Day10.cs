@@ -2,7 +2,7 @@ namespace RvB.AoC2024;
 
 public class Day10 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateNumericGrid<int>(input.AsSpan());
+        var grid = GridFactory.CreateNumericGrid<int>(input);
         var trailheads = grid.Where(c => c.Value == 0);
         var score = 0;
         foreach (var trailhead in trailheads) {
@@ -24,7 +24,7 @@ public class Day10 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateNumericGrid<int>(input.AsSpan());
+        var grid = GridFactory.CreateNumericGrid<int>(input);
         var trailheads = grid.Where(c => c.Value == 0);
         var rating = 0;
         foreach (var trailhead in trailheads) {

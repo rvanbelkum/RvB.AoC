@@ -2,7 +2,7 @@ namespace RvB.AoC2024;
 
 public class Day08 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var frequencies = grid.Where(c => c.Value != '.').Select(c => c.Value).Distinct();
         var antinodes = new HashSet<GridPos>();
         foreach (var frequency in frequencies) {
@@ -25,7 +25,7 @@ public class Day08 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var frequencies = grid.Where(c => c.Value != '.').Select(c => c.Value).Distinct();
         var antinodes = new HashSet<GridPos>();
         foreach (var frequency in frequencies) {

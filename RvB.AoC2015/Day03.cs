@@ -16,7 +16,7 @@ public class Day03 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Location location = (0, 0);
         HashSet<Location> visited = [location];
-        foreach (var dir in input.AsSpan()) {
+        foreach (var dir in input) {
             location = Move(location, dir);
             visited.Add(location);
         }
@@ -27,7 +27,7 @@ public class Day03 : AoCDay {
         Location[] locations = [(0, 0), (0, 0)];
         var locationIndex = 0;
         HashSet<Location> visited = [(0, 0)];
-        foreach (var dir in input.AsSpan()) {
+        foreach (var dir in input) {
             locations[locationIndex] = Move(locations[locationIndex], dir);
             visited.Add(locations[locationIndex]);
             locationIndex = 1 - locationIndex;

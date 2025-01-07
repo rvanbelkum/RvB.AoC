@@ -5,10 +5,11 @@ public class Day06 : AoCDay {
         long result = 0;
 
         Queue<char> queue = new();
-        for (int i = 0; i < input.Text.Length; i++) {
-            char c = input.Text[i];
+        var text = input.AsSpan();
+        for (int i = 0; i < text.Length; i++) {
+            char c = text[i];
             if (queue.Count == 4) {
-                queue.Dequeue();
+                _ = queue.Dequeue();
             }
             queue.Enqueue(c);
             if (queue.Distinct().Count() == 4) {
@@ -24,8 +25,9 @@ public class Day06 : AoCDay {
         long result = 0;
 
         Queue<char> queue = new();
-        for (int i = 0; i < input.Text.Length; i++) {
-            char c = input.Text[i];
+        var text = input.AsSpan();
+        for (int i = 0; i < text.Length; i++) {
+            char c = text[i];
             if (queue.Count == 14) {
                 queue.Dequeue();
             }

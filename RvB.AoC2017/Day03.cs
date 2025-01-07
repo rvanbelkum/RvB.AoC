@@ -6,7 +6,7 @@ public class Day03 : AoCDay {
          * Corners
          * Ring n => (2n-1)^2 + 1 .. (2n+1)^2
          */
-        var target = int.Parse(input.AsSpan());
+        var target = int.Parse(input);
         var n = 1;
         while ((2 * n - 1) * (2 * n - 1) < target) {
             n += 1;
@@ -18,7 +18,7 @@ public class Day03 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var target = int.Parse(input.AsSpan());
+        var target = int.Parse(input);
 
         var grid = new SparseGrid<int>(1) { AutoGrow = SparseGridBehavior.AutogrowKeepSquare };
         var n = 0;

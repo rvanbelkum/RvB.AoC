@@ -1,19 +1,20 @@
 ﻿using RvB.Spans;
+using System.Collections;
 
 namespace RvB.AoC.Shared;
 
-public class PuzzleInput {
-    internal static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
-    internal static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
+public class PuzzleInput : IEnumerable<char> {
+    private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
+    private static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
 
     public static string[] LineSeparators { get; } = s_newlineSeparators;
 
     public static string[] SectionSeparators { get; } = s_doubleNewlineSeparators;
 
-    public string Text { get; }
+    private readonly string _text;
 
     public PuzzleInput(string text) {
-        Text = text;
+        _text = text;
     }
 
     public PuzzleSection AsSection(SpanSplitOptions splitOptions = SpanSplitOptions.None)
@@ -23,10 +24,14 @@ public class PuzzleInput {
         return new(AsSpan(), s_doubleNewlineSeparators, splitOptions);
     }
 
-    public ReadOnlySpan<char> AsSpan() => Text.AsSpan();
+    public ReadOnlySpan<char> AsSpan() => _text.AsSpan();
 
     public SpanSplitEnumerable9 GetLinesAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
+
+    public IEnumerator<char> GetEnumerator() => ((IEnumerable<char>)_text).GetEnumerator();
+    
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     public static implicit operator ReadOnlySpan<char>(PuzzleInput input) => input.AsSpan();
 }
@@ -60,10 +65,10 @@ public ref struct PuzzleSection {
     public ReadOnlySpan<char> AsSpan() => _text;
 
     public readonly SpanSplitEnumerable9 GetLines()
-        => _text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions);
+        => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions);
 
     public readonly SpanSplitEnumerable9.SpanSplitEnumerator GetEnumerator()
-        => _text.SplitAnySpan(PuzzleInput.s_newlineSeparators, _splitOptions).GetEnumerator();
+        => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions).GetEnumerator();
 
     public override readonly string ToString() => _text.ToString();
 }

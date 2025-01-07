@@ -6,7 +6,7 @@ public class Day17 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
 
         IEnumerable<(GridPosEx, int)> GetNext(GridPosEx item) {
             (int Dx, int Dy)[] dirs;
@@ -46,7 +46,7 @@ public class Day17 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var startPos = new GridPos(0, 0);
         var endPos = new GridPos(grid.Width - 1, grid.Height - 1);
 

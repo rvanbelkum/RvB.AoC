@@ -5,9 +5,9 @@ public class Day08 : AoCDay {
         long result = 0;
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
-        var lineParts = input.Text.Split("\r\n").Select(l => l.Split(" | "));
-        foreach (var linePart in lineParts) {
-            result += linePart[1].Split(" ").Count(p => uniqueLengths.Contains(p.Length));
+        foreach (var line in input.GetLinesAsSpans()) {
+            _ = line.SplitSpan(" | ").TryTake(out var _, out var linePart);
+            result += linePart.SplitSpan(' ').Select(l => l).Count(p => uniqueLengths.Contains(p.Length));
         }
         return result;
     }
@@ -25,14 +25,14 @@ public class Day08 : AoCDay {
         long result = 0;
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
-        var lines = input.Text.Split("\r\n");
-        foreach (var line in lines) {
-            var signals = line.Split(" | ")[0].Split(' ');
+        foreach (var line in input.GetLinesAsSpans()) {
+            var (signalsPart, numbersPart) = line.SplitSpan(" | ");
 
             var segmentCandidates = new List<char>[7];
             for (int i = 0; i < segmentCandidates.Length; i++) {
-                segmentCandidates[i] = new List<char>() { 'a', 'b', 'c', 'd', 'e', 'f', 'g' };
+                segmentCandidates[i] = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
             }
+            var signals = signalsPart.SplitSpan(' ').Select(s => s.ToString());
             foreach (var s in signals) {
                 switch (s.Length) {
                     case 2:
@@ -114,7 +114,6 @@ public class Day08 : AoCDay {
             }
             var sums = segmentCandidates.Sum(c => c.Count);
 
-            var numbers = line.Split(" | ")[1].Split(' ');
             var digits = new List<string>() {
                 MakeDigit([0, 1, 2, 4, 5, 6], segmentCandidates),
                 MakeDigit([2, 5], segmentCandidates),
@@ -129,8 +128,8 @@ public class Day08 : AoCDay {
             };
 
             var sum = 0;
-            foreach (var n in numbers) {
-                var ns = string.Concat(n.OrderBy(c => c));
+            foreach (var n in numbersPart.SplitSpan(' ')) {
+                var ns = string.Concat(n.ToString().OrderBy(c => c));
                 int i = digits.IndexOf(ns);
                 sum = 10 * sum + i;
             }

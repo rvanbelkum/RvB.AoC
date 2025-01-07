@@ -8,11 +8,19 @@ static class Ext {
         }
         return sum;
     }
+
+    public static int Sum(this Span<int> span) {
+        int sum = 0;
+        foreach (var n in span) {
+            sum += n;
+        }
+        return sum;
+    }
 }
 
 public class Day16 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var inputArray = input.Text.Select(c => c - '0').ToArray();
+        var inputArray = input.AsSpan().Select(c => c - '0').ToArray();
         var inputSpan = inputArray.AsSpan();
         var outputArray = new int[inputArray.Length];
         var outputSpan = outputArray.AsSpan();
@@ -27,12 +35,12 @@ public class Day16 : AoCDay {
                 var d = 0;
                 var list = inputSpan.Slice(n - 1);
                 while (list.Length > 0) {
-                    d += list.Sum(n);
+                    d += list[..Math.Min(list.Length, n)].Sum();
                     if (list.Length < 2 * n) {
                         break;
                     }
                     list = list.Slice(2 * n);
-                    d -= list.Sum(n);
+                    d -= list[..Math.Min(list.Length, n)].Sum();
                     if (list.Length < 2 * n) {
                         break;
                     }
@@ -48,18 +56,29 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var offset = int.Parse(input.Text.AsSpan()[..7]);
-        var inputArray = Enumerable.Range(0, 10_000).SelectMany(_ => input.Text.Select(c => c - '0')).Skip(offset).ToArray();
-        var outputArray = new int[inputArray.Length];
+        var span = input.AsSpan();
+        var offset = int.Parse(input.AsSpan()[..7]);
+
+        var arraySize = 10_000 * span.Length - offset;
+        var inputArray = new int[arraySize];
+        var size = 0;
+        var spanIndex = offset % span.Length;
+        while (size < arraySize) {
+            inputArray[size++] = (span[spanIndex] - '0');
+            if (++spanIndex == span.Length)
+                spanIndex = 0;
+        }
+
+        var maxValue = int.MaxValue / 2; // To save on the number of modulo calculations
 
         for (var iteration = 0; iteration < 100; iteration++) {
-            var count = 0;
-            for (var location = inputArray.Length - 1; location >= 0; location--) {
-                count = (count + inputArray[location]) % 10;
-                outputArray[location] = count;
+            int count = inputArray[^1];
+            for (var location = inputArray.Length - 2; location >= 0; location--) {
+                if ((count += inputArray[location]) >= maxValue)
+                    count %= 10;
+                inputArray[location] = count;
             }
-            inputArray = outputArray;
         }
-        return string.Join("", inputArray[..8]);
+        return string.Join("", inputArray[..8].Select(n => n % 10));
     }
 }

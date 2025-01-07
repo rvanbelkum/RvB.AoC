@@ -13,12 +13,10 @@ public class Day05 : AoCDay {
         int maxx = int.MinValue;
         int miny = int.MaxValue;
         int maxy = int.MinValue;
-        foreach (var c in input.Text.Split("\n")) {
-            var parts = c.Split(" -> ");
-            var c1 = parts[0].Split(",").Select(i => int.Parse(i)).ToArray();
-            var (x1, y1) = (c1[0], c1[1]);
-            var c2 = parts[1].Split(",").Select(i => int.Parse(i)).ToArray();
-            var (x2, y2) = (c2[0], c2[1]);
+        foreach (var c in input.AsSpan().SplitSpan("\n")) {
+            var (part0, part1) = c.SplitSpan(" -> ");
+            _ = part0.SplitSpan(',').TryTake(out int x1, out int y1);
+            _ = part1.SplitSpan(',').TryTake(out int x2, out int y2);
             if (x1 == x2 || y1 == y2) {
                 minx = Math.Min(minx, x1);
                 minx = Math.Min(minx, x2);
@@ -62,12 +60,10 @@ public class Day05 : AoCDay {
         int maxx = int.MinValue;
         int miny = int.MaxValue;
         int maxy = int.MinValue;
-        foreach (var c in input.Text.Split("\n")) {
-            var parts = c.Split(" -> ");
-            var c1 = parts[0].Split(",").Select(i => int.Parse(i)).ToArray();
-            var (x1, y1) = (c1[0], c1[1]);
-            var c2 = parts[1].Split(",").Select(i => int.Parse(i)).ToArray();
-            var (x2, y2) = (c2[0], c2[1]);
+        foreach (var c in input.AsSpan().SplitSpan("\n")) {
+            var (part0, part1) = c.SplitSpan(" -> ");
+            _ = part0.SplitSpan(',').TryTake(out int x1, out int y1);
+            _ = part1.SplitSpan(',').TryTake(out int x2, out int y2);
             minx = Math.Min(minx, x1);
             minx = Math.Min(minx, x2);
             maxx = Math.Max(maxx, x1);

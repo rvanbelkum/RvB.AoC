@@ -37,7 +37,7 @@ public class Day20 : AoCDay {
     }
 
     private static int CalcCheatPathCount(PuzzleInput input, int maxCheatLength, int minSave) {
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         var start = grid.Where(c => c.Value == 'S').Select(c => c.Pos).First();
         var end = grid.Where(c => c.Value == 'E').Select(c => c.Pos).First();
         grid[start] = grid[end] = '.';

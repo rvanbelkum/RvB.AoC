@@ -106,7 +106,7 @@ public class Day17 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        var winds = input.Text;
+        var winds = input.AsSpan();
         var blocks = new Block[] {
             new("####"),
             new(".#.\r\n###\r\n.#."),
@@ -151,10 +151,11 @@ public class Day17 : AoCDay {
         }
         return area.Count - 1;
     }
+
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var winds = input.Text;
+        var winds = input.AsSpan();
         var blocks = new Block[] {
             new("####"),
             new(".#.\r\n###\r\n.#."),

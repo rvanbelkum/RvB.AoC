@@ -1,12 +1,13 @@
 namespace RvB.AoC2021;
 
 public class Day04 : AoCDay {
-    class Board {
-        int[][] _board;
-        int[] _rows;
-        int[] _cols;
-        public Board(string board) {
-            var p = board.Split("\n").ToArray();
+    private class Board {
+        private int[][] _board;
+        private int[] _rows;
+        private int[] _cols;
+
+        public Board(PuzzleSection board) {
+            var p = board.GetLines().ToArray();
             _board = new int[p.Length][];
             _rows = Enumerable.Repeat(5, p.Length).ToArray();
             _cols = Enumerable.Repeat(5, p.Length).ToArray();
@@ -18,6 +19,7 @@ public class Day04 : AoCDay {
                 ++i;
             }
         }
+
         public bool Bingo(int n) {
             for (int i = 0; i < _board.Length; ++i) {
                 for (int j = 0; j < _board[i].Length; ++j)
@@ -31,6 +33,7 @@ public class Day04 : AoCDay {
             }
             return false;
         }
+
         public int Sum() {
             int sum = 0;
             for (int i = 0; i < _board.Length; ++i) {
@@ -42,14 +45,16 @@ public class Day04 : AoCDay {
             return sum;
         }
     }
+
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var parts = input.Text.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.None);
-        var draw = parts[0].Split(",").Select(n => int.Parse(n));
+        var sections = input.AsSections();
+        sections.TryTake(out var section1);
+        var draw = section1.AsSpan().SplitSpan(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
-        for (int b = 1; b < parts.Length; ++b) {
-            boards.Add(new Board(parts[b]));
+        while (sections.TryTake(out var section)) {
+            boards.Add(new Board(section));
         }
         foreach (var d in draw) {
             foreach (var b in boards) {
@@ -63,11 +68,12 @@ public class Day04 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var parts = input.Text.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.None);
-        var draw = parts[0].Split(",").Select(n => int.Parse(n));
+        var sections = input.AsSections();
+        sections.TryTake(out var section1);
+        var draw = section1.AsSpan().SplitSpan(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
-        for (int b = 1; b < parts.Length; ++b) {
-            boards.Add(new Board(parts[b]));
+        while (sections.TryTake(out var section)) {
+            boards.Add(new Board(section));
         }
         foreach (var d in draw) {
             foreach (var b in boards.ToArray()) {

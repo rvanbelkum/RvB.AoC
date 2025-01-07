@@ -6,7 +6,7 @@ public class Day03 : AoCDay {
 
         HashSet<GridPos> neighbors = [];
 
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         foreach (var cell in grid) {
             if (!char.IsDigit(cell.Value) && cell.Value != '.') {
                 foreach (var neighbor in grid.GetAllNeighbors(cell.Pos)) {
@@ -44,7 +44,7 @@ public class Day03 : AoCDay {
         Dictionary<GridPos, List<int>> stars = [];
         Dictionary<GridPos, GridPos> neighbors = [];
 
-        var grid = GridFactory.CreateCharGrid(input.AsSpan());
+        var grid = GridFactory.CreateCharGrid(input);
         foreach (var cell in grid) {
             if (cell.Value == '*') {
                 stars[cell.Pos] = [];
