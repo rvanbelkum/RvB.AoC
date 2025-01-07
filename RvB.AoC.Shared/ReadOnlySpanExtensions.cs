@@ -15,11 +15,11 @@ public static class ReadOnlySpanExtensions {
         return intersection.ToArray();
     }
 
-    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget> Select<TTarget>(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, TTarget> select) where TTarget : allows ref struct {
+    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget> Select<TTarget>(this SpanSplitEnumerable source, Func<ReadOnlySpan<char>, TTarget> select) where TTarget : allows ref struct {
             return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, TTarget>(new SplitEnumerator(source), select);
     }
 
-    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>> Where(this SpanSplitEnumerable9 source, Func<ReadOnlySpan<char>, bool> where) {
+    public static LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>> Where(this SpanSplitEnumerable source, Func<ReadOnlySpan<char>, bool> where) {
         return new LinqEnumerator<SplitEnumerator, ReadOnlySpan<char>, ReadOnlySpan<char>>(new SplitEnumerator(source), c => c, where);
     }
 
@@ -62,10 +62,10 @@ public interface IRefEnumerator<T, TReverse> where T : allows ref struct where T
 }
 
 public ref struct SplitEnumerator : IRefEnumerator<ReadOnlySpan<char>, SplitEnumerator> {
-    private SpanSplitEnumerable9 _source;
-    private SpanSplitEnumerable9.SpanSplitEnumerator _enumerator;
+    private SpanSplitEnumerable _source;
+    private SpanSplitEnumerable.SpanSplitEnumerator _enumerator;
 
-    internal SplitEnumerator(SpanSplitEnumerable9 source) {
+    internal SplitEnumerator(SpanSplitEnumerable source) {
         _source = source;
         _enumerator = _source.GetEnumerator();
     }
