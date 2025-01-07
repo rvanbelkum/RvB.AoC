@@ -7,7 +7,7 @@ public class Day08 : AoCDay {
 
         foreach (var line in input.GetLinesAsSpans()) {
             _ = line.SplitSpan(" | ").TryTake(out var _, out var linePart);
-            result += linePart.SplitSpan(' ').Select(l => l).Count(p => uniqueLengths.Contains(p.Length));
+            result += linePart.SplitSpan(' ').Count(p => uniqueLengths.Contains(p.Length));
         }
         return result;
     }
