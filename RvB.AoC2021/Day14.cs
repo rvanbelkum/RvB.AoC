@@ -13,7 +13,7 @@ public class Day14 : AoCDay {
      */
     public override object Part1(PuzzleInput input) {
         var (section1, section2) = input.AsSections();
-        var start = section1.AsSpan().ToString();
+        var start = section1.ToString();
         var insertion = new Dictionary<string, char>();
         foreach (var line in section2) {
             var (pair, replacement) = line.SplitSpan(" -> ");
@@ -49,7 +49,7 @@ public class Day14 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var (section1, section2) = input.AsSections();
-        var start = section1.AsSpan().ToString();
+        var start = section1.ToString();
         var insertion = new Dictionary<string, char>();
         foreach (var line in section2) {
             var (pair, replacement) = line.SplitSpan(" -> ");

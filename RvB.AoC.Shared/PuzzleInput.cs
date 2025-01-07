@@ -26,6 +26,8 @@ public class PuzzleInput : IEnumerable<char> {
 
     public ReadOnlySpan<char> AsSpan() => _text.AsSpan();
 
+    public string AsString() => _text;
+
     public SpanSplitEnumerable9 GetLinesAsSpans(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
 
@@ -62,7 +64,7 @@ public ref struct PuzzleSection {
 
     public static implicit operator ReadOnlySpan<char>(PuzzleSection section) => section._text;
 
-    public ReadOnlySpan<char> AsSpan() => _text;
+    public readonly ReadOnlySpan<char> AsSpan() => _text;
 
     public readonly SpanSplitEnumerable9 GetLines()
         => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions);

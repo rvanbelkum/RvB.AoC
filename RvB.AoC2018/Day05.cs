@@ -48,7 +48,7 @@ public static class StringExtensions {
 
 class Day05 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var text = input.AsSpan().ToString();
+        var text = input.AsString();
 
         int l = 0;
         do {
@@ -65,7 +65,7 @@ class Day05 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var text = input.AsSpan().ToString();
+        var text = input.AsString();
         int min = int.MaxValue;
         for (var e = 'a'; e <= 'z'; ++e) {
             var input2 = text.Replace($"{e}", "", StringComparison.OrdinalIgnoreCase);
