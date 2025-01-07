@@ -147,7 +147,7 @@ class Day20 : AoCDay {
             _ = enumerator.TryTake(out var title);
             var id = int.Parse(title.SplitSpan(' ').Last()[..^1]);
 
-            var (height, _, width) = enumerator.Count();
+            var (height, _, width) = enumerator.GetCountAndMinMaxLength();
             var grid = new Grid<bool>(width, height);
             var rowNr = 0;
             foreach (var row in enumerator) {
