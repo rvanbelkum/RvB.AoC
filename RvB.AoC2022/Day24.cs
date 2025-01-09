@@ -94,8 +94,7 @@ public class Day24 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans().ToArray();
-        var map = lines
+        var map = input.GetLinesAsSpans()
             .Select(l => l.Select(c => c switch {
                 '.' => 0,
                 '>' => 1,
@@ -124,8 +123,7 @@ public class Day24 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans().ToArray();
-        var map = lines
+        var map = input.GetLinesAsSpans()
             .Select(l => l.Select(c => c switch {
                 '.' => 0,
                 '>' => 1,
