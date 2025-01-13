@@ -3,9 +3,9 @@ using System.Text.RegularExpressions;
 
 namespace RvB.AoC2018;
 
-class Day03 : AoCDay {
+partial class Day03 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
+        var re = ClaimRE();
         var intersections = new Dictionary<string, int>();
         var claims = new Dictionary<int, Rectangle>();
         foreach (var claimString in input.GetLines()) {
@@ -35,7 +35,7 @@ class Day03 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
+        var re = ClaimRE();
         var claims = new Dictionary<int, Rectangle>();
         foreach (var claimString in input.GetLines()) {
             var match = re.Match(claimString.ToString());
@@ -66,4 +66,7 @@ class Day03 : AoCDay {
         }
         return result;
     }
+
+    [GeneratedRegex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$")]
+    private static partial Regex ClaimRE();
 }

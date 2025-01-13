@@ -3,8 +3,8 @@
 class Day07 : AoCDay {
     class Node {
         public char Name;
-        public List<Node> prev = [];
-        public List<Node> next = [];
+        public List<Node> Prev = [];
+        public List<Node> Next = [];
         public Node(char name) {
             Name = name;
         }
@@ -24,21 +24,21 @@ class Day07 : AoCDay {
                 nodeAfter = new Node(stepAfter);
                 nodes.Add(stepAfter, nodeAfter);
             }
-            nodeBefore.next.Add(nodeAfter);
-            nodeAfter.prev.Add(nodeBefore);
+            nodeBefore.Next.Add(nodeAfter);
+            nodeAfter.Prev.Add(nodeBefore);
         }
         string sequence = "";
         while (nodes.Count > 0) {
             char nodeFound = char.MaxValue;
             foreach (char name in nodes.Keys) {
-                if (nodes[name].prev.Count == 0 && name < nodeFound) {
+                if (nodes[name].Prev.Count == 0 && name < nodeFound) {
                     nodeFound = name;
                 }
             }
             sequence += nodeFound;
             if (nodes.Remove(nodeFound, out var node)) {
                 foreach (char name in nodes.Keys) {
-                    nodes[name].prev.Remove(node);
+                    nodes[name].Prev.Remove(node);
                 }
             }
         }
@@ -59,21 +59,16 @@ class Day07 : AoCDay {
             //Step F must be finished before step E can begin.
             char stepBefore = line[5];
             char stepAfter = line[36];
-            Node nodeBefore, nodeAfter;
-            if (!nodes.ContainsKey(stepBefore)) {
+            if (!nodes.TryGetValue(stepBefore, out var nodeBefore)) {
                 nodeBefore = new Node(stepBefore);
                 nodes.Add(stepBefore, nodeBefore);
-            } else {
-                nodeBefore = nodes[stepBefore];
             }
-            if (!nodes.ContainsKey(stepAfter)) {
+            if (!nodes.TryGetValue(stepAfter, out var nodeAfter)) {
                 nodeAfter = new Node(stepAfter);
                 nodes.Add(stepAfter, nodeAfter);
-            } else {
-                nodeAfter = nodes[stepAfter];
             }
-            nodeBefore.next.Add(nodeAfter);
-            nodeAfter.prev.Add(nodeBefore);
+            nodeBefore.Next.Add(nodeAfter);
+            nodeAfter.Prev.Add(nodeBefore);
         }
         int freeCount = 5;
         var busy = new List<Worker>();
@@ -83,7 +78,7 @@ class Day07 : AoCDay {
             do {
                 char nodeFound = char.MaxValue;
                 foreach (char name in nodes.Keys) {
-                    if (nodes[name].prev.Count == 0 && name < nodeFound) {
+                    if (nodes[name].Prev.Count == 0 && name < nodeFound) {
                         nodeFound = name;
                     }
                 }
@@ -108,7 +103,7 @@ class Day07 : AoCDay {
                         busy.RemoveAt(w);
                         freeCount++;
                         foreach (char name in nodes.Keys) {
-                            nodes[name].prev.Remove(node);
+                            nodes[name].Prev.Remove(node);
                         }
                         ready = true;
                     } else {

@@ -2,7 +2,7 @@
 
 namespace RvB.AoC2018;
 
-class Day04 : AoCDay {
+partial class Day04 : AoCDay {
     class Action {
         public int? guardId;
         public string action;
@@ -12,9 +12,9 @@ class Day04 : AoCDay {
         }
     }
 
-    public override object Part1(PuzzleInput input) {
+    private static Dictionary<DateTime, Action> ParseActions(PuzzleInput input) {
         var actions = new Dictionary<DateTime, Action>();
-        var re = new Regex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$");
+        var re = GuardActionRegex();
         int? guardId = null;
         foreach (var line in input.GetLines()) {
             var match = re.Match(line.ToString());
@@ -25,9 +25,14 @@ class Day04 : AoCDay {
             }
             actions.Add(dateTime, new Action(guardId, match.Groups[2].Value));
         }
+        return actions;
+    }
+
+    public override object Part1(PuzzleInput input) {
+        var actions = ParseActions(input);
         var times = actions.Keys.ToArray();
         Array.Sort(times);
-        guardId = null;
+        int? guardId = null;
         var lastTime = DateTime.Now;
         var sleepTimes = new Dictionary<int, Dictionary<int, int>>();
         foreach (var time in times) {
@@ -45,10 +50,10 @@ class Day04 : AoCDay {
                     sleepTimes[guardId.Value] = new Dictionary<int, int>();
                 }
                 for (int i = startSleep; i <= stopSleep; ++i) {
-                    if (!sleepTimes[guardId.Value].ContainsKey(i)) {
+                    if (!sleepTimes[guardId.Value].TryGetValue(i, out int value)) {
                         sleepTimes[guardId.Value][i] = 1;
                     } else {
-                        sleepTimes[guardId.Value][i]++;
+                        sleepTimes[guardId.Value][i] = ++value;
                     }
                 }
             }
@@ -73,21 +78,10 @@ class Day04 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var actions = new Dictionary<DateTime, Action>();
-        var re = new Regex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$");
-        int? guardId = null;
-        foreach (var line in input.GetLines()) {
-            var match = re.Match(line.ToString());
-            var dateTime = DateTime.Parse(match.Groups[1].Value);
-            guardId = null;
-            if (match.Groups[3].Value != "") {
-                guardId = int.Parse(match.Groups[3].Value);
-            }
-            actions.Add(dateTime, new Action(guardId, match.Groups[2].Value));
-        }
+        var actions = ParseActions(input);
         var times = actions.Keys.ToArray();
         Array.Sort(times);
-        guardId = null;
+        int? guardId = null;
         var lastTime = DateTime.Now;
         var sleepTimes = new Dictionary<int, Dictionary<int, int>>();
         foreach (var time in times) {
@@ -128,4 +122,7 @@ class Day04 : AoCDay {
         }
         return gId * tt;
     }
+
+    [GeneratedRegex(@"^\[(.*)\] (wakes up|falls asleep|Guard #(\d+) begins shift)$")]
+    private static partial Regex GuardActionRegex();
 }

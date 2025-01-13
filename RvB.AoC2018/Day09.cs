@@ -1,19 +1,21 @@
-﻿namespace RvB.AoC2018;
+﻿using System.Xml.Linq;
+
+namespace RvB.AoC2018;
 
 class Day09 : AoCDay {
-    const int NROFPLAYERS = 439;
-
     public override object Part1(PuzzleInput input) {
-        const int LASTMARBLE = 71_307;
+        var e = input.AsSpan().SplitSpan(' ');
+        _ = e.TryTake(out int nrOfPlayers);
+        _ = e.Reverse().Skip(1).TryTake(out int lastMarble);
 
         var placedMarbles = new List<int> {
             0
         };
         int curPos = 0;
 
-        int[] scores = new int[NROFPLAYERS];
+        int[] scores = new int[nrOfPlayers];
         int player = 0;
-        for (int m = 1; m <= LASTMARBLE; ++m) {
+        for (int m = 1; m <= lastMarble; ++m) {
             if (m % 23 == 0) {
                 scores[player] += m;
                 curPos = (curPos - 7 + placedMarbles.Count) % placedMarbles.Count;
@@ -33,43 +35,70 @@ class Day09 : AoCDay {
                     placedMarbles.Insert(curPos, m);
                 }
             }
-            player = (player + 1) % NROFPLAYERS;
+            player = (player + 1) % nrOfPlayers;
             //Console.WriteLine($"{string.Join(" ", placedMarbles)}");
         }
         Array.Sort(scores);
         return scores[^1];
     }
 
+    private class Marbles {
+        readonly int[] _next;
+        readonly int[] _prev;
+
+        public Marbles(int count) {
+            _next = new int[count];
+            _prev = new int[count];
+        }
+
+        public int AddAfter(int node, int newNode) {
+            _prev[_next[node]] = newNode;
+            _next[newNode] = _next[node];
+            _next[node] = newNode;
+            _prev[newNode] = node;
+            return newNode;
+        }
+
+        public void Remove(int node) {
+            _prev[_next[node]] = _prev[node];
+            _next[_prev[node]] = _next[node];
+            _prev[node] = _next[node] = 0;
+        }
+
+        public int Next(int node)
+            => _next[node];
+
+        public int Previous(int node)
+            => _prev[node];
+    }
+
     public override object Part2(PuzzleInput input) {
-        const int LASTMARBLE = 7_130_700;
+        var e = input.AsSpan().SplitSpan(' ');
+        _ = e.TryTake(out int nrOfPlayers);
+        _ = e.Reverse().Skip(1).TryTake(out int lastMarble);
+        lastMarble *= 100;
 
-        var placedMarbles = new LinkedList<int>();
-        var curPos = placedMarbles.AddFirst(0);
+        var marbles = new Marbles(lastMarble + 1);
+        var curr = 0;
+        var scores = new long[nrOfPlayers];
 
-        long[] scores = new long[NROFPLAYERS];
         int player = 0;
-        for (int m = 1; m <= LASTMARBLE; ++m) {
+        for (int m = 1; m <= lastMarble; ++m) {
             if (m % 23 == 0) {
                 scores[player] += m;
                 for (int i = 0; i < 7; ++i) {
-                    if (curPos.Previous != null) {
-                        curPos = curPos.Previous;
-                    } else {
-                        curPos = placedMarbles.Last!;
-                    }
+                    curr = marbles.Previous(curr);
                 }
-                scores[player] += curPos.Value;
-                var toDelete = curPos;
-                curPos = curPos.Next ?? placedMarbles.First!;
-                placedMarbles.Remove(toDelete);
+                scores[player] += curr;
+                var toDelete = curr;
+                curr = marbles.Next(curr);
+                marbles.Remove(toDelete);
             } else {
-                curPos = curPos.Next ?? placedMarbles.First!;
-                curPos = placedMarbles.AddAfter(curPos, m);
+                curr = marbles.Next(curr);
+                curr = marbles.AddAfter(curr, m);
             }
-            player = (player + 1) % NROFPLAYERS;
-            //Console.WriteLine($"{string.Join(" ", placedMarbles)}");
+            player = (player + 1) % nrOfPlayers;
         }
-        Array.Sort(scores);
-        return scores[^1];
+        return scores.Max();
     }
 }

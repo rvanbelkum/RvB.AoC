@@ -1,26 +1,23 @@
-﻿using System.Drawing;
+﻿namespace RvB.AoC2018;
 
-namespace RvB.AoC2018;
+using Point = (int X, int Y);
 
 class Day06 : AoCDay {
-    private int? GetAreaSize(Point p, Point min, Point max, List<Point> points) {
+    private static int? GetAreaSize(Point p, Point min, Point max, List<Point> points) {
         int size = 0;
 
-        var visited = new Dictionary<string, int>();
+        var visited = new HashSet<(int, int)>();
         var queue = new Queue<Point>();
         queue.Enqueue(p);
-        while (queue.Count > 0) {
-            var q = queue.Dequeue();
-            string key = $"{q.Y}#{q.X}";
-            if (visited.ContainsKey(key))
+        while (queue.TryDequeue(out var q)) {
+            if (!visited.Add(q))
                 continue;
-            visited[key] = 1;
-            int dist = Math.Abs(p.X - q.X) + Math.Abs(p.Y - q.Y);
+            int dist = p.ManhattanDistance(q);
 
             bool inArea = true;
             foreach (var r in points) {
                 if (r.X != p.X || r.Y != p.Y) {
-                    int dist2 = Math.Abs(r.X - q.X) + Math.Abs(r.Y - q.Y);
+                    int dist2 = r.ManhattanDistance(q);
                     if (dist2 <= dist) { inArea = false; break; }
                 }
             }
@@ -34,7 +31,7 @@ class Day06 : AoCDay {
                             if (x < min.X || x > max.X || y < min.Y || y > max.Y) {
                                 return null;
                             }
-                            queue.Enqueue(new Point(x, y));
+                            queue.Enqueue((x, y));
                         }
                     }
                 }
@@ -48,19 +45,17 @@ class Day06 : AoCDay {
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
         foreach (var coord in input.GetLines()) {
-            var (xPart, yPart) = coord.SplitSpan(", ");
-            int x = int.Parse(xPart);
-            int y = int.Parse(yPart);
+            _ = coord.SplitSpan(", ").TryTake(out int x, out int y);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);
             maxy = Math.Max(maxy, y);
-            points.Add(new Point(x, y));
+            points.Add((x, y));
         }
         int maxSize = int.MinValue;
         foreach (var p in points) {
             if (p.X != minx && p.X != maxx && p.Y != miny && p.Y != maxy) {
-                int? size = GetAreaSize(p, new Point(minx, miny), new Point(maxx, maxy), points);
+                int? size = GetAreaSize(p, (minx, miny), (maxx, maxy), points);
                 if (size != null) {
                     maxSize = Math.Max(maxSize, size.Value);
                 }
@@ -72,20 +67,17 @@ class Day06 : AoCDay {
     private static int GetSafePoints(List<Point> points, int maxDist) {
         int size = 0;
 
-        var visited = new Dictionary<string, int>();
+        var visited = new HashSet<(int, int)>();
         var queue = new Queue<Point>();
         foreach (var p in points)
             queue.Enqueue(p);
-        while (queue.Count > 0) {
-            var q = queue.Dequeue();
-            string key = $"{q.Y}#{q.X}";
-            if (visited.ContainsKey(key))
+        while (queue.TryDequeue(out var q)) {
+            if (!visited.Add(q))
                 continue;
-            visited[key] = 1;
 
             int sumDist = 0;
             foreach (var r in points) {
-                sumDist += Math.Abs(r.X - q.X) + Math.Abs(r.Y - q.Y);
+                sumDist += r.ManhattanDistance(q);
             }
             if (sumDist < maxDist) {
                 size++;
@@ -94,7 +86,7 @@ class Day06 : AoCDay {
                         if (dx != 0 || dy != 0) {
                             int y = q.Y + dy;
                             int x = q.X + dx;
-                            queue.Enqueue(new Point(x, y));
+                            queue.Enqueue((x, y));
                         }
                     }
                 }
@@ -108,14 +100,12 @@ class Day06 : AoCDay {
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
         foreach (var coord in input.GetLines()) {
-            var (xPart, yPart) = coord.SplitSpan(", ");
-            int x = int.Parse(xPart);
-            int y = int.Parse(yPart);
+            _ = coord.SplitSpan(", ").TryTake(out int x, out int y);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);
             maxy = Math.Max(maxy, y);
-            points.Add(new Point(x, y));
+            points.Add((x, y));
         }
         int maxSize = GetSafePoints(points, 10000);
         return maxSize;

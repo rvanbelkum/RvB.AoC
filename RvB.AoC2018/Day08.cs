@@ -1,13 +1,13 @@
 ﻿namespace RvB.AoC2018;
 
 class Day08 : AoCDay {
-    class Tree {
+    private class Tree {
         required public int[] items;
         public int idx = 0;
         public int metaDataSum = 0;
     }
 
-    static int ParseTree(Tree tree) {
+    private static int ParseTree(Tree tree) {
         int sum = 0;
         int nrOfChildren = tree.items[tree.idx++];
         int nrOfMetaData = tree.items[tree.idx++];
@@ -49,6 +49,7 @@ class Day08 : AoCDay {
         }
         return sum;
     }
+
     public override object Part2(PuzzleInput input) {
         var tree = new Tree {
             items = input.AsSpan().SplitSpan(' ').Select(x => int.Parse(x)).ToArray()
