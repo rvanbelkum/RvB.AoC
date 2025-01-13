@@ -28,7 +28,7 @@ public class Day16 : AoCDay {
         return string.Join("", programs);
     }
 
-    private char[] OneRound(ReadOnlySpan<char> input, char[] programs) {
+    private static char[] OneRound(ReadOnlySpan<char> input, char[] programs) {
         foreach (var move in input.SplitSpan(',')) {
             switch (move[0]) {
                 case 's': {

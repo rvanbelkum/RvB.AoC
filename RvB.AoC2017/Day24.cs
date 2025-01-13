@@ -1,11 +1,13 @@
 namespace RvB.AoC2017;
 
 public class Day24 : AoCDay {
-    int Seek(int pins, Dictionary<int, List<(int L, int R)>> map, HashSet<(int L, int R)> exclude) {
+    private static int Seek(int pins, Dictionary<int, HashSet<(int L, int R)>> map, HashSet<(int, int)> exclude) {
         int strength = 0;
         if (map.TryGetValue(pins, out var matches)) {
-            foreach (var match in matches.Where(m => !exclude.Contains(m))) {
-                exclude.Add(match);
+            foreach (var match in matches) {
+                if (!exclude.Add(match)) {
+                    continue;
+                }
                 strength = Math.Max(strength, pins + Seek(match.L == pins ? match.R : match.L, map, exclude));
                 exclude.Remove(match);
             }
@@ -14,20 +16,11 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        Dictionary<int, List<(int L, int R)>> map = [];
+        Dictionary<int, HashSet<(int L, int R)>> map = [];
         foreach (var part in input.GetLines()) {
-            var (l, r) = part.SplitSpan('/').ToNumberArray<int>();
-
-            if (map.TryGetValue(l, out var w)) {
-                w.Add((l, r));
-            } else {
-                map.Add(l, [(l, r)]);
-            }
-            if (map.TryGetValue(r, out w)) {
-                w.Add((l, r));
-            } else {
-                map.Add(r, [(l, r)]);
-            }
+            _ = part.SplitSpan('/').TryTake(out int l, out int r);
+            map.AddOrUpdate(l, (l, r));
+            map.AddOrUpdate(r, (l, r));
         }
         var size = 0;
         foreach (var start in map[0]) {
@@ -37,13 +30,16 @@ public class Day24 : AoCDay {
         return size;
     }
 
-    (int Strength, int Length) Seek2(int pins, Dictionary<int, List<(int L, int R)>> map, HashSet<(int L, int R)> exclude) {
+    private static (int Strength, int Length) Seek2(int pins, Dictionary<int, HashSet<(int L, int R)>> map, HashSet<(int, int)> exclude) {
         int strength = 0;
         int length = 0;
         if (map.TryGetValue(pins, out var matches)) {
-            foreach (var match in matches.Where(m => !exclude.Contains(m))) {
-                exclude.Add(match);
-                var (subStrength, subLength) = Seek2(match.L == pins ? match.R : match.L, map, exclude);
+            foreach (var match in matches) {
+                if (!exclude.Add(match)) {
+                    continue;
+                }
+                var newPins = match.L == pins ? match.R : match.L;
+                var (subStrength, subLength) = Seek2(newPins, map, exclude);
                 if (subLength > length || (subLength == length && subStrength + pins > strength)) {
                     length = subLength;
                     strength = subStrength + pins;
@@ -55,20 +51,11 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        Dictionary<int, List<(int L, int R)>> map = [];
+        Dictionary<int, HashSet<(int L, int R)>> map = [];
         foreach (var part in input.GetLines()) {
-            var (l, r) = part.SplitSpan('/').ToNumberArray<int>();
-
-            if (map.TryGetValue(l, out var w)) {
-                w.Add((l, r));
-            } else {
-                map.Add(l, [(l, r)]);
-            }
-            if (map.TryGetValue(r, out w)) {
-                w.Add((l, r));
-            } else {
-                map.Add(r, [(l, r)]);
-            }
+            _ = part.SplitSpan('/').TryTake(out int l, out int r);
+            map.AddOrUpdate(l, (l, r));
+            map.AddOrUpdate(r, (l, r));
         }
         var strength = 0;
         var length = 0;

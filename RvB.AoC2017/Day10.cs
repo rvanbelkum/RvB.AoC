@@ -1,60 +1,57 @@
 namespace RvB.AoC2017;
 
 public class Day10 : AoCDay {
-    const int SIZE = 256;
+    const int MaxSize = 256;
 
-    public override object? Part1(PuzzleInput input) {
-        var lengths = input.AsSpan().SplitSpan(",").ToNumberArray<int>();
-
-        var marks = Enumerable.Range(0, SIZE).ToArray();
+    public static byte[] CreateHash(int rounds, List<int> numbers, IEnumerable<byte> marks) {
         var skipSize = 0;
         var current = 0;
-        foreach (var length in lengths) {
-            var l = length;
-            var s = current;
-            var e = (current + length - 1) % SIZE;
-            while (l > 1) {
-                (marks[s], marks[e]) = (marks[e], marks[s]);
-                s = (s + 1) % SIZE;
-                e = (e + SIZE - 1) % SIZE;
-                l -= 2;
-            }
-            current = (current + length + skipSize) % SIZE;
-            skipSize += 1;
-        }
-        return marks[0] * marks[1];
-    }
-
-    public override object? Part2(PuzzleInput input) {
-        const int Rounds = 64;
-
-        var lengths = input.AsSpan().Select(c => (int)c).ToList();
-        lengths.AddRange([17, 31, 73, 47, 23]);
-        var marks = Enumerable.Range(0, SIZE).Select(n => (byte)n).ToArray();
-        var skipSize = 0;
-        var current = 0;
-
-        foreach (var _ in Enumerable.Range(0, Rounds)) {
-            foreach (var length in lengths) {
+        var result = marks.ToArray();
+        foreach (var _ in Enumerable.Range(0, rounds)) {
+            foreach (var length in numbers) {
                 var l = length;
                 var s = current;
-                var e = (current + length - 1) % SIZE;
+                var e = (current + length - 1) % MaxSize;
                 while (l > 1) {
-                    (marks[s], marks[e]) = (marks[e], marks[s]);
-                    s = (s + 1) % SIZE;
-                    e = (e + SIZE - 1) % SIZE;
+                    (result[s], result[e]) = (result[e], result[s]);
+                    s = (s + 1) % MaxSize;
+                    e = (e + MaxSize - 1) % MaxSize;
                     l -= 2;
                 }
-                current = (current + length + skipSize) % SIZE;
+                current = (current + length + skipSize) % MaxSize;
                 skipSize += 1;
             }
         }
+        return result;
+    }
+
+    public static byte[] CreateDenseHash(byte[] marks) {
         var denseHash = new byte[16];
         for (var i = 0; i < 16; ++i) {
             for (var j = 0; j < 16; ++j) {
                 denseHash[j] ^= marks[i + 16 * j];
             }
         }
-        return Convert.ToHexString(denseHash).ToLower();
+        return denseHash;
+    }
+
+    public static string CreateHashWithSuffix(int rounds, ReadOnlySpan<char> numbers) {
+        var lengths = numbers.Select(c => (int)c).ToList();
+        lengths.AddRange([17, 31, 73, 47, 23]);
+        var marks = Enumerable.Range(0, MaxSize).Select(n => (byte)n);
+        return Convert.ToHexString(CreateDenseHash(CreateHash(rounds, lengths, marks))).ToLower();
+    }
+
+    public override object? Part1(PuzzleInput input) {
+        var lengths = input.AsSpan().SplitSpan(",").ToNumberList<int>();
+        var marks = Enumerable.Range(0, MaxSize).Select(n => (byte)n);
+
+        var hash = CreateHash(1, lengths, marks);
+        return hash[0] * hash[1];
+    }
+
+    public override object? Part2(PuzzleInput input) {
+        const int Rounds = 64;
+        return CreateHashWithSuffix(Rounds, input);
     }
 }

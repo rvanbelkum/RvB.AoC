@@ -6,8 +6,8 @@ namespace RvB.AoC2016;
 using Node = ((int X, int Y) Pos, string Path);
 
 public class Day17 : AoCDay {
-    private static char[] s_udlr = ['U', 'D', 'L', 'R'];
-    private static (int X, int Y)[] s_dirs = [(0, -1), (0, 1), (-1, 0), (1, 0)];
+    private static readonly char[] s_udlr = ['U', 'D', 'L', 'R'];
+    private static readonly (int X, int Y)[] s_dirs = [(0, -1), (0, 1), (-1, 0), (1, 0)];
 
     public override object? Part1(PuzzleInput input) {
         var passcode = input.AsString();

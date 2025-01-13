@@ -1,7 +1,7 @@
 namespace RvB.AoC2017;
 
 public class Day09 : AoCDay {
-    int GetScore(ReadOnlySpan<char> text, out int garbageCount) {
+    static int GetScore(ReadOnlySpan<char> text, out int garbageCount) {
         garbageCount = 0;
         var score = 0;
         var level = 0;

@@ -19,7 +19,7 @@ public class Day21 : AoCDay {
      *      means that the letter which is at index X should be removed from the string, then inserted such that it ends up at index Y.
      */
 
-    private void Move(Span<char> password, int x, int y) {
+    private static void Move(Span<char> password, int x, int y) {
         Span<char> tmpPassword = stackalloc char[password.Length];
         tmpPassword = new char[password.Length];
         var i = 0;
@@ -37,7 +37,7 @@ public class Day21 : AoCDay {
         tmpPassword.CopyTo(password);
     }
 
-    private void Rotate(Span<char> password, int r) {
+    private static void Rotate(Span<char> password, int r) {
         Span<char> tmpPassword = stackalloc char[password.Length];
         if (r < 0)
             r += password.Length;
@@ -49,7 +49,7 @@ public class Day21 : AoCDay {
         tmpPassword.CopyTo(password);
     }
 
-    private void Reverse(Span<char> password, int i1, int i2) {
+    private static void Reverse(Span<char> password, int i1, int i2) {
         for (int i = i1; i <= (i1 + i2) / 2; i += 1) {
             (password[i], password[i1 + i2 - i]) = (password[i1 + i2 - i], password[i]);
         }
