@@ -3,7 +3,7 @@ namespace RvB.AoC2021;
 public class Day03 : AoCDay {
     public override object Part1(PuzzleInput input) {
         int n = 0;
-        var lines = input.GetLinesAsSpans();
+        var lines = input.GetLines();
         var ones = new int[lines.First().Length];
         foreach (var line in lines) {
             for (int i = 0; i < line.Length; ++i) {
@@ -26,7 +26,7 @@ public class Day03 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var oLines = input.GetLinesAsSpans().ToArray();
+        var oLines = input.GetLines().ToArray();
         int bit = 0;
         int len = oLines[0].Length;
         while (bit < len && oLines.Length > 1) {
@@ -36,7 +36,7 @@ public class Day03 : AoCDay {
             oLines = oLines.Where(l => l[bit] == keep).ToArray();
             bit += 1;
         }
-        var cLines = input.GetLinesAsSpans().ToArray();
+        var cLines = input.GetLines().ToArray();
         bit = 0;
         while (bit < len && cLines.Length > 1) {
             var ones = cLines.Count(l => l[bit] == '1');

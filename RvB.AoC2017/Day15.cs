@@ -5,7 +5,7 @@ public class Day15 : AoCDay {
     const int GenBFactor = 48271;
 
     public override object? Part1(PuzzleInput input) {
-        var (genA, genB) = input.GetLinesAsSpans();
+        var (genA, genB) = input.GetLines();
         var genAValue = long.Parse(genA.SplitSpan(' ').Last());
         var genBValue = long.Parse(genB.SplitSpan(' ').Last());
 
@@ -23,7 +23,7 @@ public class Day15 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         const int PairsToCompare = 5_000_000;
 
-        var (genA, genB) = input.GetLinesAsSpans();
+        var (genA, genB) = input.GetLines();
         var genAValue = long.Parse(genA.SplitSpan(' ').Last());
         var genBValue = long.Parse(genB.SplitSpan(' ').Last());
 

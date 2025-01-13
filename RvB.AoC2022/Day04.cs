@@ -4,7 +4,7 @@ public class Day04 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var assignments in input.GetLinesAsSpans()) {
+        foreach (var assignments in input.GetLines()) {
             var (part1, part2) = assignments.SplitSpan(',');
             _ = part1.SplitSpan('-').TryTake(out var a10, out int a11);
             _ = part2.SplitSpan('-').TryTake(out int a20, out int a21);
@@ -19,7 +19,7 @@ public class Day04 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var assignments in input.GetLinesAsSpans()) {
+        foreach (var assignments in input.GetLines()) {
             var (part1, part2) = assignments.SplitSpan(',');
             _ = part1.SplitSpan('-').TryTake(out var a10, out int a11);
             _ = part2.SplitSpan('-').TryTake(out int a20, out int a21);

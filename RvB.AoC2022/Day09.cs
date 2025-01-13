@@ -7,7 +7,7 @@ public class Day09 : AoCDay {
         Pos hPos = (0, 0);
         Pos tPos = (0, 0);
         HashSet<Pos> visited = [tPos];
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             char direction = instruction[0];
             int len = int.Parse(instruction[2..]);
             for (int i = 0; i < len; i++) {
@@ -43,7 +43,7 @@ public class Day09 : AoCDay {
         Pos[] positions = new Pos[10];
 
         HashSet<Pos> visited = [positions[^1]];
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             char direction = instruction[0];
             int len = int.Parse(instruction[2..]);
             for (int i = 0; i < len; i++) {

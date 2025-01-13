@@ -8,7 +8,7 @@ public class Day18 : AoCDay {
 
         var n = 0;
         var grid = new Grid<bool>(Width, Height);
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             line.SplitSpan(',').TryTake(out int x, out int y);
             grid[x, y] = true;
             n += 1;
@@ -40,7 +40,7 @@ public class Day18 : AoCDay {
         GridPos end = (Width - 1, Height - 1);
         GridPos blocking = default;
         HashSet<GridPos> potentialBlockers = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             line.SplitSpan(',').TryTake(out int x, out int y);
             grid[x, y] = true;
             n += 1;

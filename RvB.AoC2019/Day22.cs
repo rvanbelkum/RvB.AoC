@@ -13,7 +13,7 @@ public class Day22 : AoCDay {
          */
         const int CardCount = 10_007;
         var position = 2019;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.StartsWith("cut")) {
                 var cutSize = int.Parse(line[4..]);
                 if (cutSize < 0) {
@@ -97,7 +97,7 @@ public class Day22 : AoCDay {
         long mul = 1;
         long add = 0;
 
-        foreach (var line in input.GetLinesAsSpans().Reverse()) {
+        foreach (var line in input.GetLines().Reverse()) {
             if (line.StartsWith("cut")) {
                 var cutSize = long.Parse(line[4..]);
                 CutReverse(cutSize);

@@ -54,7 +54,7 @@ class Day19 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         List<Instruction> instructions = [];
-        var enumerator = input.GetLinesAsSpans();
+        var enumerator = input.GetLines();
         _ = enumerator.TryTake(out var firstLine);
         var idxReg = int.Parse(firstLine.SplitSpan(" ").Skip(1).First());
         foreach (var line in enumerator) {

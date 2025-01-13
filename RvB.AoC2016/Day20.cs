@@ -5,7 +5,7 @@ using Range = (uint Start, uint End);
 public class Day20 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<Range> ranges = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             line.SplitSpan('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }
@@ -26,7 +26,7 @@ public class Day20 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         List<Range> ranges = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             line.SplitSpan('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }

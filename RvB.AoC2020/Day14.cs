@@ -8,7 +8,7 @@ class Day14 : AoCDay {
         long orMask = 0;
         Dictionary<int, long> memory = [];
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.StartsWith(MaskPrefix)) {
                 var mask = line[MaskPrefix.Length..];
                 andMask = orMask = 0;
@@ -31,7 +31,7 @@ class Day14 : AoCDay {
         Dictionary<long, long> memory = [];
         List<long> bits = [];
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.StartsWith(MaskPrefix)) {
                 var mask = line[MaskPrefix.Length..];
                 orMask = 0;

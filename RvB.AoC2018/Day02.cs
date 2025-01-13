@@ -4,7 +4,7 @@ class Day02 : AoCDay {
     public override object Part1(PuzzleInput input) {
         int count2 = 0;
         int count3 = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var chars = line.ToArray();
             Array.Sort(chars);
             bool found2 = false;
@@ -30,7 +30,7 @@ class Day02 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] ids = input.GetLinesAsSpans().ToArray();
+        string[] ids = input.GetLines().ToArray();
         int minDist = int.MaxValue;
         string minRemainder = "";
         for (int i = 0; i < ids.Length; ++i) {

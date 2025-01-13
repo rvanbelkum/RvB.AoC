@@ -9,7 +9,7 @@ class Day17 : AoCDay {
     public override object Part1(PuzzleInput input) {
         HashSet<Point3D> activePoints = [];
         var y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var x = 0;
             foreach (var ch in line) {
                 if (ch == '#') {
@@ -56,7 +56,7 @@ class Day17 : AoCDay {
     public override object Part2(PuzzleInput input) {
         HashSet<Point4D> activePoints = [];
         var y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var x = 0;
             foreach (var ch in line) {
                 if (ch == '#') {

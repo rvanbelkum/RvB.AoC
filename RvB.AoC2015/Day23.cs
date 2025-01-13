@@ -51,7 +51,7 @@ public class Day23 : AoCDay {
         Dictionary<char, long> registers = [];
 
         List<string[]> program = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             program.Add(line.SplitSpan(' ').ToArray());
         }
         Run(program, registers);
@@ -62,7 +62,7 @@ public class Day23 : AoCDay {
         Dictionary<char, long> registers = [];
 
         List<string[]> program = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             program.Add(line.SplitSpan(' ').ToArray());
         }
         registers['a'] = 1;

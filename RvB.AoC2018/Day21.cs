@@ -96,7 +96,7 @@ class Day21 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var result = 0;
 
-        var items = input.GetLinesAsSpans().ToArray();
+        var items = input.GetLines().ToArray();
         int idxReg = idxReg = int.Parse(items[0].Split(" ")[1]);
         var comp = new Computer();
         comp.Register[0] = 0;

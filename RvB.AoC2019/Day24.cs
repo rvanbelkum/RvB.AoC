@@ -9,7 +9,7 @@ public class Day24 : AoCDay {
         HashSet<Location> bugs = [];
         {
             var y = 0;
-            foreach (var line in input.GetLinesAsSpans()) {
+            foreach (var line in input.GetLines()) {
                 var x = 0;
                 foreach (var c in line) {
                     if (c == '#') {
@@ -71,7 +71,7 @@ public class Day24 : AoCDay {
         HashSet<Location3D> bugs = [];
 
         var y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var x = 0;
             foreach (var c in line) {
                 if (c == '#') {

@@ -33,7 +33,7 @@ class Day02 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         List<Item1> pwds = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             Match m = Regex.Match(line.ToString(), @"(\d+)-(\d+) (.): (.+)");
             pwds.Add(new Item1(
                 int.Parse(m.Groups[1].Value),
@@ -53,7 +53,7 @@ class Day02 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         List<Item2> pwds = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             Match m = Regex.Match(line.ToString(), @"(\d+)-(\d+) (.): (.+)");
             pwds.Add(new Item2(
                 int.Parse(m.Groups[1].Value),

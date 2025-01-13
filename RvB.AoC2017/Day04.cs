@@ -4,7 +4,7 @@ public class Day04 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var total = 0;
         var invalid = 0;
-        foreach (var passphrase in input.GetLinesAsSpans()) {
+        foreach (var passphrase in input.GetLines()) {
             var parts = passphrase.SplitSpan(' ').ToArray();
             Array.Sort(parts);
             for (int i = 0; i < parts.Length - 1; i++) {
@@ -21,7 +21,7 @@ public class Day04 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var total = 0;
         var invalid = 0;
-        foreach (var passphrase in input.GetLinesAsSpans()) {
+        foreach (var passphrase in input.GetLines()) {
             var parts = passphrase.SplitSpan(' ').ToArray();
             List<string> sortedParts2 = [];
             foreach (var part in parts) {

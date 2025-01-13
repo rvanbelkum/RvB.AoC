@@ -8,7 +8,7 @@ public class Day01 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var f = line.First(char.IsDigit);
             var l = line.Last(char.IsDigit);
             var n = 10 * (f - '0') + l - '0';
@@ -23,7 +23,7 @@ public class Day01 : AoCDay {
 
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int fmin = int.MaxValue;
             int fmax = int.MinValue;
             int fminval = 0;

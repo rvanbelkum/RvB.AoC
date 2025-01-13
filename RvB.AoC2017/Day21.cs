@@ -3,7 +3,7 @@ namespace RvB.AoC2017;
 public class Day21 : AoCDay {
     private Grid<char> Iterate(int n, PuzzleInput input) {
         Dictionary<Grid<char>, Grid<char>> map = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (left, right) = line.SplitSpan(" => ");
             var replacement = GridFactory.CreateCharGrid(right, ["/"]);
             var source = GridFactory.CreateCharGrid(left, ["/"]);

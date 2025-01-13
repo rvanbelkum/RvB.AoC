@@ -3,7 +3,7 @@ namespace RvB.AoC2016;
 public class Day04 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var result = 0;
-        foreach (var room in input.GetLinesAsSpans()) {
+        foreach (var room in input.GetLines()) {
             var occs = new int[26];
             var enumerator = room.SplitSpan('-');
             foreach (var ss in enumerator.SkipLast(1)) {
@@ -22,7 +22,7 @@ public class Day04 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var result = 0;
-        foreach (var room in input.GetLinesAsSpans()) {
+        foreach (var room in input.GetLines()) {
             var occs = new int[26];
             var enumerator = room.SplitSpan('-');
             foreach (var ss in enumerator.SkipLast(1)) {

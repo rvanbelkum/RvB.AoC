@@ -14,7 +14,7 @@ class Day10 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var stars = new List<Star>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int x = int.Parse(line.Slice(10, 6).Trim());
             int y = int.Parse(line.Slice(18, 6).Trim());
             int vx = int.Parse(line.Slice(36, 2).Trim());
@@ -54,7 +54,7 @@ class Day10 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var stars = new List<Star>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int x = int.Parse(line.Slice(10, 6).Trim());
             int y = int.Parse(line.Slice(18, 6).Trim());
             int vx = int.Parse(line.Slice(36, 2).Trim());

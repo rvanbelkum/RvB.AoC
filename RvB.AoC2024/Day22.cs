@@ -10,7 +10,7 @@ public class Day22 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var sum = 0L;
-        foreach (var numStr in input.GetLinesAsSpans()) {
+        foreach (var numStr in input.GetLines()) {
             var secret = int.Parse(numStr);
             foreach (var i in Enumerable.Range(0, 2000)) {
                 secret = CalcNextSecret(secret);
@@ -23,7 +23,7 @@ public class Day22 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var prices = new int[0xFFFFF];
 
-        Parallel.ForEach(input.GetLinesAsSpans().ToArray(), line => {
+        Parallel.ForEach(input.GetLines().ToArray(), line => {
             var priceBySeq = new Dictionary<int, int>(2000);
             var secret = int.Parse(line);
             var prevPrice = 1;

@@ -4,7 +4,7 @@ public class Day08 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var rawCount = 0;
         var count = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             rawCount += line.Length;
             var i = 1;
             while (i < line.Length - 1) {
@@ -26,7 +26,7 @@ public class Day08 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var rawCount = 0;
         var newCount = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             rawCount += line.Length;
             var i = 1;
             newCount += 6; // opening and closing "

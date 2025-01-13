@@ -21,7 +21,7 @@ class Day24 : AoCDay {
         };
         var moveMaplookup = moveMap.GetAlternateLookup<ReadOnlySpan<char>>();
         var blacks = new HashSet<(int, int)>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (x, y) = (0, 0);
             // e, se, sw, w, nw, and ne
             int idx = 0;

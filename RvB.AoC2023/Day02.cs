@@ -11,7 +11,7 @@ public class Day02 : AoCDay {
 
         int[] maxColors = [12, 13, 14];
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var valid = true;
             var (gameIdStr, turns) = line.SplitSpan(": ");
             var gameId = int.Parse(gameIdStr.SplitSpan(" ").Last());
@@ -39,7 +39,7 @@ public class Day02 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (gamePart0, gamePart1) = line.SplitSpan(": ");
             var gameId = int.Parse(gamePart0.SplitSpan(" ").Last());
             var turns = gamePart1.SplitSpan("; ");

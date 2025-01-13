@@ -4,7 +4,7 @@ public class Day07 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Dictionary<string, HashSet<string>> supportedBy = [];
         HashSet<string> supporting = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (first, rest) = line.SplitSpan(" -> ");
             var (firstName, _) = line.SplitSpan(" ");
             var strFirstName = firstName.ToString();
@@ -47,7 +47,7 @@ public class Day07 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         Dictionary<string, (int, HashSet<string>)> supporting = [];
         HashSet<string> supported = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (firstName, weight) = line.SplitSpan(" ");
             var strFirstName = firstName.ToString();
             var iWeight = int.Parse(weight[1..^1]);

@@ -103,7 +103,7 @@ public class Day21 : AoCDay {
 
     private static long Solve(PuzzleInput input, int dirKeypads) {
         var totalComplexity = 0L;
-        foreach (var code in input.GetLinesAsSpans()) {
+        foreach (var code in input.GetLines()) {
             var buttons = EnterNumCode(code);
             Enumerable.Range(0, dirKeypads).ForEach(_ => buttons = CountDirKeyPresses(buttons));
 

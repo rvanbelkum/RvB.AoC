@@ -64,7 +64,7 @@ class Day18 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         long sum = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             sum += ParseExpr.Parse(line);
         }
         return sum;
@@ -146,7 +146,7 @@ class Day18 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         long sum = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var r = ParseAdvExpr.Parse(line);
             sum += r;
         }

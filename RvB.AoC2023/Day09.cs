@@ -23,7 +23,7 @@ public class Day09 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var vals = line.SplitSpan(" ").ToNumberArray<int>();
             result += Extrapolate(vals);
         }
@@ -55,7 +55,7 @@ public class Day09 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var vals = line.SplitSpan(" ").ToNumberArray<int>();
             result += ExtrapolateLeft(vals);
         }

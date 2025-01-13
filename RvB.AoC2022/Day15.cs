@@ -32,7 +32,7 @@ public class Day15 : AoCDay {
         long minBx = int.MaxValue;
         long maxBx = int.MinValue;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
             var (x, y) = pair1.SplitSpan(", ");
             var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
@@ -106,7 +106,7 @@ public class Day15 : AoCDay {
     public override object Part2(PuzzleInput input) {
         List<Sensor> sensors = [];
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
             var (x, y) = pair1.SplitSpan(", ");
             var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };

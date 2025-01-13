@@ -3,8 +3,8 @@
 namespace RvB.AoC.Shared;
 
 public static class MathEx {
-    public static T Min<T>(params T[] values) where T : INumber<T> {
-        if (values == null || values.Length == 0)
+    public static T Min<T>(ReadOnlySpan<T> values) where T : INumber<T> {
+        if (values.Length == 0)
             throw new ArgumentNullException(nameof(values));
         var min = values[0];
         for (var i = 1; i < values.Length; i++) {
@@ -13,8 +13,8 @@ public static class MathEx {
         return min;
     }
 
-    public static T Max<T>(params T[] values) where T : INumber<T> {
-        if (values == null || values.Length == 0)
+    public static T Max<T>(ReadOnlySpan<T> values) where T : INumber<T> {
+        if (values.Length == 0)
             throw new ArgumentNullException(nameof(values));
         var max = values[0];
         for (var i = 1; i < values.Length; i++) {
@@ -114,7 +114,7 @@ public static class MathEx {
     }
 
     public static T InverseModulo<T>(T a, T m) where T : INumber<T> {
-        T m0 = m, q;
+        T m0 = m;
         T x0 = T.Zero, x1 = T.One;
 
         if (m == T.One)
@@ -123,7 +123,7 @@ public static class MathEx {
         // Apply extended Euclid's Algorithm
         while (a > T.One) {
             // q is quotient
-            q = a / m;
+            var q = a / m;
             (a, m) = (m, a % m);
             (x0, x1) = (x1 - q * x0, x0);
         }

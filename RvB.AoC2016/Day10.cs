@@ -17,7 +17,7 @@ public class Day10 : AoCDay {
         Dictionary<string, Bot> bots = [];
         Dictionary<string, List<int>> botValues = [];
 
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var enumerator = instruction.SplitSpan(' ');
             _ = enumerator.TryTake(out var command);
             if (command.SequenceEqual("bot")) {
@@ -64,7 +64,7 @@ public class Day10 : AoCDay {
         Dictionary<string, Bot> bots = [];
         Dictionary<string, List<int>> botValues = [];
 
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var enumerator = instruction.SplitSpan(' ');
             _ = enumerator.TryTake(out var command);
             if (command.SequenceEqual("bot")) {

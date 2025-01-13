@@ -4,7 +4,7 @@ public class Day04 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var card in input.GetLinesAsSpans()) {
+        foreach (var card in input.GetLines()) {
             var (_, ranges) = card.SplitSpan(": ");
             var (numberRange0, numberRange1) = ranges.SplitSpan(" | ");
 
@@ -32,7 +32,7 @@ public class Day04 : AoCDay {
 
         var copies = new Dictionary<int, int>();
         var cardNr = 1;
-        foreach (var card in input.GetLinesAsSpans()) {
+        foreach (var card in input.GetLines()) {
             result += 1;
             if (copies.TryGetValue(cardNr, out var copyCount)) {
                 result += copyCount;

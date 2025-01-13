@@ -23,7 +23,7 @@ public class Day12 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         List<(Position P, Velocity V)> moons = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (x, y, z) = line[1..^1].SplitSpan(", ");
             moons.Add(((int.Parse(x.Slice(2)), int.Parse(y.Slice(2)), int.Parse(z.Slice(2))), (0, 0, 0)));
         }
@@ -36,7 +36,7 @@ public class Day12 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         List<(Position P, Velocity V)> moons = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (x, y, z) = line[1..^1].SplitSpan(", ");
             moons.Add(((int.Parse(x.Slice(2)), int.Parse(y.Slice(2)), int.Parse(z.Slice(2))), (0, 0, 0)));
         }

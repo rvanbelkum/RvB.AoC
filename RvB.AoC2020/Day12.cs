@@ -5,7 +5,7 @@ class Day12 : AoCDay {
         int x = 0, y = 0;
         (int, int)[] dirs = new (int, int)[] { (1,0),(0,-1),(-1,0),(0,1) }; // Pairs of (x,y)
         int currDirIdx = 0;
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             //Console.Write($"({x},{y}) => {instruction} => ");
             char instr = instruction[0];
             int value = int.Parse(instruction.Slice(1));
@@ -45,7 +45,7 @@ class Day12 : AoCDay {
     public override object Part2(PuzzleInput input) {
         int x = 0, y = 0;
         (int, int) waypoint = (10, -1);
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             //Console.Write($"({x},{y}), W({waypoint.Item1},{waypoint.Item2}) => {instruction} => ");
             char instr = instruction[0];
             int value = int.Parse(instruction.Slice(1));

@@ -16,7 +16,7 @@ public class Day20 : AoCDay {
             var maxX = int.MinValue;
             var maxY = int.MinValue;
             Dictionary<Tile, char> portalLabels = [];
-            foreach (var line in input.GetLinesAsSpans()) {
+            foreach (var line in input.GetLines()) {
                 int x = 0;
                 foreach (var c in line) {
                     if (c == '.') {

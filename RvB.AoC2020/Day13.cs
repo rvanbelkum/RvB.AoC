@@ -2,7 +2,7 @@ namespace RvB.AoC2020;
 
 class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var (time, bussesline) = input.GetLinesAsSpans();
+        var (time, bussesline) = input.GetLines();
         var targetTime = int.Parse(time);
         var busses = bussesline.SplitAnySpan([",", "x"], SpanSplitOptions.RemoveEmptyEntries).ToNumberList<int>();
 
@@ -48,7 +48,7 @@ class Day13 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var (_, bussesline) = input.GetLinesAsSpans();
+        var (_, bussesline) = input.GetLines();
         List<(long, long)> busRem = [];
         int i = 0;
         foreach (var busItem in bussesline.SplitSpan(',')) {

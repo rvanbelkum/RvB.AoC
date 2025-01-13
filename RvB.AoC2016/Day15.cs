@@ -6,7 +6,7 @@ public class Day15 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<(int, int)> pairs = [];
         int d = 1;
-        foreach (var discDef in input.GetLinesAsSpans()) {
+        foreach (var discDef in input.GetLines()) {
             var parts = discDef.SplitSpan(' ');
             var count = int.Parse(parts.Skip(3).First());
             var start = int.Parse(parts.Last()[..^1]);
@@ -24,7 +24,7 @@ public class Day15 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         List<(int, int)> pairs = [];
         int d = 1;
-        foreach (var discDef in input.GetLinesAsSpans()) {
+        foreach (var discDef in input.GetLines()) {
             var parts = discDef.SplitSpan(' ');
             var count = int.Parse(parts.Skip(3).First());
             var start = int.Parse(parts.Last()[..^1]);

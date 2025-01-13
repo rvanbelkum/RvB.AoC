@@ -14,7 +14,7 @@ class Day07 : AoCDay {
     public override object Part1(PuzzleInput input) {
         Dictionary<string, Bag> bags = new Dictionary<string, Bag>();
         Regex re = new Regex(@"(\d+) (\w+ \w+) bags{0,1}");
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             MatchCollection mc = re.Matches(line.ToString());
             var (name1, name2) = line.SplitSpan(' ');
             string bagName = $"{name1} {name2}";
@@ -57,7 +57,7 @@ class Day07 : AoCDay {
     public override object Part2(PuzzleInput input) {
         Dictionary<string, Bag> bags = new Dictionary<string, Bag>();
         Regex re = new Regex(@"(\d+) (\w+ \w+) bags{0,1}");
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             MatchCollection mc = re.Matches(line.ToString());
             var (name1, name2) = line.SplitSpan(' ');
             string bagName = $"{name1} {name2}";

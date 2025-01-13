@@ -3,7 +3,7 @@
 class Day03 : AoCDay {
     public override object Part1(PuzzleInput input) {
         List<List<bool>> map = new List<List<bool>>();
-        foreach (var line in input.GetLinesAsSpans()){
+        foreach (var line in input.GetLines()){
             List<bool> row = new List<bool>();
             map.Add(row);
             foreach (var c in line) {
@@ -25,7 +25,7 @@ class Day03 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         List<List<bool>> map = new List<List<bool>>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             List<bool> row = new List<bool>();
             map.Add(row);
             foreach (var c in line) {

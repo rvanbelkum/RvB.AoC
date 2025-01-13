@@ -5,7 +5,7 @@ namespace RvB.AoC2016;
 public class Day08 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var display = new Grid<bool>(50, 6);
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var split = instruction.SplitSpan(' ');
             _ = split.TryTake(out var op);
             if (op.SequenceEqual("rect")) {
@@ -39,7 +39,7 @@ public class Day08 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var display = new Grid<bool>(50, 6);
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var split = instruction.SplitSpan(' ');
             _ = split.TryTake(out var op);
             if (op.SequenceEqual("rect")) {

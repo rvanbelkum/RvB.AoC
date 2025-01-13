@@ -4,7 +4,7 @@ class Day21 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (part1,part2) = line.SplitSpan(" (contains ");
             var ingredients = part1.SplitSpan(' ').ToList();
             foods.Add(ingredients);
@@ -44,7 +44,7 @@ class Day21 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (part1, part2) = line.SplitSpan(" (contains ");
             var ingredients = part1.SplitSpan(' ').ToList();
             foods.Add(ingredients);

@@ -3,7 +3,7 @@ namespace RvB.AoC2016;
 public class Day07 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var count = 0;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             bool supportsTLS = false;
             var address = item;
             while (address.Length > 0) {
@@ -39,7 +39,7 @@ public class Day07 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var count = 0;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var address = item;
             List<string> supernets = [];
             List<string> hypernets = [];

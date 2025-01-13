@@ -28,7 +28,7 @@ public class Day21 : AoCDay {
         (80, 0, 3),
         ];
 
-    bool Player0Wins(Player[] players) {
+    static bool Player0Wins(Player[] players) {
         var playerId = 0;
         while (true) {
             var opponent = 1 - playerId;
@@ -42,25 +42,25 @@ public class Day21 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (h, d, a) = input.GetLinesAsSpans();
+        var (h, d, a) = input.GetLines();
         h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
         d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
         a.SplitSpan(": ").Skip(1).TryTake(out int boosArmor);
 
         var minCost = int.MaxValue;
-        foreach (var weapon in _weapons) {
-            foreach (var armor in _armors) {
-                var cost = weapon.Cost + armor.Cost;
-                if (cost < minCost && Win(weapon.Damage + armor.Damage, weapon.Armor + armor.Armor)) {
+        foreach (var (weaponCost, weaponDamage, weaponArmor) in _weapons) {
+            foreach (var (armorCost, armorDamage, armorArmor) in _armors) {
+                var cost = weaponCost + armorCost;
+                if (cost < minCost && Win(weaponDamage + armorDamage, weaponArmor + armorArmor)) {
                     minCost = cost;
                 }
-                foreach (var ring in _rings) {
-                    if (cost + ring.Cost < minCost && Win(weapon.Damage + armor.Damage + ring.Damage, weapon.Armor + armor.Armor + ring.Armor)) {
-                        minCost = cost + ring.Cost;
+                foreach (var (ringCost, ringDamage, ringArmor) in _rings) {
+                    if (cost + ringCost < minCost && Win(weaponDamage + armorDamage + ringDamage, weaponArmor + armorArmor + ringArmor)) {
+                        minCost = cost + ringCost;
                     }
                 }
                 foreach (var rings in SetsV2.SubsetsOrderInsensitive(_rings, 2)) {
-                    if (cost + rings[0].Cost + rings[1].Cost < minCost && Win(weapon.Damage + armor.Damage + rings[0].Damage + rings[1].Damage, weapon.Armor + armor.Armor + rings[0].Armor + rings[1].Armor)) {
+                    if (cost + rings[0].Cost + rings[1].Cost < minCost && Win(weaponDamage + armorDamage + rings[0].Damage + rings[1].Damage, weaponArmor + armorArmor + rings[0].Armor + rings[1].Armor)) {
                         minCost = cost + rings[0].Cost + rings[1].Cost;
                     }
                 }
@@ -78,25 +78,25 @@ public class Day21 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (h, d, a) = input.GetLinesAsSpans();
+        var (h, d, a) = input.GetLines();
         h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
         d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
         a.SplitSpan(": ").Skip(1).TryTake(out int boosArmor);
 
         var maxCost = int.MinValue;
-        foreach (var weapon in _weapons) {
-            foreach (var armor in _armors) {
-                var cost = weapon.Cost + armor.Cost;
-                if (cost > maxCost && Lose(weapon.Damage + armor.Damage, weapon.Armor + armor.Armor)) {
+        foreach (var (weaponCost, weaponDamage, weaponArmor) in _weapons) {
+            foreach (var (armorCost, armorDamage, armorArmor) in _armors) {
+                var cost = weaponCost + armorCost;
+                if (cost > maxCost && Lose(weaponDamage + armorDamage, weaponArmor + armorArmor)) {
                     maxCost = cost;
                 }
-                foreach (var ring in _rings) {
-                    if (cost + ring.Cost > maxCost && Lose(weapon.Damage + armor.Damage + ring.Damage, weapon.Armor + armor.Armor + ring.Armor)) {
-                        maxCost = cost + ring.Cost;
+                foreach (var (ringCost, ringDamage, ringArmor) in _rings) {
+                    if (cost + ringCost > maxCost && Lose(weaponDamage + armorDamage + ringDamage, weaponArmor + armorArmor + ringArmor)) {
+                        maxCost = cost + ringCost;
                     }
                 }
                 foreach (var rings in SetsV2.SubsetsOrderInsensitive(_rings, 2)) {
-                    if (cost + rings[0].Cost + rings[1].Cost > maxCost && Lose(weapon.Damage + armor.Damage + rings[0].Damage + rings[1].Damage, weapon.Armor + armor.Armor + rings[0].Armor + rings[1].Armor)) {
+                    if (cost + rings[0].Cost + rings[1].Cost > maxCost && Lose(weaponDamage + armorDamage + rings[0].Damage + rings[1].Damage, weaponArmor + armorArmor + rings[0].Armor + rings[1].Armor)) {
                         maxCost = cost + rings[0].Cost + rings[1].Cost;
                     }
                 }

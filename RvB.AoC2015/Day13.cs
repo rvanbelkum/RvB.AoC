@@ -4,7 +4,7 @@ public class Day13 : AoCDay {
     private static int MaximizeHappiness(PuzzleInput input, int personCount) {
         Dictionary<string, int> personId = [];
         var happinessMap = new int[personCount, personCount];
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var split = item.SplitSpan(' ');
             var (p1, _, lossGain, amount) = split;
             var p2 = split.Last()[..^1];

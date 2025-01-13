@@ -11,7 +11,7 @@ public class Day18 : AoCDay {
         List<(int X, int Y)> points = [];
         points.Add(pos);
 
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var (part0, part1, part2) = instruction.SplitSpan(" ");
             (int Dx, int Dy) direction = part0[0] switch {
                 'U' => (0, -1),
@@ -48,7 +48,7 @@ public class Day18 : AoCDay {
         List<(int X, int Y)> points = [];
         points.Add(pos);
 
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var (part0, part1, part2) = instruction.SplitSpan(" ");
             (int Dx, int Dy) direction = part2[^2] switch {
                 '3' => (0, -1),

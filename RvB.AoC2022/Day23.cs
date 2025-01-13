@@ -69,7 +69,7 @@ public class Day23 : AoCDay {
         var elveDict = new Dictionary<Position, Elve>();
 
         int row = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var col = 0;
             foreach (var c in line){
                 if (c == '#') {
@@ -168,7 +168,7 @@ public class Day23 : AoCDay {
         var elveDict = new Dictionary<(int, int), Elve2>();
 
         int row = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var col = 0;
             foreach (var c in line) {
                 if (c == '#') {

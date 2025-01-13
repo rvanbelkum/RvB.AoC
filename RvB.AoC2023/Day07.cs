@@ -58,7 +58,7 @@ public class Day07 : AoCDay {
         long result = 0;
 
         List<Hand> hands = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (hand, bidstr) = line.SplitSpan(" ");
             var bid = int.Parse(bidstr);
             hands.Add(new(hand.ToArray(), bid));
@@ -139,7 +139,7 @@ public class Day07 : AoCDay {
         long result = 0;
 
         List<JHand> hands = new();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (hand, bidstr) = line.SplitSpan(" ");
             var bid = int.Parse(bidstr);
             hands.Add(new(hand.ToArray(), bid));

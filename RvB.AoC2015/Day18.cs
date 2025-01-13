@@ -6,14 +6,12 @@ public class Day18 : AoCDay {
 
         var tmpGrid = new Grid<bool>(grid.Width, grid.Height);
         for (var step = 0; step < 100; step += 1) {
-            for (var y = 0; y < grid.Height; y += 1) {
-                for (var x = 0; x < grid.Width; x += 1) {
-                    var neighborsOn = grid.GetAllNeighbors((x, y), NeighborBehavior.Bounded).Count(p => grid[p]);
-                    if (grid[x, y]) {
-                        tmpGrid[x, y] = neighborsOn == 2 || neighborsOn == 3;
-                    } else {
-                        tmpGrid[x, y] = neighborsOn == 3;
-                    }
+            foreach (var (value, pos) in grid) {
+                var neighborsOn = grid.CountAllNeighbors(pos, v => v);
+                if (value) {
+                    tmpGrid[pos] = neighborsOn == 2 || neighborsOn == 3;
+                } else {
+                    tmpGrid[pos] = neighborsOn == 3;
                 }
             }
             (grid, tmpGrid) = (tmpGrid, grid);
@@ -28,18 +26,16 @@ public class Day18 : AoCDay {
 
         var tmpGrid = new Grid<bool>(grid.Width, grid.Height);
         for (var step = 0; step < 100; step += 1) {
-            for (var y = 0; y < grid.Height; y += 1) {
-                for (var x = 0; x < grid.Width; x += 1) {
-                    if ((x == 0 || x == grid.Width - 1) && (y == 0 || y == grid.Height - 1)) {
-                        tmpGrid[x, y] = true;
-                        continue;
-                    }
-                    var neighborsOn = grid.GetAllNeighbors((x, y), NeighborBehavior.Bounded).Count(p => grid[p]);
-                    if (grid[x, y]) {
-                        tmpGrid[x, y] = neighborsOn == 2 || neighborsOn == 3;
-                    } else {
-                        tmpGrid[x, y] = neighborsOn == 3;
-                    }
+            foreach (var (value, pos) in grid) {
+                if ((pos.Col == 0 || pos.Col == grid.Width - 1) && (pos.Row == 0 || pos.Row == grid.Height - 1)) {
+                    tmpGrid[pos] = true;
+                    continue;
+                }
+                var neighborsOn = grid.CountAllNeighbors(pos, v => v);
+                if (value) {
+                    tmpGrid[pos] = neighborsOn == 2 || neighborsOn == 3;
+                } else {
+                    tmpGrid[pos] = neighborsOn == 3;
                 }
             }
             (grid, tmpGrid) = (tmpGrid, grid);

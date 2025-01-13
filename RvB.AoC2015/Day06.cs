@@ -3,7 +3,7 @@ namespace RvB.AoC2015;
 public class Day06 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var lights = new bool[1000 * 1000];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var e = line.SplitSpan(' ');
             e.TryTake(out var action);
             if (action.SequenceEqual("toggle")) {
@@ -33,7 +33,7 @@ public class Day06 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var lights = new int[1000 * 1000];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var e = line.SplitSpan(' ');
             e.TryTake(out var action);
             if (action.SequenceEqual("toggle")) {

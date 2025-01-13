@@ -4,7 +4,7 @@ public class Day08 : AoCDay {
     private Dictionary<string, int> ParseProgram(PuzzleInput input, out int maxValue) {
         Dictionary<string, int> registers = [];
         maxValue = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (action, condition) = line.SplitSpan(" if ");
             var (register, operation, adjustValue) = action.SplitSpan(" ");
             var (condRegister, binaryOperator, compareValue) = condition.SplitSpan(" ");

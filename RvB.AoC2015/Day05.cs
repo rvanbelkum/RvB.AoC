@@ -6,7 +6,7 @@ public class Day05 : AoCDay {
         // at least 1 letter repeated twice
         // does not contain ab, cd, pq, or xy
         var result = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var vowelCount = 0;
             bool repeat = false;
             bool hasIllegal = false;
@@ -36,7 +36,7 @@ public class Day05 : AoCDay {
 
         var buf = (new char[2]).AsSpan();
         var result = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             bool hasPair = false;
             bool hasRepeat = false;
             for (int i = 1; i < line.Length; i++) {

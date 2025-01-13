@@ -4,7 +4,7 @@ public class Day08 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = input.GetLinesAsSpans().Select(l => l.Select(c => c - '0').ToArray()).ToArray();
+        var grid = input.GetLines().Select(l => l.Select(c => c - '0').ToArray()).ToArray();
 
         HashSet<(int, int)> visibles = new();
         for (int col = 0; col < grid[0].Length; col++) {
@@ -46,7 +46,7 @@ public class Day08 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var grid = input.GetLinesAsSpans().Select(l => l.Select(c => c - '0').ToArray()).ToArray();
+        var grid = input.GetLines().Select(l => l.Select(c => c - '0').ToArray()).ToArray();
 
         var directions = new (int, int)[] { (-1, 0), (1, 0), (0, -1), (0, 1) };
         for (int row = 1; row < grid.Length - 1; row++) {

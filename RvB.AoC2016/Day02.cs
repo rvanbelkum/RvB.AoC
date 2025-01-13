@@ -17,7 +17,7 @@ public class Day02 : AoCDay {
         };
         Pos position = (1, 1);
         var result = string.Empty;
-        foreach (var code in input.GetLinesAsSpans()) {
+        foreach (var code in input.GetLines()) {
             foreach (var dir in code) {
                 Pos newPosition = dir switch {
                     'D' => (position.X, position.Y + 1),
@@ -53,7 +53,7 @@ public class Day02 : AoCDay {
         };
         Pos position = (-2, 0);
         var result = string.Empty;
-        foreach (var code in input.GetLinesAsSpans()) {
+        foreach (var code in input.GetLines()) {
             foreach (var dir in code) {
                 Pos newPosition = dir switch {
                     'D' => (position.X, position.Y + 1),

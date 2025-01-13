@@ -3,7 +3,7 @@ namespace RvB.AoC2016;
 public class Day03 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var valid = 0;
-        foreach (var spec in input.GetLinesAsSpans()) {
+        foreach (var spec in input.GetLines()) {
             spec.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).TryTake<int>(out var l1, out var l2, out var l3);
             if (l1 + l2 > l3 && l1 + l3 > l2 && l2 + l3 > l1) {
                 valid += 1;
@@ -16,7 +16,7 @@ public class Day03 : AoCDay {
         var valid = 0;
         var buffer = new int[3, 3];
         int i = 0;
-        foreach (var spec in input.GetLinesAsSpans()) {
+        foreach (var spec in input.GetLines()) {
             spec.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).TryTake<int>(out var l1, out var l2, out var l3);
             buffer[i, 0] = l1;
             buffer[i, 1] = l2;

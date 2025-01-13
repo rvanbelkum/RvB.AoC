@@ -8,7 +8,7 @@ public class Day14 : AoCDay {
         var positions = new List<(int X, int Y)>();
         var speeds = new List<(int X, int Y)>();
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pos, speed) = line.SplitSpan(' ');
             _ = pos[2..].SplitSpan(',').TryTake(out int px, out int py);
             _ = speed[2..].SplitSpan(',').TryTake(out int vx, out int vy);
@@ -49,7 +49,7 @@ public class Day14 : AoCDay {
         var positions = new List<(int X, int Y)>();
         var speeds = new List<(int X, int Y)>();
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pos, speed) = line.SplitSpan(' ');
             _ = pos[2..].SplitSpan(',').TryTake(out int px, out int py);
             _ = speed[2..].SplitSpan(',').TryTake(out int vx, out int vy);

@@ -47,7 +47,7 @@ class Day06 : AoCDay {
         var points = new List<Point>();
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
-        foreach (var coord in input.GetLinesAsSpans()) {
+        foreach (var coord in input.GetLines()) {
             var (xPart, yPart) = coord.SplitSpan(", ");
             int x = int.Parse(xPart);
             int y = int.Parse(yPart);
@@ -107,7 +107,7 @@ class Day06 : AoCDay {
         var points = new List<Point>();
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
-        foreach (var coord in input.GetLinesAsSpans()) {
+        foreach (var coord in input.GetLines()) {
             var (xPart, yPart) = coord.SplitSpan(", ");
             int x = int.Parse(xPart);
             int y = int.Parse(yPart);

@@ -5,7 +5,7 @@ public class Day14 : AoCDay {
         var duration = 2503;
 
         var maxDistance = int.MinValue;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var split = item.SplitSpan(' ').Skip(3);
             split.TryTake(out int speed);
             split = split.Skip(2);
@@ -29,7 +29,7 @@ public class Day14 : AoCDay {
         var duration = 2503;
 
         List<(int, int, int)> reindeers = [];
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var split = item.SplitSpan(' ').Skip(3);
             split.TryTake(out int speed);
             split = split.Skip(2);

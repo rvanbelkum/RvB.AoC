@@ -5,7 +5,7 @@ public class Day15 : AoCDay {
 
     private static List<int[]> GetIngredientes(PuzzleInput input) {
         List<int[]> ingredients = [];
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var split = item.SplitSpan(", ");
             split.First().SplitSpan(' ').Skip(2).TryTake(out int capacity);
             split = split.Skip(1);

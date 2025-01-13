@@ -5,7 +5,7 @@ public class Day25 : AoCDay {
         long result = 0;
 
         var graph = new Graph<string>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (c1, part1) = line.SplitSpan(": ");
             foreach (var other in part1.SplitSpan(" ")) {
                 graph.AddEdge(c1.ToString(), other.ToString());

@@ -3,7 +3,7 @@ namespace RvB.AoC2020;
 class Day05 : AoCDay {
     public override object Part1(PuzzleInput input) {
         int maxId = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int minRow = 0;
             int maxRow = 127;
             for (var i=0; i < 7; ++i) {
@@ -30,7 +30,7 @@ class Day05 : AoCDay {
     public override object Part2(PuzzleInput input) {
         int maxId = 0;
         List<int> Ids = new List<int>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int minRow = 0;
             int maxRow = 127;
             for (var i = 0; i < 7; ++i) {

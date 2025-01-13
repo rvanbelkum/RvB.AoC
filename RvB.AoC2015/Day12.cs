@@ -107,13 +107,13 @@ public class Day12 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         _ignoreValue = string.Empty;
-        Parse(input.AsSpan(), out var sum);
+        Parse(input, out var sum);
         return sum;
     }
 
     public override object? Part2(PuzzleInput input) {
         _ignoreValue = "red";
-        Parse(input.AsSpan(), out var sum);
+        Parse(input, out var sum);
         return sum;
     }
 }

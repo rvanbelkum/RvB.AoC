@@ -3,14 +3,18 @@ using System.Text.RegularExpressions;
 namespace RvB.AoC2015;
 
 public class Day19 : AoCDay {
-    private static string Reverse(string str) {
-        return new string(str.Reverse().ToArray());
+    private static string Reverse(ReadOnlySpan<char> span) {
+        return string.Create(span.Length, span, (buffer, self) => {
+            var d = buffer.Length - 1;
+            for (int i = 0; i < self.Length; i++) {
+                buffer[d--] = self[i];
+            }
+        });
     }
 
     public override object? Part1(PuzzleInput input) {
         var (rules, m) = input.AsSections();
         var mol = m.AsSpan();
-        var molecule = mol.ToString();
 
         HashSet<string> mutations = [];
         foreach (var rule in rules.GetLines()) {
@@ -22,7 +26,7 @@ public class Day19 : AoCDay {
                     break;
                 }
                 i += j;
-                var mutation = molecule[..i] + r.ToString() + molecule[(i + l.Length)..];
+                var mutation = $"{mol[..i]}{r}{mol[(i + l.Length)..]}";
                 mutations.Add(mutation);
                 i += 1;
             }
@@ -33,12 +37,12 @@ public class Day19 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var (rules, m) = input.AsSections();
         var mol = m.AsSpan();
-        var molecule = Reverse(mol.ToString());
+        var molecule = Reverse(mol);
 
         Dictionary<string, string> reps = [];
         foreach (var rule in rules.GetLines()) {
             var (l, r) = rule.SplitSpan(" => ");
-            reps.Add(Reverse(r.ToString()), Reverse(l.ToString()));
+            reps.Add(Reverse(r), Reverse(l));
         }
 
         int count = 0;

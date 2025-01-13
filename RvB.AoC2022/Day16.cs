@@ -69,7 +69,7 @@ public class Day16 : AoCDay {
         long result = 0;
 
         Dictionary<string, Valve> valves = new();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var match = s_regex.Match(line.ToString());
             var name = match.Groups[1].Value;
             var rate = int.Parse(match.Groups[2].Value);
@@ -175,7 +175,7 @@ public class Day16 : AoCDay {
         long result = 0;
 
         Dictionary<string, Valve> valves = new();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var match = s_regex.Match(line.ToString());
             var valve = GetOrAddValve(valves, match.Groups[1].Value, int.Parse(match.Groups[2].Value));
             valve.Next.Add(GetOrAddValve(valves, match.Groups[3].Value));

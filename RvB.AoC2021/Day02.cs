@@ -3,7 +3,7 @@ namespace RvB.AoC2021;
 public class Day02 : AoCDay {
     public override object Part1(PuzzleInput input) {
         int h = 0, d = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.Length == 0)
                 continue;
             var (dir, len) = line.SplitSpan(' ');
@@ -24,7 +24,7 @@ public class Day02 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         int h = 0, a = 0, d = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.Length == 0)
                 continue;
             var (dir, len) = line.SplitSpan(' ');

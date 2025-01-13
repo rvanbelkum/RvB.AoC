@@ -3,7 +3,7 @@ namespace RvB.AoC2020;
 class Day10 : AoCDay {
     public override object Part1(PuzzleInput input) {
         List<int> jolts = new List<int>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             jolts.Add(int.Parse(line));
         }
         jolts.Sort();
@@ -43,7 +43,7 @@ class Day10 : AoCDay {
     public override object Part2(PuzzleInput input) {
         List<int> jolts = new List<int>();
         jolts.Add(0);
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             jolts.Add(int.Parse(line));
         }
         jolts.Sort();

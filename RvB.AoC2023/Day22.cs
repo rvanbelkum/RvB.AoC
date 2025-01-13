@@ -56,7 +56,7 @@ public class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans();
+        var lines = input.GetLines();
         var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {
@@ -126,7 +126,7 @@ public class Day22 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans();
+        var lines = input.GetLines();
         var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {

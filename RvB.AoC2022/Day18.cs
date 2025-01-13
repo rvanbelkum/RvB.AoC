@@ -17,7 +17,7 @@ static class Point3DExtensions {
 public class Day18 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var points = new List<Point3D<int>>();
-        foreach (var point in input.GetLinesAsSpans()) {
+        foreach (var point in input.GetLines()) {
             _ = point.SplitSpan(',').TryTake(out int x, out int y, out int z);
             points.Add(new(x, y, z));
         }
@@ -36,7 +36,7 @@ public class Day18 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var points = new List<Point3D<int>>();
-        foreach (var point in input.GetLinesAsSpans()) {
+        foreach (var point in input.GetLines()) {
             _ = point.SplitSpan(',').TryTake(out int x, out int y, out int z);
             points.Add(new(x, y, z));
         }

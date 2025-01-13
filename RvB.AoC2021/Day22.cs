@@ -13,7 +13,7 @@ public class Day22 : AoCDay {
 
     private static List<Cube> ReadCubes(PuzzleInput input) {
         List<Cube> cubes = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (onOff, rest) = line.SplitSpan(" ");
             var (xPart, yPart, zPart) = rest.SplitSpan(",");
             var (x1, x2) = xPart.Slice(2).SplitSpan("..");

@@ -3,7 +3,7 @@ namespace RvB.AoC2017;
 public class Day02 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var checksum = 0;
-        foreach (var row in input.GetLinesAsSpans()) {
+        foreach (var row in input.GetLines()) {
             var min = int.MaxValue;
             var max = int.MinValue;
             foreach (var cell in row.SplitSpan("\t")) {
@@ -18,7 +18,7 @@ public class Day02 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var checksum = 0;
-        foreach (var row in input.GetLinesAsSpans()) {
+        foreach (var row in input.GetLines()) {
             var cells = row.SplitSpan("\t").ToNumberArray<int>();
             for (var c1 = 0; c1 < cells.Length; c1++) {
                 var d = GetDivisor(c1);

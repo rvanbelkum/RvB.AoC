@@ -45,7 +45,7 @@ public class Day25 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             result += FromSnafu(line);
         }
         return ToSnafu(result);

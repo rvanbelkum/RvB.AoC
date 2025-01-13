@@ -184,7 +184,7 @@ public class Day23 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var (_, roomLine1, roomLine2) = input.GetLinesAsSpans().Skip(1).SkipLast(1);
+        var (_, roomLine1, roomLine2) = input.GetLines().Skip(1).SkipLast(1);
 
         var rooms = new Room[] {
             new(AmphipodType.A, 2),
@@ -214,7 +214,7 @@ public class Day23 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var (_, roomLine1, roomLine2) = input.GetLinesAsSpans().Skip(1).SkipLast(1);
+        var (_, roomLine1, roomLine2) = input.GetLines().Skip(1).SkipLast(1);
 
         var rooms = new Room[] {
             new(AmphipodType.A, 2, 4),

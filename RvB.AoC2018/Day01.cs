@@ -3,7 +3,7 @@
 class Day01 : AoCDay  {
     public override object Part1(PuzzleInput input) {
         int freq = 0;
-        foreach (var freqChange in input.GetLinesAsSpans()) {
+        foreach (var freqChange in input.GetLines()) {
             freq += int.Parse(freqChange);
         }
         return freq;
@@ -14,7 +14,7 @@ class Day01 : AoCDay  {
         Dictionary<int, int> seen = new Dictionary<int, int> {
             { freq, 1 }
         };
-        var changes = input.GetLinesAsSpans().ToNumberArray<int>();
+        var changes = input.GetLines().ToNumberArray<int>();
         bool foundDup = false;
         do {
             foreach (var freqChange in changes) {

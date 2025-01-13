@@ -4,7 +4,7 @@ class Day06 : AoCDay {
     public override object Part1(PuzzleInput input) {
         Dictionary<char, int> answers = new Dictionary<char, int>();
         int sum = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.Length == 0) {
                 sum += answers.Count;
                 answers.Clear();
@@ -26,7 +26,7 @@ class Day06 : AoCDay {
         Dictionary<char, int> answers = new Dictionary<char, int>();
         int sum = 0;
         int groupSize = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line.Length == 0) {
                 sum += answers.Count(v => v.Value == groupSize);
                 answers.Clear();

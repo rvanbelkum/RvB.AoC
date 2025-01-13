@@ -4,7 +4,7 @@ public class Day09 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans().ToArray();
+        var lines = input.GetLines().ToArray();
         for (var l = 0; l < lines.Length; l++) {
             for (var p = 0; p < lines[l].Length; ++p) {
                 if (p > 0 && lines[l][p - 1] <= lines[l][p])
@@ -46,7 +46,7 @@ public class Day09 : AoCDay {
     }
     public override object Part2(PuzzleInput input) {
         var lowPoints = new List<(int, int)>();
-        var lines = input.GetLinesAsSpans().ToArray();
+        var lines = input.GetLines().ToArray();
         for (var l = 0; l < lines.Length; l++) {
             for (var p = 0; p < lines[l].Length; ++p) {
                 if (p > 0 && lines[l][p - 1] <= lines[l][p])

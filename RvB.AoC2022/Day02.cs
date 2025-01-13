@@ -39,7 +39,7 @@ public class Day02 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var s in input.GetLinesAsSpans()) {
+        foreach (var s in input.GetLines()) {
             var m1 = (RPS)(1 + s[0] - 'A');
             var m2 = (RPS)(1 + s[2] - 'X');
 
@@ -51,7 +51,7 @@ public class Day02 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var s in input.GetLinesAsSpans()) {
+        foreach (var s in input.GetLines()) {
             var m1 = (RPS)(1 + s[0] - 'A');
             var r = (GameResult)(1 + s[2] - 'X');
             var m2 = s_strategy[(m1, r)];

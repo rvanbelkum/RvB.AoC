@@ -8,7 +8,7 @@ class Day03 : AoCDay {
         var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
         var intersections = new Dictionary<string, int>();
         var claims = new Dictionary<int, Rectangle>();
-        foreach (var claimString in input.GetLinesAsSpans()) {
+        foreach (var claimString in input.GetLines()) {
             var match = re.Match(claimString.ToString());
             int claimId = int.Parse(match.Groups[1].Value);
             var rect = new Rectangle(
@@ -37,7 +37,7 @@ class Day03 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var re = new Regex(@"^#(\d+) @ (\d+),(\d+): (\d+)x(\d+)$");
         var claims = new Dictionary<int, Rectangle>();
-        foreach (var claimString in input.GetLinesAsSpans()) {
+        foreach (var claimString in input.GetLines()) {
             var match = re.Match(claimString.ToString());
             int claimId = int.Parse(match.Groups[1].Value);
             var rect = new Rectangle(

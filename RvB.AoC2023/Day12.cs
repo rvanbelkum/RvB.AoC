@@ -56,7 +56,7 @@ public class Day12 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pattern, arr) = line.SplitSpan(" ");
             var arrangement = arr.SplitSpan(",").ToNumberArray<int>();
 
@@ -70,7 +70,7 @@ public class Day12 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (pattern1, arr) = line.SplitSpan(" ");
             var arrangement1 = arr.SplitSpan(",").ToNumberArray<int>();
 

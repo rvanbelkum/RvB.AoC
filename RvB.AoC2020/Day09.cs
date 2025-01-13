@@ -5,7 +5,7 @@ class Day09 : AoCDay {
         const int preamble = 25;
 
         List<long> numbers = [];
-        foreach (var number in input.GetLinesAsSpans()) {
+        foreach (var number in input.GetLines()) {
             numbers.Add(long.Parse(number));
         }
         long result = 0;
@@ -34,7 +34,7 @@ class Day09 : AoCDay {
         long invalidNr = 2089807806; // From Part 1
 
         List<long> numbers = [];
-        foreach (var number in input.GetLinesAsSpans()) {
+        foreach (var number in input.GetLines()) {
             numbers.Add(long.Parse(number));
         }
         List<long> range = [];

@@ -6,7 +6,7 @@ public class Day06 : AoCDay {
         for (var i = 0; i < counts.Length; i++) {
             counts[i] = new int[26];
         }
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             for (var i = 0; i < counts.Length; i++) {
                 counts[i][line[i] - 'a'] += 1;
             }
@@ -19,7 +19,7 @@ public class Day06 : AoCDay {
         for (var i = 0; i < counts.Length; i++) {
             counts[i] = new int[26];
         }
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             for (var i = 0; i < counts.Length; i++) {
                 counts[i][line[i] - 'a'] += 1;
             }

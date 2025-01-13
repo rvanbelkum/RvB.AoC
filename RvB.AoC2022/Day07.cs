@@ -25,7 +25,7 @@ public class Day07 : AoCDay {
         Folder root = new("/");
         Folder? currentFolder = null;
         List<Folder> folders = new() { root };
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line[0] == '$') {
                 if (line.StartsWith("$ cd ")) {
                     if (line[5] == '/')
@@ -55,7 +55,7 @@ public class Day07 : AoCDay {
         Folder root = new("/");
         Folder? currentFolder = null;
         List<Folder> folders = new() { root };
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             if (line[0] == '$') {
                 if (line.StartsWith("$ cd ")) {
                     if (line[5] == '/')

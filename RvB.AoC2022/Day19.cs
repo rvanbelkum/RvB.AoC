@@ -117,7 +117,7 @@ public class Day19 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var match = s_regex.Match(line.ToString());
             var blueprint = new Blueprint() {
                 Id = int.Parse(match.Groups[1].Value),
@@ -139,7 +139,7 @@ public class Day19 : AoCDay {
         long result = 1;
 
         var n = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var match = s_regex.Match(line.ToString());
             var blueprint = new Blueprint() {
                 Id = int.Parse(match.Groups[1].Value),

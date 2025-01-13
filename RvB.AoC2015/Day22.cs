@@ -4,7 +4,7 @@ using Spell = (int Cost, int Damage, int Heal, int Armor, int Profit, int Durati
 namespace RvB.AoC2015;
 
 public class Day22 : AoCDay {
-    private Spell[] _spells = [
+    private static readonly Spell[] s_spells = [
         ( 53, 4, 0, 0,   0, 1),
         ( 73, 2, 2, 0,   0, 1),
         (113, 0, 0, 7,   0, 6),
@@ -20,7 +20,7 @@ public class Day22 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (h, d) = input.GetLinesAsSpans();
+        var (h, d) = input.GetLines();
         h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
         d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
 
@@ -33,7 +33,7 @@ public class Day22 : AoCDay {
         return Dijkstra.CalcMinimalDistance(start, s => s.Boss.HitPoints <= 0, GetNext, 0);
 
         IEnumerable<(GameState, int)> GetNext(GameState state) {
-            foreach (var spell in _spells.Where(s => s.Cost <= state.Mana)) {
+            foreach (var spell in s_spells.Where(s => s.Cost <= state.Mana)) {
                 var newState = new GameState() {
                     Player = state.Player,
                     Boss = state.Boss,
@@ -87,7 +87,7 @@ public class Day22 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (h, d) = input.GetLinesAsSpans();
+        var (h, d) = input.GetLines();
         h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
         d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
 
@@ -100,7 +100,7 @@ public class Day22 : AoCDay {
         return Dijkstra.CalcMinimalDistance(start, s => s.Boss.HitPoints <= 0, GetNext, 0);
 
         IEnumerable<(GameState, int)> GetNext(GameState state) {
-            foreach (var spell in _spells.Where(s => s.Cost <= state.Mana)) {
+            foreach (var spell in s_spells.Where(s => s.Cost <= state.Mana)) {
                 var newState = new GameState() {
                     Player = state.Player,
                     Boss = state.Boss,

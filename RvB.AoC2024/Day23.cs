@@ -3,7 +3,7 @@ namespace RvB.AoC2024;
 public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var graph = new Graph<string>() { GraphType = GraphType.Undirected };
-        foreach (var connection in input.GetLinesAsSpans()) {
+        foreach (var connection in input.GetLines()) {
             var (s, e) = connection.SplitSpan('-');
             graph.AddEdge(s.ToString(), e.ToString());
         }
@@ -62,7 +62,7 @@ public class Day23 : AoCDay {
         Dictionary<int, string> nodeId2Name = [];
         HashSet<int> edges = [];
         var lookup = nodeName2Id.GetAlternateLookup<ReadOnlySpan<char>>();
-        foreach (var connection in input.GetLinesAsSpans()) {
+        foreach (var connection in input.GetLines()) {
             var (s, e) = connection.SplitSpan('-');
             if (!lookup.TryGetValue(s, out var sId)) {
                 sId = nodeName2Id.Count + 1;

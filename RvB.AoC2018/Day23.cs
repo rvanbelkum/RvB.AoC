@@ -135,7 +135,7 @@ class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         NanoBot? maxRadiusBot = null;
         List<NanoBot> bots = [];
-        foreach (var botLine in input.GetLinesAsSpans()) {
+        foreach (var botLine in input.GetLines()) {
             var (posText, radiusText) = botLine.SplitSpan(">, r=");
             posText = posText[5..];
             var coord = posText.SplitSpan(",").ToNumberArray<int>();
@@ -156,7 +156,7 @@ class Day23 : AoCDay {
         List<NanoBot> bots = [];
         Point3D<int> minBBox = new(int.MaxValue);
         Point3D<int> maxBBox = new(int.MinValue);
-        foreach (var botLine in input.GetLinesAsSpans()) {
+        foreach (var botLine in input.GetLines()) {
             var (posText, radiusText) = botLine.SplitSpan(">, r=");
             posText = posText[5..];
             var coord = posText.SplitSpan(",").ToNumberArray<int>();

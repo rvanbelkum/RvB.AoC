@@ -12,7 +12,7 @@ public class Day06 : AoCDay {
 
     Dictionary<string, Node> ReadNodes(PuzzleInput input) {
         Dictionary<string, Node> nodes = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (c, o) = line.SplitSpan(")");
             var center = c.ToString();
             var orbiter = o.ToString();

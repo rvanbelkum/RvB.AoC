@@ -5,7 +5,7 @@ public class Day08 : AoCDay {
         long result = 0;
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             _ = line.SplitSpan(" | ").TryTake(out var _, out var linePart);
             result += linePart.SplitSpan(' ').Count(p => uniqueLengths.Contains(p.Length));
         }
@@ -25,7 +25,7 @@ public class Day08 : AoCDay {
         long result = 0;
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (signalsPart, numbersPart) = line.SplitSpan(" | ");
 
             var segmentCandidates = new List<char>[7];

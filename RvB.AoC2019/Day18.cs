@@ -18,7 +18,7 @@ public class Day18 : AoCDay {
         Location vertex = (0, 0);
         List<Location> vertices = [];
         int edgeLength = 0;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var (d, l) = item.SplitSpan(" ");
             var direction = Enum.Parse<Direction>(d);
             var length = int.Parse(l);
@@ -39,7 +39,7 @@ public class Day18 : AoCDay {
         Location vertex = (0, 0);
         List<Location> vertices = [];
         int edgeLength = 0;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var (_, code) = item.SplitSpan(" (#");
 
             var direction = int.Parse(code[^2..^1]);

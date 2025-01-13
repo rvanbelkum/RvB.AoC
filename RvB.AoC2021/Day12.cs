@@ -24,7 +24,7 @@ public class Day12 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (cave1, cave2) = line.SplitSpan('-');
             if (!cavesLookup.TryGetValue(cave1, out var connected)) {
                 connected = [];
@@ -70,7 +70,7 @@ public class Day12 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (cave1, cave2) = line.SplitSpan('-');
             if (!cavesLookup.TryGetValue(cave1, out var connected)) {
                 connected = [];

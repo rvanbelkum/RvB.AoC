@@ -3,7 +3,7 @@ namespace RvB.AoC2018;
 public class Day25 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<int[]> points = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var point = line.SplitSpan(",").ToNumberArray<int>();
             points.Add(point);
         }

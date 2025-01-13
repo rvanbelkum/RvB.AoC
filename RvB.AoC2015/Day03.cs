@@ -3,21 +3,18 @@ namespace RvB.AoC2015;
 using Location = (int X, int Y);
 
 public class Day03 : AoCDay {
-    private Location Move(Location location, char dir) {
-        return dir switch {
-            '>' => (location.X + 1, location.Y),
-            '<' => (location.X - 1, location.Y),
-            '^' => (location.X, location.Y - 1),
-            'v' => (location.X, location.Y + 1),
-            _ => throw new NotImplementedException(),
-        };
-    }
+    private static readonly Dictionary<char, (int, int)> s_moves = new() {
+        ['>'] = (1, 0),
+        ['<'] = (-1, 0),
+        ['^'] = (0, -1),
+        ['v'] = (0, 1),
+    };
 
     public override object? Part1(PuzzleInput input) {
         Location location = (0, 0);
         HashSet<Location> visited = [location];
         foreach (var dir in input) {
-            location = Move(location, dir);
+            location = location.Move(s_moves[dir]);
             visited.Add(location);
         }
         return visited.Count;
@@ -28,7 +25,7 @@ public class Day03 : AoCDay {
         var locationIndex = 0;
         HashSet<Location> visited = [(0, 0)];
         foreach (var dir in input) {
-            locations[locationIndex] = Move(locations[locationIndex], dir);
+            locations[locationIndex] = locations[locationIndex].Move(s_moves[dir]);
             visited.Add(locations[locationIndex]);
             locationIndex = 1 - locationIndex;
         }

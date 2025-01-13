@@ -126,7 +126,7 @@ class Day17 : AoCDay {
         var re = new Regex(@"([xy])=(\d+), ([xy])=(\d+)\.\.(\d+)");
         int minX = int.MaxValue, maxX = int.MinValue;
         int minY = int.MaxValue, maxY = int.MinValue;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var m = re.Match(item.ToString());
             if (m.Groups[1].Value == "x") {
                 minX = Math.Min(minX, int.Parse(m.Groups[2].Value));
@@ -146,7 +146,7 @@ class Day17 : AoCDay {
         minX--;
         maxX++;
         var grid = new Grid(new Point(minX, 1), new Point(maxX, maxY));
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var m = re.Match(item.ToString());
             if (m.Groups[1].Value == "x") {
                 int x = int.Parse(m.Groups[2].Value);
@@ -176,7 +176,7 @@ class Day17 : AoCDay {
         var re = new Regex(@"([xy])=(\d+), ([xy])=(\d+)\.\.(\d+)");
         int minX = int.MaxValue, maxX = int.MinValue;
         int minY = int.MaxValue, maxY = int.MinValue;
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var m = re.Match(item.ToString());
             if (m.Groups[1].Value == "x") {
                 minX = Math.Min(minX, int.Parse(m.Groups[2].Value));
@@ -196,7 +196,7 @@ class Day17 : AoCDay {
         minX--;
         maxX++;
         var grid = new Grid(new Point(minX, 1), new Point(maxX, maxY));
-        foreach (var item in input.GetLinesAsSpans()) {
+        foreach (var item in input.GetLines()) {
             var m = re.Match(item.ToString());
             if (m.Groups[1].Value == "x") {
                 int x = int.Parse(m.Groups[2].Value);

@@ -27,7 +27,7 @@ public class Day24 : AoCDay {
         long result = 0;
 
         List<(Vec Pos, Vec Vel)> stones = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (part0, part1) = line.SplitSpan(" @ ");
             var l = part0.SplitSpan(", ").ToNumberArray<long>();
             Vec pos = (l[0], l[1], l[2]);
@@ -57,7 +57,7 @@ public class Day24 : AoCDay {
         long result = 0;
 
         List<(Vec Pos, Vec Vel)> stones = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (part0, part1) = line.SplitSpan(" @ ");
             var l = part0.SplitSpan(", ").ToNumberArray<long>();
             Vec pos = (l[0], l[1], l[2]);

@@ -43,7 +43,7 @@ public class Day03 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var (line1, line2) = input.GetLinesAsSpans();
+        var (line1, line2) = input.GetLines();
         var points1 = GetLineSegments(line1);
         var points2 = GetLineSegments(line2);
 
@@ -61,7 +61,7 @@ public class Day03 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var (line1, line2) = input.GetLinesAsSpans();
+        var (line1, line2) = input.GetLines();
         var points1 = GetLineSegments(line1);
         var points2 = GetLineSegments(line2);
 

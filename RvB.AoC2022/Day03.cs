@@ -4,7 +4,7 @@ public class Day03 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        foreach (var rucksack in input.GetLinesAsSpans()) {
+        foreach (var rucksack in input.GetLines()) {
             var p1 = rucksack[..(rucksack.Length / 2)];
             var p2 = rucksack[(rucksack.Length / 2)..];
             var intersection = p1.Intersect(p2);
@@ -18,7 +18,7 @@ public class Day03 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var lines = input.GetLinesAsSpans();
+        var lines = input.GetLines();
         while (lines.TryTake(out var item1, out var item2, out var item3)) {
             var badges = item1.Intersect(item2).Intersect(item3);
             Debug.Assert(badges.Length == 1);

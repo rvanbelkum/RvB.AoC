@@ -51,7 +51,7 @@ public class Day14 : AoCDay {
 
     private RockMap BuildRockMap(PuzzleInput input) {
         var map = new RockMap();
-        foreach (var rock in input.GetLinesAsSpans()) {
+        foreach (var rock in input.GetLines()) {
             var rocks = rock.SplitSpan(" -> ");
             rocks.First().SplitSpan(',').TryTake(out int x1, out int y1);
             foreach (var coord in rocks) {

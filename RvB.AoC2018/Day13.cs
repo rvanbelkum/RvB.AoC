@@ -102,7 +102,7 @@ class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var map = new Map();
         var y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             string l = string.Empty;
             var x = 0;
             foreach (var ch in line) {
@@ -131,7 +131,7 @@ class Day13 : AoCDay {
     public override object Part2(PuzzleInput input) {
         var map = new Map();
         var y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             string l = string.Empty;
             var x = 0;
             foreach (var ch in line) {

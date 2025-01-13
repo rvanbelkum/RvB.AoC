@@ -88,7 +88,7 @@ public class Day25 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         List<string[]> program = [];
-        foreach (var stmt in input.GetLinesAsSpans()) {
+        foreach (var stmt in input.GetLines()) {
             program.Add(stmt.SplitSpan(' ').ToArray());
         }
 

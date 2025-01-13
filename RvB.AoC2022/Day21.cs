@@ -73,7 +73,7 @@ public class Day21 : AoCDay {
     }
     public override object Part1(PuzzleInput input) {
         Dictionary<string, Monkey> monkeys = [];
-        foreach (var monkeyLine in input.GetLinesAsSpans()) {
+        foreach (var monkeyLine in input.GetLines()) {
             var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
             var name = nameSpan.ToString();
             var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));
@@ -106,7 +106,7 @@ public class Day21 : AoCDay {
     public override object Part2(PuzzleInput input) {
         Dictionary<string, Monkey> monkeys = [];
         var compares = new Monkey[2];
-        foreach (var monkeyLine in input.GetLinesAsSpans()) {
+        foreach (var monkeyLine in input.GetLines()) {
             var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
             var name = nameSpan.ToString();
             var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));

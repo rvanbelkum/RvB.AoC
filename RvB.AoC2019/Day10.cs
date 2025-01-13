@@ -43,7 +43,7 @@ public class Day10 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<Position> asteroids = [];
         int y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var x = 0;
             foreach (var c in line) {
                 if (c == '#') {
@@ -60,7 +60,7 @@ public class Day10 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         List<Position> asteroids = [];
         int y = 0;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var x = 0;
             foreach (var c in line) {
                 if (c == '#') {

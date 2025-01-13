@@ -58,7 +58,7 @@ public class Day21 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var password = "abcdefgh".ToCharArray().AsSpan();
 
-        foreach (var instruction in input.GetLinesAsSpans()) {
+        foreach (var instruction in input.GetLines()) {
             var enumerable = instruction.SplitSpan(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {
@@ -110,7 +110,7 @@ public class Day21 : AoCDay {
         var scrambledPassword = "fbgdceah".ToCharArray().AsSpan();
         int[] basedRotations = [-1, -1, -6, -2, -7, -3, 0, -4];
 
-        foreach (var instruction in input.GetLinesAsSpans().Reverse()) {
+        foreach (var instruction in input.GetLines().Reverse()) {
             var enumerable = instruction.SplitSpan(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {

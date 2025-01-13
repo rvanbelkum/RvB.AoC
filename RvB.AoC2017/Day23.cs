@@ -4,7 +4,7 @@ public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Dictionary<char, long> registers = [];
         List<string[]> program = [];
-        foreach (var stmt in input.GetLinesAsSpans()) {
+        foreach (var stmt in input.GetLines()) {
             program.Add(stmt.SplitSpan(' ').ToArray());
         }
         int line = 0;

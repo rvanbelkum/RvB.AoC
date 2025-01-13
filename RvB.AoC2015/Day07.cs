@@ -36,7 +36,7 @@ public class Day07 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         Dictionary<string, string> operations = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (oper, target) = line.SplitSpan(" -> ");
             operations.Add(target.ToString(), oper.ToString());
         }
@@ -45,7 +45,7 @@ public class Day07 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         Dictionary<string, string> operations = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (oper, target) = line.SplitSpan(" -> ");
             operations.Add(target.ToString(), oper.ToString());
         }

@@ -13,7 +13,7 @@ class Day08 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         List<Instruction> program = new List<Instruction>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var instruction = line.Slice(0, 3);
             int argument = int.Parse(line.Slice(4));
             program.Add(new Instruction(instruction.ToString(), argument));
@@ -53,7 +53,7 @@ class Day08 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         List<Instruction> program = new List<Instruction>();
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var instruction = line.Slice(0, 3);
             int argument = int.Parse(line.Slice(4));
             program.Add(new Instruction(instruction.ToString(), argument));

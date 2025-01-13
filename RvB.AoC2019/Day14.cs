@@ -54,7 +54,7 @@ public class Day14 : AoCDay {
     private Dictionary<string, MaterialOutputRule> LoadMaterialRules(PuzzleInput input) {
         //9 VMDT, 5 CZNMG, 3 CPXDX, 1 MVGN, 8 VSMTK, 2 SGRXC, 1 MNBK, 8 LGWM => 7 GXSD
         Dictionary<string, MaterialOutputRule> materials = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             var (matInputs, matOutput) = line.SplitSpan(" => ");
             var (outputQuantity, matOutputName) = matOutput.SplitSpan(" ");
             var outputName = matOutputName.ToString();

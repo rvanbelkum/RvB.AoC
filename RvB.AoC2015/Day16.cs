@@ -1,37 +1,47 @@
 namespace RvB.AoC2015;
 
 public class Day16 : AoCDay {
-    private Dictionary<string, int> _match = new() {
-            { "children", 3 },
-            { "cats", 7 },
-            { "samoyeds", 2 },
-            { "pomeranians", 3 },
-            { "akitas", 0 },
-            { "vizslas", 0 },
-            { "goldfish", 5 },
-            { "trees", 3 },
-            { "cars", 2 },
-            { "perfumes", 1 }
-        };
+    private static readonly Dictionary<string, int> s_match = new() {
+        { "children", 3 },
+        { "cats", 7 },
+        { "samoyeds", 2 },
+        { "pomeranians", 3 },
+        { "akitas", 0 },
+        { "vizslas", 0 },
+        { "goldfish", 5 },
+        { "trees", 3 },
+        { "cars", 2 },
+        { "perfumes", 1 }
+    };
 
-    public override object? Part1(PuzzleInput input) {
+    private static Dictionary<string, int>.AlternateLookup<ReadOnlySpan<char>> s_matchLookup;
+
+    static Day16() {
+        s_matchLookup = s_match.GetAlternateLookup<ReadOnlySpan<char>>();
+    }
+
+    private int Solve(PuzzleInput input, Func<ReadOnlySpan<char>, bool> matchFunc) {
         var result = 0;
-        foreach (var sue in input.GetLinesAsSpans()) {
-            var (p01, p2, p3) = sue.SplitSpan(", ");
+        foreach (var sue in input.GetLines()) {
+            var (p01, attrib2, attrib3) = sue.SplitSpan(", ");
             var i = p01.IndexOf(':');
-            var p0 = p01.Slice(0, i);
-            var p1 = p01.Slice(i + 2);
-            if (Matches(p1) &&Matches(p2) && Matches(p3)) {
-                p0.SplitSpan(' ').Skip(1).TryTake(out result);
+            var sueName = p01[..i];
+            var attrib1 = p01[(i + 2)..];
+            if (matchFunc(attrib1) && matchFunc(attrib2) && matchFunc(attrib3)) {
+                sueName.SplitSpan(' ').Skip(1).TryTake(out result);
                 break;
             }
         }
         return result;
+    }
 
-        bool Matches(ReadOnlySpan<char> attrib) {
+    public override object? Part1(PuzzleInput input) {
+        return Solve(input, Matches);
+
+        static bool Matches(ReadOnlySpan<char> attrib) {
             var (key, value) = attrib.SplitSpan(": ");
             var v = int.Parse(value);
-            if (_match.TryGetValue(key.ToString(), out var amount)) {
+            if (s_matchLookup.TryGetValue(key, out var amount)) {
                 return amount == v;
             }
             return true;
@@ -39,24 +49,12 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var result = 0;
-        foreach (var sue in input.GetLinesAsSpans()) {
-            var (p01, p2, p3) = sue.SplitSpan(", ");
-            var i = p01.IndexOf(':');
-            var p0 = p01.Slice(0, i);
-            var p1 = p01.Slice(i + 2);
-            if (Matches(p1) && Matches(p2) && Matches(p3)) {
-                p0.SplitSpan(' ').Skip(1).TryTake(out result);
-                break;
-            }
-        }
-        return result;
+        return Solve(input, Matches);
 
-        bool Matches(ReadOnlySpan<char> attrib) {
-            var (k, v) = attrib.SplitSpan(": ");
-            var key = k.ToString();
+        static bool Matches(ReadOnlySpan<char> attrib) {
+            var (key, v) = attrib.SplitSpan(": ");
             var value = int.Parse(v);
-            if (_match.TryGetValue(key, out var amount)) {
+            if (s_matchLookup.TryGetValue(key, out var amount)) {
                 return key switch {
                     "cats" or "trees" => value > amount,
                     "pomeranians" or "goldfish" => value < amount,

@@ -187,7 +187,7 @@ public class Day18 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         SnailfishNumber? sum = null;
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int index = 0;
             var sfn = SnailfishNumber.Parse(line, ref index);
             if (sum is null) {
@@ -204,7 +204,7 @@ public class Day18 : AoCDay {
         long result = 0;
 
         List<SnailfishNumber> numbers = [];
-        foreach (var line in input.GetLinesAsSpans()) {
+        foreach (var line in input.GetLines()) {
             int index = 0;
             var sfn = SnailfishNumber.Parse(line, ref index);
             numbers.Add(sfn);
