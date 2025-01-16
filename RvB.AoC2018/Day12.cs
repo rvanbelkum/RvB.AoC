@@ -51,15 +51,6 @@ class Day12 : AoCDay {
         return sum;
     }
 
-    class Rule2 {
-        public int Match;
-        public int Result;
-        public Rule2(int match, int result) {
-            Match = match;
-            Result = result;
-        }
-    }
-
     public override object Part2(PuzzleInput input) {
         var (section1, section2) = input.AsSections();
 

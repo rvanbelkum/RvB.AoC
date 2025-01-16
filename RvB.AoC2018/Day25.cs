@@ -38,9 +38,8 @@ public class Day25 : AoCDay {
         }
         return constellationCount;
 
-        int ManhattanDistance(int[] p1, int[] p2) {
-            return Math.Abs(p1[0] - p2[0]) + Math.Abs(p1[1] - p2[1]) + Math.Abs(p1[2] - p2[2]) + Math.Abs(p1[3] - p2[3]);
-        }
+        static int ManhattanDistance(int[] p1, int[] p2)
+            => Math.Abs(p1[0] - p2[0]) + Math.Abs(p1[1] - p2[1]) + Math.Abs(p1[2] - p2[2]) + Math.Abs(p1[3] - p2[3]);
     }
 
     public override object? Part2(PuzzleInput input) {

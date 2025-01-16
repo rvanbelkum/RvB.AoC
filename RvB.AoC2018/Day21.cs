@@ -2,7 +2,7 @@
 
 class Day21 : AoCDay {
     class Computer {
-        public string[] Opcodes { get { return ["addr", "addi", "mulr", "muli", "banr", "bani", "borr", "bori", "setr", "seti", "gtir", "gtri", "gtrr", "eqir", "eqri", "eqrr"]; } }
+        //public string[] Opcodes { get; } = ["addr", "addi", "mulr", "muli", "banr", "bani", "borr", "bori", "setr", "seti", "gtir", "gtri", "gtrr", "eqir", "eqri", "eqrr"];
         public int[] Register { get; set; } = new int[6];
         public int IP { get; set; }
         public void Execute(string opcode, int a, int b, int c) {

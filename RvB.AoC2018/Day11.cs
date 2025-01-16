@@ -1,15 +1,14 @@
 ﻿namespace RvB.AoC2018;
 
 class Day11 : AoCDay {
-    const int GRIDSERIAL = 3031;
-
-    private static int PowerLevel(int x, int y) {
-        int power = ((x + 10) * y + GRIDSERIAL) * (x + 10);
+    private static int PowerLevel(int x, int y, int gridSerial) {
+        int power = ((x + 10) * y + gridSerial) * (x + 10);
         power = (power / 100) % 10 - 5;
         return power;
     }
 
     public override object Part1(PuzzleInput input) {
+        var gridSerial = int.Parse(input);
         int maxPL = int.MinValue;
         int maxX = int.MinValue, maxY = int.MinValue;
         for (int y = 1; y <= 300 - 3; ++y) {
@@ -17,7 +16,7 @@ class Day11 : AoCDay {
                 int pl = 0;
                 for (int dy = 0; dy < 3; dy++) {
                     for (int dx = 0; dx < 3; dx++) {
-                        pl += PowerLevel(x + dx, y + dy);
+                        pl += PowerLevel(x + dx, y + dy, gridSerial);
                     }
                 }
                 if (pl > maxPL) {
@@ -50,13 +49,14 @@ class Day11 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
+        var gridSerial = int.Parse(input);
         int maxPowerLevel = int.MinValue;
         int maxX = int.MinValue, maxY = int.MinValue, maxSize = int.MinValue;
 
         int[,] grid = new int[300, 300];
         for (int y = 0; y < 300; ++y) {
             for (int x = 0; x < 300; ++x) {
-                var powerLevel = PowerLevel(x + 1, y + 1);
+                var powerLevel = PowerLevel(x + 1, y + 1, gridSerial);
                 grid[x, y] = powerLevel;
                 maxPowerLevel = Math.Max(maxPowerLevel, grid[x, y]);
                 if (powerLevel > maxPowerLevel) {

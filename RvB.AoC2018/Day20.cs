@@ -1,15 +1,16 @@
-﻿using System.Drawing;
+﻿namespace RvB.AoC2018;
 
-namespace RvB.AoC2018;
+using Point = (int X, int Y);
+using PointDist = ((int X, int Y) P, int D);
 
 class Day20 : AoCDay {
-    class Phrase {
+    private class Phrase {
         public string? Chars;
         public List<Phrase> Options = [];
         public Phrase? NextChars = null;
     }
 
-    Phrase MakePhrases(ReadOnlySpan<char> expr, ref int idx) {
+    private static Phrase MakePhrases(ReadOnlySpan<char> expr, ref int idx) {
         var phrase = new Phrase();
         string chars = "";
         while (expr[idx] != '$' && expr[idx] != '|' && expr[idx] != ')') {
@@ -31,21 +32,22 @@ class Day20 : AoCDay {
     }
 
     class Map {
-        public List<Point> Walls = new List<Point>();
-        public void AddWall(Point p) { if (!Walls.Contains(p)) Walls.Add(p); }
-        public List<Point> Rooms = new List<Point>();
-        public void AddRoom(Point p) { if (!Rooms.Contains(p)) Rooms.Add(p); }
-        public List<Point> Doors = new List<Point>();
-        public void AddDoor(Point p) { if (!Doors.Contains(p)) Doors.Add(p); }
+        public HashSet<Point> Walls = [];
+        public HashSet<Point> Rooms = [];
+        public HashSet<Point> Doors = [];
+
+        public void AddWall(Point p) { Walls.Add(p); }
+        public void AddRoom(Point p) { Rooms.Add(p); }
+        public void AddDoor(Point p) { Doors.Add(p); }
     }
 
-    void ParseRegEx(Point p, Phrase phrase, Map map) {
+    private static void ParseRegEx(Point p, Phrase phrase, Map map) {
         foreach (char c in phrase.Chars!) {
             map.AddRoom(p);
-            map.AddWall(new Point(p.X - 1, p.Y - 1));
-            map.AddWall(new Point(p.X - 1, p.Y + 1));
-            map.AddWall(new Point(p.X + 1, p.Y - 1));
-            map.AddWall(new Point(p.X + 1, p.Y + 1));
+            map.AddWall((p.X - 1, p.Y - 1));
+            map.AddWall((p.X - 1, p.Y + 1));
+            map.AddWall((p.X + 1, p.Y - 1));
+            map.AddWall((p.X + 1, p.Y + 1));
             switch (c) {
                 case 'N': { p.Y--; map.AddDoor(p); p.Y--; break; }
                 case 'E': { p.X--; map.AddDoor(p); p.X--; break; }
@@ -63,37 +65,30 @@ class Day20 : AoCDay {
         }
     }
 
-    class PointDist {
-        public Point P;
-        public int D;
-    }
-
-    int BFS(Point p, Map map) {
+    private static int BFS(Point p, Map map) {
         var queue = new Queue<PointDist>();
-        var visited = new Dictionary<Point, bool>();
-        queue.Enqueue(new PointDist() { P = p, D = 0 });
+        var visited = new HashSet<Point>();
+        queue.Enqueue((p, 0));
         int maxDist = 0;
-        while (queue.Count > 0) {
-            var pd = queue.Dequeue();
-            if (visited.ContainsKey(pd.P)) {
+        while (queue.TryDequeue(out var pd)) {
+            if (!visited.Add(pd.P)) {
                 continue;
             }
-            visited.Add(pd.P, true);
             maxDist = Math.Max(maxDist, pd.D);
-            if (map.Doors.Contains(new Point(pd.P.X - 1, pd.P.Y)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X - 2, pd.P.Y), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X + 1, pd.P.Y)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X + 2, pd.P.Y), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X, pd.P.Y - 1)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X, pd.P.Y - 2), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X, pd.P.Y + 1)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X, pd.P.Y + 2), D = pd.D + 1 });
+            if (map.Doors.Contains((pd.P.X - 1, pd.P.Y)))
+                queue.Enqueue(((pd.P.X - 2, pd.P.Y), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X + 1, pd.P.Y)))
+                queue.Enqueue(((pd.P.X + 2, pd.P.Y), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X, pd.P.Y - 1)))
+                queue.Enqueue(((pd.P.X, pd.P.Y - 2), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X, pd.P.Y + 1)))
+                queue.Enqueue(((pd.P.X, pd.P.Y + 2), pd.D + 1));
         }
         return maxDist;
     }
 
     public override object Part1(PuzzleInput input) {
-        var p = new Point(0, 0);
+        var p = (0, 0);
 
         int idx = 1;
         var phrase = MakePhrases(input, ref idx);
@@ -103,32 +98,31 @@ class Day20 : AoCDay {
         return dist;
     }
 
-    int BFS2(Point p, Map map) {
+    private static int BFS2(Point p, Map map) {
         var queue = new Queue<PointDist>();
-        var visited = new Dictionary<Point, bool>();
+        var visited = new HashSet<Point>();
         queue.Enqueue(new PointDist() { P = p, D = 0 });
         int farRooms = 0;
-        while (queue.Count > 0) {
-            var pd = queue.Dequeue();
-            if (visited.ContainsKey(pd.P)) {
+        while (queue.TryDequeue(out var pd)) {
+            if (!visited.Add(pd.P)) {
                 continue;
             }
-            visited.Add(pd.P, true);
             if (pd.D >= 1000)
                 farRooms++;
-            if (map.Doors.Contains(new Point(pd.P.X - 1, pd.P.Y)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X - 2, pd.P.Y), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X + 1, pd.P.Y)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X + 2, pd.P.Y), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X, pd.P.Y - 1)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X, pd.P.Y - 2), D = pd.D + 1 });
-            if (map.Doors.Contains(new Point(pd.P.X, pd.P.Y + 1)))
-                queue.Enqueue(new PointDist() { P = new Point(pd.P.X, pd.P.Y + 2), D = pd.D + 1 });
+            if (map.Doors.Contains((pd.P.X - 1, pd.P.Y)))
+                queue.Enqueue(((pd.P.X - 2, pd.P.Y), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X + 1, pd.P.Y)))
+                queue.Enqueue(((pd.P.X + 2, pd.P.Y), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X, pd.P.Y - 1)))
+                queue.Enqueue(((pd.P.X, pd.P.Y - 2), pd.D + 1));
+            if (map.Doors.Contains((pd.P.X, pd.P.Y + 1)))
+                queue.Enqueue(((pd.P.X, pd.P.Y + 2), pd.D + 1));
         }
         return farRooms;
     }
+
     public override object Part2(PuzzleInput input) {
-        var p = new Point(0, 0);
+        var p = (0, 0);
 
         int idx = 1;
         var phrase = MakePhrases(input, ref idx);
