@@ -53,9 +53,9 @@ internal class Program {
         }
     }
 
-    static (long, long) RunDay(int year, Type dayClass, bool microSeconds, int benchmark, List<string> validationErrors) {
-        long part1 = 0;
-        long part2 = 0;
+    static (long?, long?) RunDay(int year, Type dayClass, bool microSeconds, int benchmark, List<string> validationErrors) {
+        long? part1 = 0;
+        long? part2 = 0;
         if (dayClass is not null) {
             var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
@@ -111,7 +111,7 @@ internal class Program {
             return;
         }
         var parsedArgs = cmdLineParser.ParsedArgs;
-        List<(int Year, string Day, (long Part1, long Part2) Time)> timings = [];
+        List<(int Year, string Day, (long? Part1, long? Part2) Time)> timings = [];
         if (parsedArgs.Years is null) {
             return;
         }
