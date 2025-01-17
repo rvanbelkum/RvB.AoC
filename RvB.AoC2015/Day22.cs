@@ -12,11 +12,27 @@ public class Day22 : AoCDay {
         (229, 0, 0, 0, 101, 5)
     ];
 
-    class GameState {
+    private sealed class GameState {
         public Player Player;
         public Player Boss;
         public int Mana;
-        public required List<Spell> ActiveSpells;
+        public int[] ActiveSpells { get; } = new int[s_spells.Length];
+
+        public GameState() {
+        }
+
+        public GameState(int[] activeSpells) {
+            activeSpells.CopyTo(ActiveSpells, 0);
+        }
+
+        public override bool Equals(object? obj) {
+            if (obj is GameState gameState)
+                return Player == gameState.Player && Boss == gameState.Boss && Mana == gameState.Mana && ActiveSpells.SequenceEqual(gameState.ActiveSpells);
+            return false;
+        }
+
+        public override int GetHashCode()
+            => HashCode.Combine(Player, Boss, Mana, ActiveSpells.Sum());
     }
 
     public override object? Part1(PuzzleInput input) {
@@ -27,27 +43,29 @@ public class Day22 : AoCDay {
         var start = new GameState() {
             Player = (50, 0, 0),
             Boss = (bossHitPoints, bossDamage, 0),
-            Mana = 500,
-            ActiveSpells = []
+            Mana = 500
         };
         return Dijkstra.CalcMinimalDistance(start, s => s.Boss.HitPoints <= 0, GetNext, 0);
 
         IEnumerable<(GameState, int)> GetNext(GameState state) {
-            foreach (var spell in s_spells.Where(s => s.Cost <= state.Mana)) {
-                var newState = new GameState() {
+            for (int spellIdx = 0; spellIdx < s_spells.Length; spellIdx++) {
+                if (state.ActiveSpells[spellIdx] > 1)
+                    continue;
+                var spell = s_spells[spellIdx];
+                if (spell.Cost > state.Mana) {
+                    continue;
+                }
+                var newState = new GameState(state.ActiveSpells) {
                     Player = state.Player,
                     Boss = state.Boss,
-                    Mana = state.Mana - spell.Cost,
-                    ActiveSpells = new(state.ActiveSpells)
+                    Mana = state.Mana - spell.Cost
                 };
                 HandleActiveSpells(newState);
-                if (newState.ActiveSpells.Any(s => s.Cost == spell.Cost))
-                    continue;
                 if (spell.Duration == 1) {
                     newState.Boss.HitPoints -= spell.Damage;
                     newState.Player.HitPoints += spell.Heal;
                 } else {
-                    newState.ActiveSpells.Add(spell);
+                    newState.ActiveSpells[spellIdx] = spell.Duration;
                 }
                 if (newState.Boss.HitPoints <= 0) {
                     yield return (newState, spell.Cost);
@@ -67,20 +85,16 @@ public class Day22 : AoCDay {
             }
             void HandleActiveSpells(GameState state) {
                 state.Player.Armor = 0;
-                int i = 0;
-                while (i < state.ActiveSpells.Count) {
-                    var spell = state.ActiveSpells[i];
+                for (var spellIdx = 0; spellIdx < s_spells.Length; spellIdx += 1) {
+                    var duration = state.ActiveSpells[spellIdx];
+                    if (duration == 0)
+                        continue;
+                    var spell = s_spells[spellIdx];
                     state.Mana += spell.Profit;
                     state.Player.HitPoints += spell.Heal;
                     state.Player.Armor = Math.Max(state.Player.Armor, spell.Armor);
                     state.Boss.HitPoints -= spell.Damage;
-                    if (spell.Duration <= 1) {
-                        state.ActiveSpells.RemoveAt(i);
-                    } else {
-                        spell.Duration -= 1;
-                        state.ActiveSpells[i] = spell;
-                        i += 1;
-                    }
+                    state.ActiveSpells[spellIdx] = duration - 1;
                 }
             }
         }
@@ -94,30 +108,32 @@ public class Day22 : AoCDay {
         var start = new GameState() {
             Player = (50, 0, 0),
             Boss = (bossHitPoints, bossDamage, 0),
-            Mana = 500,
-            ActiveSpells = []
+            Mana = 500
         };
         return Dijkstra.CalcMinimalDistance(start, s => s.Boss.HitPoints <= 0, GetNext, 0);
 
         IEnumerable<(GameState, int)> GetNext(GameState state) {
-            foreach (var spell in s_spells.Where(s => s.Cost <= state.Mana)) {
-                var newState = new GameState() {
+            for (int spellIdx = 0; spellIdx < s_spells.Length; spellIdx++) {
+                if (state.ActiveSpells[spellIdx] > 1)
+                    continue;
+                var spell = s_spells[spellIdx];
+                if (spell.Cost > state.Mana) {
+                    continue;
+                }
+                var newState = new GameState(state.ActiveSpells) {
                     Player = state.Player,
                     Boss = state.Boss,
-                    Mana = state.Mana - spell.Cost,
-                    ActiveSpells = new(state.ActiveSpells)
+                    Mana = state.Mana - spell.Cost
                 };
                 newState.Player.HitPoints -= 1;
                 if (newState.Player.HitPoints <= 0)
                     continue;
                 HandleActiveSpells(newState);
-                if (newState.ActiveSpells.Any(s => s.Cost == spell.Cost))
-                    continue;
                 if (spell.Duration == 1) {
                     newState.Boss.HitPoints -= spell.Damage;
                     newState.Player.HitPoints += spell.Heal;
                 } else {
-                    newState.ActiveSpells.Add(spell);
+                    newState.ActiveSpells[spellIdx] = spell.Duration;
                 }
                 if (newState.Boss.HitPoints <= 0) {
                     yield return (newState, spell.Cost);
@@ -137,20 +153,16 @@ public class Day22 : AoCDay {
             }
             void HandleActiveSpells(GameState state) {
                 state.Player.Armor = 0;
-                int i = 0;
-                while (i < state.ActiveSpells.Count) {
-                    var spell = state.ActiveSpells[i];
+                for (var spellIdx = 0; spellIdx < s_spells.Length; spellIdx += 1) {
+                    var duration = state.ActiveSpells[spellIdx];
+                    if (duration == 0)
+                        continue;
+                    var spell = s_spells[spellIdx];
                     state.Mana += spell.Profit;
                     state.Player.HitPoints += spell.Heal;
                     state.Player.Armor = Math.Max(state.Player.Armor, spell.Armor);
                     state.Boss.HitPoints -= spell.Damage;
-                    if (spell.Duration <= 1) {
-                        state.ActiveSpells.RemoveAt(i);
-                    } else {
-                        spell.Duration -= 1;
-                        state.ActiveSpells[i] = spell;
-                        i += 1;
-                    }
+                    state.ActiveSpells[spellIdx] = duration - 1;
                 }
             }
         }
