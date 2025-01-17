@@ -113,17 +113,14 @@ internal class Program {
             return;
         }
         var parsedArgs = parseResult.Parameters;
-
-        var x = Parser<CmdLine>.CreateCommandLine(parsedArgs);
-
-        List<(int Year, string Day, (long? Part1, long? Part2) Time)> timings = [];
-        if (parsedArgs.Years is null) {
+        if (parsedArgs.Years is null || parsedArgs.Years.Length == 0) {
             return;
         }
         List<string> validationErrors = [];
         if (parsedArgs.Validate) {
             s_handleOutput = HandleOutput.Validate;
         }
+        List<(int Year, string Day, (long? Part1, long? Part2) Time)> timings = [];
         foreach (var year in parsedArgs.Years) {
             var assembly = Assembly.Load($"RvB.AoC{year}");
             var dayClasses = assembly.GetTypes()
@@ -134,15 +131,25 @@ internal class Program {
                 dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
             } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
-                    var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}")!;
-                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                    var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}");
+                    if (dayClass is not null) {
+                        timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                    }
                 }
             } else if (parsedArgs.Latest) {
-                var dayClass = dayClasses.LastOrDefault()!;
-                timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                var dayClass = dayClasses.LastOrDefault();
+                if (dayClass is not null) {
+                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                }
             }
         }
         if (timings.Count > 1) {
+            var file = File.CreateText(@"Timings.txt");
+            file.WriteLine("Year\tDay\tPart1\tPart2");
+            foreach (var t in timings) {
+                file.WriteLine($"{t.Year}\t{t.Day[3..]}\t{t.Time.Part1:n0}\t{t.Time.Part2:n0}");
+            }
+            file.Close();
             WriteLine($"Timing results in {(parsedArgs.Microseconds ? "μs" : "ms")}");
             var tableOptions = new ASCIITableOptions([
                     new() { Title = "Year", Alignment = Alignment.Center, Color = ConsoleColor.Gray },
@@ -158,13 +165,13 @@ internal class Program {
                 tableOptions,
                 timings.Select(t => new string[] { $"{t.Year}", $"{t.Day[3..]}", $"{t.Time.Part1:n0}", $"{t.Time.Part2:n0}" })
                 );
-        }
-        if (validationErrors.Count > 0) {
-            WriteLine("Validation Errors");
-            foreach (var error in validationErrors) {
-                WriteLine(error, ConsoleColor.Red);
+            if (validationErrors.Count > 0) {
+                WriteLine("Validation Errors");
+                foreach (var error in validationErrors) {
+                    WriteLine(error, ConsoleColor.Red);
+                }
+                WriteLine();
             }
-            WriteLine();
         }
         WriteLine("Program finished. Press [enter] to quit.");
         Console.ReadLine();
