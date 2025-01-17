@@ -17,6 +17,7 @@ public class Day11 : AoCDay {
         public readonly int Floor;
         public readonly ulong FloorItems;
         private readonly Pair[] _pairs;
+        private readonly int _hashCode;
 
         public NewState(int floor, ulong floorItems) {
             Floor = floor;
@@ -39,16 +40,20 @@ public class Day11 : AoCDay {
                 floorItems >>= 16;
             }
             Array.Sort(_pairs, PairComparer);
+            _hashCode = Floor;
+            foreach (var (p1, p2) in _pairs) {
+                _hashCode = HashCode.Combine(_hashCode, p1, p2);
+            }
         }
 
         public override bool Equals([NotNullWhen(true)] object? obj) {
             if (obj is NewState state)
-                return _pairs.SequenceEqual(state._pairs);
+                return Floor == state.Floor && _pairs.SequenceEqual(state._pairs);
             return false;
         }
 
         public override int GetHashCode() {
-            return HashCode.Combine(Floor, FloorItems);
+            return _hashCode;
         }
 
         private static int PairComparer(Pair p1, Pair p2) {
