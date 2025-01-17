@@ -103,14 +103,19 @@ internal class Program {
     }
 
     static void Main(string[] args) {
-        var options = new ParserOptions() { HandleDefaultOptions = true, HandleErrors = true };
-        var cmdLineParser = new Parser<CmdLine>(args, options);
-        if (cmdLineParser.HasErrors) {
+        var parseResult = Parser<CmdLine>.Parse(args, o => {
+            o.HandleDefaultOptions = true;
+            o.HandleErrors = true;
+        });
+        if (parseResult.HasErrors) {
             Console.WriteLine("Finished!");
             Console.ReadKey();
             return;
         }
-        var parsedArgs = cmdLineParser.ParsedArgs;
+        var parsedArgs = parseResult.Parameters;
+
+        var x = Parser<CmdLine>.CreateCommandLine(parsedArgs);
+
         List<(int Year, string Day, (long? Part1, long? Part2) Time)> timings = [];
         if (parsedArgs.Years is null) {
             return;
