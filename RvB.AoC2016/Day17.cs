@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using RvB.Encryption;
 using System.Text;
 
 namespace RvB.AoC2016;
@@ -12,20 +12,17 @@ public class Day17 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var passcode = input.AsString();
 
-        byte[] hashBytes = new byte[16];
-
         Node start = ((0, 0), string.Empty);
 
         var paths = Dijkstra.GetMinimalPath(start, n => n.Pos == (3, 3), GetNext, 0).ToArray();
         return paths.Last().Node.Path;
 
         IEnumerable<(Node, int)> GetNext(Node node) {
-            MD5.HashData(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"), hashBytes);
-            var hash = Convert.ToHexString(hashBytes);
+            var hash = FastMD5.HashDataToString(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"));
             // up, down, left, and right
             // b, c, d, e, or f
             for (var i = 0; i < 4; i += 1) {
-                if (hash[i] >= 'B') {
+                if (hash[i] >= 'b') {
                     var (col, row) = (node.Pos.X + s_dirs[i].X, node.Pos.Y + s_dirs[i].Y);
                     if ((uint)col < (uint)4 && (uint)row < (uint)4) {
                         var path = node.Path + s_udlr[i];
@@ -39,8 +36,6 @@ public class Day17 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var passcode = input.AsString();
 
-        byte[] hashBytes = new byte[16];
-
         Node start = ((0, 0), string.Empty);
 
         PriorityQueue<Node, int> toDo = new();
@@ -51,12 +46,11 @@ public class Day17 : AoCDay {
                 maxDistance = Math.Max(maxDistance, distance);
                 continue;
             }
-            MD5.HashData(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"), hashBytes);
-            var hash = Convert.ToHexString(hashBytes);
+            var hash = FastMD5.HashDataToString(Encoding.UTF8.GetBytes($"{passcode}{node.Path}"));
             // up, down, left, and right
             // b, c, d, e, or f
             for (var i = 0; i < 4; i += 1) {
-                if (hash[i] >= 'B') {
+                if (hash[i] >= 'b') {
                     var (col, row) = (node.Pos.X + s_dirs[i].X, node.Pos.Y + s_dirs[i].Y);
                     if ((uint)col < (uint)4 && (uint)row < (uint)4) {
                         toDo.Enqueue(((col, row), node.Path + s_udlr[i]), distance + 1);
