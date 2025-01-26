@@ -1,5 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
+using RvB.Encryption;
 
 namespace RvB.AoC2016;
 
@@ -11,8 +10,7 @@ public class Day14 : AoCDay {
         var triplets = new char[1000];
         var results = new List<int>();
         while (results.Count < 64) {
-            var hash = MD5.HashData(Encoding.UTF8.GetBytes($"{salt}{index}"));
-            var hexHash = Convert.ToHexString(hash);
+            var hexHash = FastMD5.HashDataToString($"{salt}{index}");
             var seq = 1;
             var firstTriplet = '\0';
             for (var i = 1; i < hexHash.Length; i++) {
@@ -59,21 +57,17 @@ public class Day14 : AoCDay {
             byteToHexByte[value] = (b1, b0);
         }
         var index = 0;
-        var triplets = new char[1000];
+        Span<char> triplets = new char[1000];
         var results = new List<int>();
 
         Span<byte> hexBuffer = stackalloc byte[32];
 
         while (results.Count < 64) {
-            var hexHash = $"{salt}{index}";
-            var hash = MD5.HashData(Encoding.UTF8.GetBytes(hexHash));
+            var hexHash = FastMD5.HashDataToString($"{salt}{index}");
             for (var i = 0; i < 2016; i += 1) {
-                for (var j = 0; j < hash.Length; j += 1) {
-                    (hexBuffer[2 * j], hexBuffer[2 * j + 1]) = byteToHexByte[hash[j]];
-                }
-                hash = MD5.HashData(hexBuffer);
+                hexHash = FastMD5.HashDataToString(hexHash);
             }
-            hexHash = Convert.ToHexString(hash).ToLowerInvariant();
+            hexHash = hexHash.ToLowerInvariant();
             
             var seq = 1;
             var firstTriplet = '\0';
@@ -85,7 +79,7 @@ public class Day14 : AoCDay {
                             firstTriplet = hexHash[i];
                         }
                     } else if (seq == 5) {
-                        var idx = triplets.AsSpan().IndexOf(hexHash[i]);
+                        var idx = triplets.IndexOf(hexHash[i]);
                         while (idx != -1) {
                             int realIndex;
                             var divIndex = index / 1000;
@@ -97,7 +91,12 @@ public class Day14 : AoCDay {
                             results.Add(realIndex);
                             triplets[idx] = '\0';
 
-                            idx = triplets.AsSpan().IndexOf(hexHash[i]);
+                            var newIdx = triplets.Slice(idx).IndexOf(hexHash[i]);
+                            if (newIdx != -1) {
+                                idx += newIdx;
+                            } else {
+                                idx = -1;
+                            }
                         }
                     }
                 } else {

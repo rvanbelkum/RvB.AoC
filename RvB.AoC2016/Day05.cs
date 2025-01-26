@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using RvB.Encryption;
 
 namespace RvB.AoC2016;
 
@@ -9,7 +9,7 @@ public class Day05 : AoCDay {
         var result = string.Empty;
         var index = 0;
         while (result.Length < 8) {
-            var hash = MD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{doorId}{index++}"));
+            var hash = FastMD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{doorId}{index++}"));
             if (hash[0] == 0 && hash[1] == 0 && hash[2] < 16) {
                 if (hash[2] >= 10) {
                     result += (char)(hash[2] - 10 + 'a');
@@ -28,7 +28,7 @@ public class Day05 : AoCDay {
         var index = 0;
         int found = 0;
         while (found < 8) {
-            var hash = MD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{doorId}{index++}"));
+            var hash = FastMD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{doorId}{index++}"));
             if (hash[0] == 0 && hash[1] == 0 && hash[2] < 8) {
                 if (result[hash[2]] != '\0')
                     continue;
