@@ -43,6 +43,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvB.AoC2024", "RvB.AoC2024\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvB.Trees", "..\RvB.Common\RvB.Trees\RvB.Trees.csproj", "{E53024C0-474C-44E7-8A70-B7032B52E81A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvB.Encryption", "..\RvB.Common\RvB.Encryption\RvB.Encryption.csproj", "{EA72298F-C0EF-462F-8DBB-13E3CDABC62E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -125,6 +127,10 @@ Global
 		{E53024C0-474C-44E7-8A70-B7032B52E81A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E53024C0-474C-44E7-8A70-B7032B52E81A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E53024C0-474C-44E7-8A70-B7032B52E81A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA72298F-C0EF-462F-8DBB-13E3CDABC62E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA72298F-C0EF-462F-8DBB-13E3CDABC62E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA72298F-C0EF-462F-8DBB-13E3CDABC62E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA72298F-C0EF-462F-8DBB-13E3CDABC62E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -137,6 +143,7 @@ Global
 		{07B2C419-D121-425E-A54C-0A7F3A5AF25C} = {518C61AB-E0DC-4238-B67A-C14284ADC8BF}
 		{7A187B66-C472-40DA-AB53-C98528D99420} = {518C61AB-E0DC-4238-B67A-C14284ADC8BF}
 		{E53024C0-474C-44E7-8A70-B7032B52E81A} = {518C61AB-E0DC-4238-B67A-C14284ADC8BF}
+		{EA72298F-C0EF-462F-8DBB-13E3CDABC62E} = {518C61AB-E0DC-4238-B67A-C14284ADC8BF}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D923456E-349B-453B-8CC2-E310E7738E87}
