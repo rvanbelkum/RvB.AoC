@@ -25,9 +25,7 @@ public class Day05 : AoCDay {
         int found = 0;
         while (found < 8) {
             var hash = FastMD5.HashData($"{doorId}{index++}");
-            if (hash[0] == 0 && hash[1] == 0 && hash[2] < 8) {
-                if (result[hash[2]] != '\0')
-                    continue;
+            if (hash[0] == 0 && hash[1] == 0 && hash[2] < 8 && result[hash[2]] == '\0') {
                 result[hash[2]] = FastMD5.HexChar[hash[3] >> 4];
                 found += 1;
             }
