@@ -158,6 +158,7 @@ internal class Program {
                     new() { Title = "Part 2", Alignment = Alignment.Right, Color = ConsoleColor.White }
                     ]) {
                 BorderColor = ConsoleColor.Cyan,
+                BorderStyle = BorderStyle.DoubleOutside,
                 HorizontalPadding = 2,
                 DefaultHeaderAlignment = Alignment.Center
             };
