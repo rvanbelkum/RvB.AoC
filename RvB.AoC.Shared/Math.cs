@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace RvB.AoC.Shared;
 
@@ -23,6 +24,7 @@ public static class MathEx {
         return max;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static T Modulo<T>(this T number, T divisor) where T : INumber<T> {
         var m = number % divisor;
         if (m.CompareTo(T.Zero) < 0)
@@ -30,6 +32,7 @@ public static class MathEx {
         return m;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int GetDigitCount(this int n) {
         return int.Abs(n) switch {
             < 10 => 1,
@@ -45,6 +48,7 @@ public static class MathEx {
         };
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int GetDigitCount(this long n) {
         return long.Abs(n) switch {
             < 10L => 1,
@@ -70,9 +74,6 @@ public static class MathEx {
     }
 
     public static long Pow(long num, int exp) {
-        if (num == 2 && exp == 8) {
-            ;
-        }
         var result = 1L;
         while (exp > 0) {
             if ((exp & 1) == 1) {
