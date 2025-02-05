@@ -9,6 +9,12 @@ public enum Alignment {
     Right,
 }
 
+public enum BorderStyle {
+    Single,
+    Double,
+    DoubleOutside
+}
+
 public class ASCIITableColumn {
     internal int? _width;
 
@@ -38,6 +44,8 @@ public class ASCIITableOptions : IEnumerable<(ASCIITableColumn Column, int Index
 
     public int DefaultColumnWidth { get; init; } = 8;
 
+    public BorderStyle BorderStyle { get; init; } = BorderStyle.Single;
+
     public ConsoleColor HeaderColor { get; init; } = Console.ForegroundColor;
 
     public ConsoleColor BorderColor { get; init; } = Console.ForegroundColor;
@@ -58,7 +66,7 @@ public class ASCIITableOptions : IEnumerable<(ASCIITableColumn Column, int Index
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public string ColumnTitle(ASCIITableColumn column)
+    public static string ColumnTitle(ASCIITableColumn column)
         => column.Title ?? string.Empty;
 
     public Alignment HeaderAlignment(ASCIITableColumn column)
@@ -78,9 +86,53 @@ public class ASCIITable {
     private readonly ASCIITableOptions _options;
     private readonly string _horizontalPadding;
     private bool _drawnHeader = false;
+    private Borders _borders;
+
+    private struct Border {
+        public char Left;
+        public char Inner;
+        public char Right;
+        public char Horz;
+
+        public Border(char left, char inner, char right, char horz) {
+            Left = left;
+            Inner = inner;
+            Right = right;
+            Horz = horz;
+        }
+    }
+
+    private struct Borders {
+        public Border TopBorder;
+        public Border InnerBorder;
+        public Border BottomBorder;
+        public Border DataBorder;
+    }
+
+    private static readonly Dictionary<BorderStyle, Borders> s_borders = new() {
+        [BorderStyle.Single] = new() {
+            TopBorder = new('┌', '┬', '┐', '─'),
+            InnerBorder = new('├', '┼', '┤', '─'),
+            BottomBorder = new('└', '┴', '┘', '─'),
+            DataBorder = new('│', '│', '│', ' ')
+        },
+        [BorderStyle.Double] = new() {
+            TopBorder = new('╔', '╦', '╗', '═'),
+            InnerBorder = new('╠', '╬', '╣', '═'),
+            BottomBorder = new('╚', '╩', '╝', '═'),
+            DataBorder = new('║', '║', '║', ' ')
+        },
+        [BorderStyle.DoubleOutside] = new() {
+            TopBorder = new('╔', '╤', '╗', '═'),
+            InnerBorder = new('╟', '┼', '╢', '─'),
+            BottomBorder = new('╚', '╧', '╝', '═'),
+            DataBorder = new('║', '│', '║', ' ')
+        }
+    };
 
     public ASCIITable(ASCIITableOptions options) {
         _options = options;
+        _borders = s_borders[_options.BorderStyle];
         _horizontalPadding = new string(' ', options.HorizontalPadding);
     }
 
@@ -88,21 +140,21 @@ public class ASCIITable {
         if (_drawnHeader) {
             throw new Exception("Header already drawn");
         }
-        DrawHorizontalBorder(['┌', '┬', '┐']);
-        Write("│", _options.BorderColor);
+        DrawHorizontalBorder(_borders.TopBorder);
+        Write(_borders.DataBorder.Left, _options.BorderColor);
         Write(_horizontalPadding);
         foreach (var (column, columnIndex) in _options) {
-            var header = Align(_options.ColumnTitle(column), _options.ColumnWidth(column), _options.HeaderAlignment(column));
+            var header = Align(ASCIITableOptions.ColumnTitle(column), _options.ColumnWidth(column), _options.HeaderAlignment(column));
             Write(header, _options.HeaderColor);
             if (columnIndex < _options.ColumnCount - 1) {
                 Write(_horizontalPadding);
-                Write("│", _options.BorderColor);
+                Write(_borders.DataBorder.Inner, _options.BorderColor);
                 Write(_horizontalPadding);
             }
         }
         Write(_horizontalPadding);
-        WriteLine("│", _options.BorderColor);
-        DrawHorizontalBorder(['├', '┼', '┤']);
+        WriteLine(_borders.DataBorder.Right, _options.BorderColor);
+        DrawHorizontalBorder(_borders.InnerBorder);
         _drawnHeader = true;
     }
 
@@ -111,33 +163,33 @@ public class ASCIITable {
             throw new ArgumentException("Wrong number of cells", nameof(cells));
         }
         if (!_drawnHeader) {
-            DrawHorizontalBorder(['┌', '┬', '┐']);
+            DrawHorizontalBorder(_borders.TopBorder);
             _drawnHeader = true;
         }
-        Write("│", _options.BorderColor);
+        Write(_borders.DataBorder.Left, _options.BorderColor);
         Write(_horizontalPadding);
         foreach (var (column, columnIndex) in _options) {
             var cell = Align(cells[columnIndex], _options.ColumnWidth(column), _options.ColumnAlignment(column));
             Write(cell, _options.ColumnColor(column));
             if (columnIndex < cells.Length - 1) {
                 Write(_horizontalPadding);
-                Write("│", _options.BorderColor);
+                Write(_borders.DataBorder.Inner, _options.BorderColor);
                 Write(_horizontalPadding);
             }
         }
         Write(_horizontalPadding);
-        WriteLine("│", _options.BorderColor);
+        WriteLine(_borders.DataBorder.Right, _options.BorderColor);
     }
 
     public void DrawFooter() {
-        DrawHorizontalBorder(['└', '┴', '┘']);
+        DrawHorizontalBorder(_borders.BottomBorder);
     }
 
     public static void DrawTable(ASCIITableOptions options, IEnumerable<string[]> rows) {
         foreach (var (column, columnIndex) in options) {
             if (column._width == null) {
                 var width = 1;
-                width = Math.Max(width, options.ColumnTitle(column).Length);
+                width = Math.Max(width, ASCIITableOptions.ColumnTitle(column).Length);
                 foreach (var row in rows) {
                     if (columnIndex < row.Length) {
                         width = Math.Max(width, row[columnIndex].Length);
@@ -154,31 +206,31 @@ public class ASCIITable {
         table.DrawFooter();
     }
 
-    private static string Align(string text, int width, Alignment alignment) {
+    private string Align(string text, int width, Alignment alignment) {
         if (text.Length > width) {
             return text[..width];
         }
         if (text.Length < width) {
             return alignment switch {
-                Alignment.Left => text.PadRight(width),
-                Alignment.Center => text.PadLeft(text.Length + (width - text.Length) / 2).PadRight(width),
-                Alignment.Right => text.PadLeft(width),
+                Alignment.Left => text.PadRight(width, _borders.DataBorder.Horz),
+                Alignment.Center => text.PadLeft(text.Length + (width - text.Length) / 2, _borders.DataBorder.Horz).PadRight(width, _borders.DataBorder.Horz),
+                Alignment.Right => text.PadLeft(width, _borders.DataBorder.Horz),
                 _ => throw new NotImplementedException(),
             };
         }
         return text;
     }
 
-    private void DrawHorizontalBorder(char[] chars) {
-        Write(chars[0], _options.BorderColor);
+    private void DrawHorizontalBorder(Border border) {
+        Write(border.Left, _options.BorderColor);
         foreach (var (column, columnIndex) in _options) {
             var width = _options.ColumnWidth(column);
-            Write(new string('─', width + 2 * _options.HorizontalPadding), _options.BorderColor);
+            Write(new string(border.Horz, width + 2 * _options.HorizontalPadding), _options.BorderColor);
             if (columnIndex < _options.ColumnCount - 1) {
-                Write(chars[1], _options.BorderColor);
+                Write(border.Inner, _options.BorderColor);
             }
         }
-        Write(chars[2], _options.BorderColor);
+        Write(border.Right, _options.BorderColor);
         WriteLine();
     }
 }
