@@ -34,10 +34,10 @@ public class Day21 : AoCDay {
     private static long[] ProcessInfinite(Grid<char> grid, GridPos start, int[] stepCounts) {
         long[] result = new long[stepCounts.Length];
         int idx = 0;
-        HashSet<GridPos> lastCells = [start];
+        HashSet<GridPos> lastCells = new(131072) { start };
+        HashSet<GridPos> nextLastCells = new(131072);
         var max = stepCounts.Max();
         for (int step = 1; step <= max; step++) {
-            HashSet<GridPos> nextLastCells = [];
             foreach (var lastPos in lastCells) {
                 foreach (var delta in Neighbors.GetOrthogonalNeighbors(lastPos)) {
                     var (col, row) = delta;
@@ -47,13 +47,13 @@ public class Day21 : AoCDay {
                     if ((uint)row >= (uint)grid.Height) {
                         row = row.Modulo(grid.Height);
                     }
-                    var neighbor = grid[col, row];
-                    if (neighbor == '.') {
+                    if (grid[col, row] == '.') {
                         nextLastCells.Add(delta);
                     }
                 }
             }
-            lastCells = nextLastCells;
+            (lastCells, nextLastCells) = (nextLastCells, lastCells);
+            nextLastCells.Clear();
             if (step == stepCounts[idx]) {
                 result[idx++] = lastCells.Count;
             }
