@@ -21,8 +21,18 @@ public static class Display {
         Console.ResetColor();
     }
 
+    public static void WriteLine(char ch) {
+        Console.WriteLine(ch);
+    }
+
     public static void WriteLine(string text) {
         Console.WriteLine(text);
+    }
+
+    public static void WriteLine(char ch, ConsoleColor foreGroundColor) {
+        Console.ForegroundColor = foreGroundColor;
+        Console.WriteLine(ch);
+        Console.ResetColor();
     }
 
     public static void WriteLine(string text, ConsoleColor foreGroundColor) {
