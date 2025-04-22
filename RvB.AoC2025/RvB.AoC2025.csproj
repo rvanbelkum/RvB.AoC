@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net9.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+		<None Include="..\RvB.AoC\BrandNewDay.ps1" Link="BrandNewDay.ps1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Assets\*.txt">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\RvB.Common\RvB.Collections\RvB.Collections.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
+		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -1,4 +1,4 @@
-﻿$year = 2024
+﻿$year = 2025
 
 $rootPath = $PSScriptRoot
 $YearPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($PSScriptRoot, "..\RvB.AoC$year"))
