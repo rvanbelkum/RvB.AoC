@@ -158,50 +158,50 @@ public static class MathEx {
     }
 
     /// <summary>
-    /// Get the integer factors of <paramref name="n"/> including <typeparamref name="T"/>.One and n.
+    /// Get the integer factors of <paramref name="number"/> including <typeparamref name="T"/>.One and <paramref name="number"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="n"></param>
+    /// <param name="number"></param>
     /// <returns></returns>
-    public static IEnumerable<T> GetFactors<T>(T n) where T : IBinaryInteger<T> {
-        return GetFactors(n, false);
+    public static IEnumerable<T> GetFactors<T>(T number) where T : IBinaryInteger<T> {
+        return GetFactors(number, false);
     }
 
     /// <summary>
-    /// Get the integer factors of <paramref name="n"/> excluding <typeparamref name="T"/>.One and n.
+    /// Get the integer factors of <paramref name="number"/> excluding <typeparamref name="T"/>.One and <paramref name="number"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="n"></param>
+    /// <param name="number"></param>
     /// <returns></returns>
-    public static IEnumerable<T> GetProperFactors<T>(T n) where T : IBinaryInteger<T> {
-        return GetFactors(n, true);
+    public static IEnumerable<T> GetProperFactors<T>(T number) where T : IBinaryInteger<T> {
+        return GetFactors(number, true);
     }
 
     /// <summary>
-    /// Get the factor count of <paramref name="n"/> including <typeparamref name="T"/>.One and n.
+    /// Get the factor count of <paramref name="number"/> including <typeparamref name="T"/>.One and <paramref name="number"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="n"></param>
+    /// <param name="number"></param>
     /// <returns></returns>
-    public static int GetFactorCount<T>(T n) where T : IBinaryInteger<T> {
-        return GetFactorCount(n, false);
+    public static int GetFactorCount<T>(T number) where T : IBinaryInteger<T> {
+        return GetFactorCount(number, false);
     }
 
     /// <summary>
-    /// Get the factor count of <paramref name="n"/> excluding <typeparamref name="T"/>.One and n.
+    /// Get the factor count of <paramref name="number"/> excluding <typeparamref name="T"/>.One and <paramref name="number"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    /// <param name="n"></param>
+    /// <param name="number"></param>
     /// <returns></returns>
-    public static int GetProperFactorCount<T>(T n) where T : IBinaryInteger<T> {
-        return GetFactorCount(n, true);
+    public static int GetProperFactorCount<T>(T number) where T : IBinaryInteger<T> {
+        return GetFactorCount(number, true);
     }
 
-    private static IEnumerable<T> GetFactors<T>(T n, bool proper) where T : IBinaryInteger<T> {
-        n = T.Abs(n);
-        if (n == T.Zero)
+    private static IEnumerable<T> GetFactors<T>(T number, bool proper) where T : IBinaryInteger<T> {
+        number = T.Abs(number);
+        if (number == T.Zero)
             yield break;
-        if (n == T.One) {
+        if (number == T.One) {
             yield return T.One;
             yield break;
         }
@@ -210,8 +210,8 @@ public static class MathEx {
         var factors = new List<T>();
         T i = T.One;
         i++;
-        while (i * i <= n) {
-            var (d, r) = T.DivRem(n, i);
+        while (i * i <= number) {
+            var (d, r) = T.DivRem(number, i);
             if (r == T.Zero) {
                 yield return i;
                 if (d != i)
@@ -222,20 +222,20 @@ public static class MathEx {
         for (int j = factors.Count - 1; j >= 0; --j)
             yield return factors[j];
         if (!proper)
-            yield return n;
+            yield return number;
     }
 
-    private static int GetFactorCount<T>(T n, bool proper) where T : IBinaryInteger<T> {
-        n = T.Abs(n);
-        if (n == T.Zero)
+    private static int GetFactorCount<T>(T number, bool proper) where T : IBinaryInteger<T> {
+        number = T.Abs(number);
+        if (number == T.Zero)
             return 0;
-        if (n == T.One)
+        if (number == T.One)
             return 1;
         int factors = 0;
         T i = T.One;
         i++;
-        while (i * i <= n) {
-            var (d, r) = T.DivRem(n, i);
+        while (i * i <= number) {
+            var (d, r) = T.DivRem(number, i);
             if (r == T.Zero) {
                 factors += 1;
                 if (d != i)
