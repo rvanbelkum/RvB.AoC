@@ -2,14 +2,6 @@
 
 namespace RvB.AoC.Shared;
 
-#if NEW
-using SplitEnumerable = ValueEnumerable<Split, ReadOnlySpan<char>>;
-using SplitEnumerator = ValueEnumerator<Split, ReadOnlySpan<char>>;
-#else
-using SplitEnumerable = SpanSplitEnumerable;
-using SplitEnumerator = SpanSplitEnumerable;
-#endif
-
 public class PuzzleInput : IEnumerable<char> {
     private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
     private static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
