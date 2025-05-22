@@ -5,12 +5,12 @@ global using RvB.AoC.Shared;
 global using RvB.Collections;
 #if NEW
 global using RvB.Spans.SpanLinq;
-global using SplitEnumerable = RvB.Spans.SpanLinq.ValueEnumerable<RvB.Spans.SpanLinq.Split, System.ReadOnlySpan<char>>;
-global using SplitEnumerator = RvB.Spans.SpanLinq.ValueEnumerator<RvB.Spans.SpanLinq.Split, System.ReadOnlySpan<char>>;
+global using RvBSplitEnumerable = RvB.Spans.SpanLinq.SpanEnumerable<RvB.Spans.SpanLinq.SplitEnumerator, System.ReadOnlySpan<char>>;
+global using RvBSplitEnumerator = RvB.Spans.SpanLinq.SpanEnumerator<RvB.Spans.SpanLinq.SplitEnumerator, System.ReadOnlySpan<char>>;
 #else
 global using RvB.Spans;
-global using SplitEnumerable = RvB.Spans.SpanSplitEnumerable;
-global using SplitEnumerator = RvB.Spans.SpanSplitEnumerable;
+global using RvBSplitEnumerable = RvB.Spans.SpanSplitEnumerable;
+global using RvBSplitEnumerator = RvB.Spans.SpanSplitEnumerable;
 #endif
 global using RvB.Graphs;
 global using RvB.Grids;
