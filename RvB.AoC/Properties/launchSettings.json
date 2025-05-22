@@ -4,7 +4,11 @@
       "commandName": "Project",
       "commandLineArgs": "-y 2023 -d 21,22,23 -w -b 1"
     },
-    "RvB.AoC.All": {
+    "RvB.AoC.All.1": {
+      "commandName": "Project",
+      "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024 -a -w -b 1"
+    },
+    "RvB.AoC.All.5": {
       "commandName": "Project",
       "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024 -a -w -b 5"
     }
