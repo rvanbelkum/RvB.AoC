@@ -18,7 +18,7 @@ public static class SpanEnumeratorExtensions {
         throw new NotSupportedException();
     }
 
-    public static List<T> ToNumberList<T>(this SpanEnumerable<Reverse<SplitEnumerator, ReadOnlySpan<char>>, ReadOnlySpan<char>> source, IFormatProvider? provider = null)
+    public static List<T> ToNumberList<T>(this RvBSplitReverseEnumerable source, IFormatProvider? provider = null)
         where T : INumber<T> {
 
         if (typeof(T) == typeof(int)) {
@@ -37,7 +37,7 @@ public static class SpanEnumeratorExtensions {
         return [.. source.ToNumberList<T>(provider)];
     }
 
-    public static T[] ToNumberArray<T>(this SpanEnumerable<Reverse<SplitEnumerator, ReadOnlySpan<char>>, ReadOnlySpan<char>> source, IFormatProvider? provider = null)
+    public static T[] ToNumberArray<T>(this RvBSplitReverseEnumerable source, IFormatProvider? provider = null)
         where T : INumber<T> {
         return [.. source.ToNumberList<T>(provider)];
     }
