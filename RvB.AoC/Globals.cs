@@ -4,9 +4,9 @@
 global using RvB.AoC.Shared;
 global using RvB.Collections;
 #if NEW
-global using RvB.Spans.SpanLinq;
-global using RvBSplitEnumerable = RvB.Spans.SpanLinq.SpanEnumerable<RvB.Spans.SpanLinq.SplitEnumerator, System.ReadOnlySpan<char>>;
-global using RvBSplitEnumerator = RvB.Spans.SpanLinq.SpanEnumerator<RvB.Spans.SpanLinq.SplitEnumerator, System.ReadOnlySpan<char>>;
+global using RvB.Span;
+global using RvBSplitEnumerable = RvB.Span.SpanEnumerable<RvB.Span.SplitEnumerator, System.ReadOnlySpan<char>>;
+global using RvBSplitEnumerator = RvB.Span.SpanEnumerator<RvB.Span.SplitEnumerator, System.ReadOnlySpan<char>>;
 #else
 global using RvB.Spans;
 global using RvBSplitEnumerable = RvB.Spans.SpanSplitEnumerable;
