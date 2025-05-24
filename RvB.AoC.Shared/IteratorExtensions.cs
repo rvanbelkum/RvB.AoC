@@ -44,8 +44,7 @@ public static class IteratorExtensions {
     }
 
 
-    public static bool TryTakeStrings<TIterator>(this Iterator<TIterator, ReadOnlySpan<char>> source, [MaybeNullWhen(false)] out string item1)
-    where TIterator : struct, IIterator<ReadOnlySpan<char>>, allows ref struct {
+    public static bool TryTakeStrings(this RvBSplitEnumerator source, [MaybeNullWhen(false)] out string item1) {
         if (source.TryTake(out var r1)) {
             item1 = r1.ToString();
             return true;
@@ -54,8 +53,7 @@ public static class IteratorExtensions {
         return false;
     }
 
-    public static bool TryTakeStrings<TIterator>(this Iterator<TIterator, ReadOnlySpan<char>> source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2)
-        where TIterator : struct, IIterator<ReadOnlySpan<char>>, allows ref struct {
+    public static bool TryTakeStrings(this RvBSplitEnumerator source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2) {
         if (source.TryTake(out var r1, out var r2)) {
             item1 = r1.ToString();
             item2 = r2.ToString();
@@ -65,8 +63,7 @@ public static class IteratorExtensions {
         return false;
     }
 
-    public static bool TryTakeStrings<TIterator>(this Iterator<TIterator, ReadOnlySpan<char>> source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2, [MaybeNullWhen(false)] out string item3)
-        where TIterator : struct, IIterator<ReadOnlySpan<char>>, allows ref struct {
+    public static bool TryTakeStrings(this RvBSplitEnumerator source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2, [MaybeNullWhen(false)] out string item3) {
         if (source.TryTake(out var r1, out var r2, out var r3)) {
             item1 = r1.ToString();
             item2 = r2.ToString();
@@ -77,8 +74,7 @@ public static class IteratorExtensions {
         return false;
     }
 
-    public static bool TryTakeStrings<TIterator>(this Iterator<TIterator, ReadOnlySpan<char>> source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2, [MaybeNullWhen(false)] out string item3, [MaybeNullWhen(false)] out string item4)
-        where TIterator : struct, IIterator<ReadOnlySpan<char>>, allows ref struct {
+    public static bool TryTakeStrings(this RvBSplitEnumerator source, [MaybeNullWhen(false)] out string item1, [MaybeNullWhen(false)] out string item2, [MaybeNullWhen(false)] out string item3, [MaybeNullWhen(false)] out string item4) {
         if (source.TryTake(out var r1, out var r2, out var r3, out var r4)) {
             item1 = r1.ToString();
             item2 = r2.ToString();
@@ -90,7 +86,7 @@ public static class IteratorExtensions {
         return false;
     }
 
-    public static (int Count, int MinLength, int MaxLength) GetCountAndMinMaxLength(this Iterator<SplitIterator, ReadOnlySpan<char>> source) {
+    public static (int Count, int MinLength, int MaxLength) GetCountAndMinMaxLength(this RvBSplitEnumerator source) {
         int count = 0;
         int minLength = int.MaxValue;
         int maxLength = int.MinValue;
