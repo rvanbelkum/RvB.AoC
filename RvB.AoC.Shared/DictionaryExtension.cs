@@ -1,51 +1,68 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace RvB.AoC.Shared;
 
 public static class DictionaryExtension {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void AddOrUpdate<T, U>(this Dictionary<T, U> dict, T key, U value) where U : INumber<U> where T : notnull {
-        if (!dict.TryGetValue(key, out var currentValue)) {
-            dict[key] = value;
+    public static void AddOrUpdate<TKey, TValue>(this Dictionary<TKey, TValue> dict, TKey key, TValue value)
+        where TKey : notnull
+        where TValue : notnull, INumber<TValue> {
+
+        ref var existingValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+        if (exists) {
+            existingValue = existingValue! + value;
         } else {
-            dict[key] = currentValue + value;
+            existingValue = value;
         }
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static U GetOrAdd<T, U>(this Dictionary<T, U> dict, T key, Func<U> create) where T : notnull {
-        if (!dict.TryGetValue(key, out var currentValue)) {
-            currentValue = create();
-            dict[key] = currentValue;
+    public static TValue GetOrAdd<TKey, TValue>(this Dictionary<TKey, TValue> dict, TKey key, Func<TValue> create)
+        where TKey : notnull
+        where TValue : notnull {
+
+        ref var existingValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+        if (!exists) {
+            var currentValue = create();
+            existingValue = currentValue;
         }
-        return currentValue;
+        return existingValue!;
     }
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void AddOrUpdate<T>(this Dictionary<T, int> dict, T key, int value) where T : notnull {
-        if (!dict.TryGetValue(key, out var currentValue)) {
-            dict[key] = value;
-        } else {
-            dict[key] = currentValue + value;
-        }
-    }
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public static void AddOrUpdate<TKey>(this Dictionary<TKey, int> dict, TKey key, int value)
+    //    where TKey : notnull {
+
+    //    if (!dict.TryGetValue(key, out var currentValue)) {
+    //        dict[key] = value;
+    //    } else {
+    //        dict[key] = currentValue + value;
+    //    }
+    //}
+
+    //[MethodImpl(MethodImplOptions.AggressiveInlining)]
+    //public static void AddOrUpdate<TKey>(this Dictionary<TKey, long> dict, TKey key, long value)
+    //    where TKey : notnull {
+        
+    //    if (!dict.TryGetValue(key, out var currentValue)) {
+    //        dict[key] = value;
+    //    } else {
+    //        dict[key] = currentValue + value;
+    //    }
+    //}
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void AddOrUpdate<T>(this Dictionary<T, long> dict, T key, long value) where T : notnull {
-        if (!dict.TryGetValue(key, out var currentValue)) {
-            dict[key] = value;
-        } else {
-            dict[key] = currentValue + value;
-        }
-    }
+    public static void AddOrUpdate<TKey, TValue, TCollection>(this Dictionary<TKey, TCollection> dict, TKey key, TValue value)
+        where TKey : notnull
+        where TCollection : ICollection<TValue>, new() {
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static void AddOrUpdate<TKey, TValue, TCollection>(this Dictionary<TKey, TCollection> dict, TKey key, TValue value) where TKey : notnull where TCollection : ICollection<TValue>, new() {
-        if (dict.TryGetValue(key, out var set)) {
-            set.Add(value);
+        ref var existingValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, key, out var exists);
+        if (exists) {
+            existingValue!.Add(value);
         } else {
-            dict[key] = [value];
+            existingValue = [value];
         }
     }
 }

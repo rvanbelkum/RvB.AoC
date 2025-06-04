@@ -11,9 +11,11 @@ public enum HandleOutput {
 public class AoCDay {
     public HandleOutput HandleOutput { get; set; } = HandleOutput.Validate;
 
-    public (object? Result, long? TimeInMs) DoPart1(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 1", input, Part1, microSeconds, benchmark);
+    public (object? Result, long? TimeInMs) DoPart1(PuzzleInput input, bool microSeconds, int benchmark)
+        => DoPart("Part 1", input, Part1, microSeconds, benchmark);
 
-    public (object? Result, long? TimeInMs) DoPart2(PuzzleInput input, bool microSeconds, int benchmark) => DoPart("Part 2", input, Part2, microSeconds, benchmark);
+    public (object? Result, long? TimeInMs) DoPart2(PuzzleInput input, bool microSeconds, int benchmark)
+        => DoPart("Part 2", input, Part2, microSeconds, benchmark);
 
     private static (object? Result, long? TimeInMs) DoPart(string name, PuzzleInput input, Func<PuzzleInput, object?> part, bool microSeconds, int benchmark) {
         WriteLine($"\t{name}", ConsoleColor.Yellow);

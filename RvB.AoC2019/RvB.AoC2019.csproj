@@ -23,7 +23,6 @@
 		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Span\RvB.Span.csproj" />
 		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
 	</ItemGroup>
 </Project>

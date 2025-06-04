@@ -27,7 +27,7 @@ public class PuzzleInput : IEnumerable<char> {
 
     public string AsString() => _text;
 
-    public RvBSplitEnumerator GetLines(SpanSplitOptions splitOptions = SpanSplitOptions.None)
+    public SpanSplitEnumerable GetLines(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
 
     public IEnumerator<char> GetEnumerator() => ((IEnumerable<char>)_text).GetEnumerator();
@@ -65,10 +65,10 @@ public ref struct PuzzleSection {
 
     public readonly ReadOnlySpan<char> AsSpan() => _text;
 
-    public readonly RvBSplitEnumerator GetLines()
+    public readonly SpanSplitEnumerable GetLines()
         => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions);
 
-    public readonly RvBSplitEnumerator GetEnumerator()
+    public readonly SpanSplitEnumerable GetEnumerator()
         => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions).GetEnumerator();
 
     public override readonly string ToString() => _text.ToString();
@@ -186,7 +186,7 @@ public ref struct PuzzleSections {
     public readonly SectionEnumerator GetEnumerator() => _enumerator;
 
     public ref struct SectionEnumerator {
-        private RvBSplitEnumerator _enumerator;
+        private SpanSplitEnumerable _enumerator;
 
         internal SectionEnumerator(ReadOnlySpan<char> text, string[] separators, SpanSplitOptions splitOptions) : this() {
             _enumerator = text.SplitAnySpan(separators, splitOptions).GetEnumerator();
