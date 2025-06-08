@@ -1,4 +1,5 @@
 using RvB.AoC.Shared.New;
+using RvB.Span;
 
 namespace RvB.AoC2025;
 
