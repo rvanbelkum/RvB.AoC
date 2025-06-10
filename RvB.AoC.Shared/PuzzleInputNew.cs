@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 using RvB.Span;
-using RvBSplitEnumeratorNew = RvB.Span.Iterable<RvB.Span.SplitIterator, RvB.Span.StringRange>;
+using RvBSplitEnumeratorNew = RvB.Span.Iterable<RvB.Span.Split, RvB.Span.StringRange>;
 using static RvB.AoC.Shared.Display;
 
 namespace RvB.AoC.Shared.New;
