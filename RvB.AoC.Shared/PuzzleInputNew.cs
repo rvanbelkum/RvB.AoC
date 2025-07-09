@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using RvB.Span;
 using RvBSplitEnumeratorNew = RvB.Span.Iterable<RvB.Span.Split, RvB.Span.StringRange>;
-using static RvB.AoC.Shared.Display;
+using static RvB.Utils.Display;
+using static System.Console;
 
 namespace RvB.AoC.Shared.New;
 

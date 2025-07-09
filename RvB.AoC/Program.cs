@@ -2,11 +2,13 @@
 global using System.Diagnostics;
 global using RvB.AoC.Shared;
 global using RvB.AoC.Shared.New;
-global using static RvB.AoC.Shared.Display;
+global using static RvB.Utils.Display;
+global using static System.Console;
 #pragma warning restore IDE0005
 
 using System.Reflection;
 using RvB.CommandLine;
+using RvB.Utils;
 
 namespace RvB.AoC;
 

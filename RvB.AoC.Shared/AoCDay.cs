@@ -1,4 +1,5 @@
-﻿using static RvB.AoC.Shared.Display;
+﻿using static RvB.Utils.Display;
+using static System.Console;
 
 namespace RvB.AoC.Shared;
 
