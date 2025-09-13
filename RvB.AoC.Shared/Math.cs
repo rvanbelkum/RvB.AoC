@@ -4,6 +4,14 @@ using System.Runtime.CompilerServices;
 namespace RvB.AoC.Shared;
 
 public static class MathEx {
+    public static T Abs<T>(this T value) where T : INumber<T> {
+        return T.Abs(value);
+    }
+
+    public static int Sign<T>(this T value) where T : INumber<T> {
+        return T.Sign(value);
+    }
+
     public static T Min<T>(ReadOnlySpan<T> values) where T : INumber<T> {
         if (values.Length == 0)
             throw new ArgumentNullException(nameof(values));
