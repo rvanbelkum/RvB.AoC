@@ -128,7 +128,7 @@ public class Benchmark {
 
         var deviations = Deviations(values).ToArray();
         var meanDeviation = deviations.Sum(t => Math.Abs(t.Item2)) / values.Count();
-        return (long)deviations.Where(t => t.Item2 > 0 || Math.Abs(t.Item2) <= meanDeviation).Average(t => t.Item1);
+        return (long)deviations.AsEnumerable().Where(t => t.Item2 > 0 || Math.Abs(t.Item2) <= meanDeviation).Average(t => t.Item1);
     }
 
     private static IEnumerable<(long, long)> Deviations(IEnumerable<long> values) {

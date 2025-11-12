@@ -30,11 +30,11 @@ public class Day05 : AoCDay {
             var to = int.Parse(match.Groups[3].Value);
 
             for (int i = 0; i < n; ++i) {
-                stacks[to-1].Push(stacks[from-1].Pop());
+                stacks[to - 1].Push(stacks[from - 1].Pop());
             }
         }
 
-        return string.Join("", stacks.Select(s => s.Pop()));
+        return string.Join("", stacks.AsEnumerable().Select(s => s.Pop()));
     }
 
     public override object Part2(PuzzleInput input) {
@@ -72,6 +72,6 @@ public class Day05 : AoCDay {
             }
         }
 
-        return string.Join("", stacks.Select(s => s.Pop()));
+        return string.Join("", stacks.AsEnumerable().Select(s => s.Pop()));
     }
 }

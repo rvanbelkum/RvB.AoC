@@ -220,7 +220,7 @@ public class Day17 : AoCDay {
                         passNr += 1;
                         if (passNr == pass.Length) {
                             for (int i = 0; i < pass.Length; ++i) {
-                                File.WriteAllLines(@$"c:\temp\pass{i}.txt", pass[i].Select(p => p.ToString()));
+                                File.WriteAllLines(@$"c:\temp\pass{i}.txt", pass[i].AsEnumerable().Select(p => p.ToString()));
                             }
                             Debugger.Break();
                         }

@@ -79,6 +79,6 @@ public class Day16 : AoCDay {
                 inputArray[location] = count;
             }
         }
-        return string.Join("", inputArray[..8].Select(n => n % 10));
+        return string.Join("", inputArray[..8].AsEnumerable().Select(n => n % 10));
     }
 }

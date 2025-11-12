@@ -11,7 +11,7 @@ public class Day06 : AoCDay {
                 counts[i][line[i] - 'a'] += 1;
             }
         }
-        return string.Join("", counts.Select(c => (char)(c.Select((n, i) => new { n, i }).OrderByDescending(ni => ni.n).First().i + 'a')));
+        return string.Join("", counts.AsEnumerable().Select(c => (char)(c.Select((n, i) => new { n, i }).OrderByDescending(ni => ni.n).First().i + 'a')));
     }
 
     public override object? Part2(PuzzleInput input) {
@@ -24,6 +24,6 @@ public class Day06 : AoCDay {
                 counts[i][line[i] - 'a'] += 1;
             }
         }
-        return string.Join("", counts.Select(c => (char)(c.Select((n, i) => new { n, i }).OrderBy(ni => ni.n).First().i + 'a')));
+        return string.Join("", counts.AsEnumerable().Select(c => (char)(c.Select((n, i) => new { n, i }).OrderBy(ni => ni.n).First().i + 'a')));
     }
 }

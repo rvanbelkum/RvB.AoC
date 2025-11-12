@@ -120,7 +120,7 @@ public class Day15 : AoCDay {
                     goto case Status.BacktrackFinished;
                 }
                 case Status.BacktrackFinished: {
-                    var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.OrthogonalNeighbors)
+                    var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.OrthogonalNeighbors).AsEnumerable()
                         .Where(neighbor => !visited.ContainsKey(neighbor));
                     if (candidates.Any()) {
                         direction = GetDirection(currentPosition, candidates.First());

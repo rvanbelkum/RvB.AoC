@@ -57,7 +57,7 @@ public class Day23 : AoCDay {
         public Room[] Rooms;
 
 
-        public string Id => $"{string.Join("", HallTiles.Select(Map))}|{string.Join("", Rooms.Select(r => string.Join("", r.Slots.Select(Map))))}";
+        public string Id => $"{string.Join("", HallTiles.AsEnumerable().Select(Map))}|{string.Join("", Rooms.AsEnumerable().Select(r => string.Join("", r.Slots.AsEnumerable().Select(Map))))}";
 
         public State(Room[] rooms) {
             HallTiles = Enumerable.Range(0, 11).Select(_ => AmphipodType.NONE).ToArray();
@@ -141,7 +141,7 @@ public class Day23 : AoCDay {
          */
         public void Print() {
             Console.WriteLine(new string('#', HallTiles.Length + 2));
-            Console.WriteLine($"#{string.Join("", HallTiles.Select(Map))}#");
+            Console.WriteLine($"#{string.Join("", HallTiles.AsEnumerable().Select(Map))}#");
             Console.WriteLine($"###{Map(Rooms[0].Slots[0])}#{Map(Rooms[1].Slots[0])}#{Map(Rooms[2].Slots[0])}#{Map(Rooms[3].Slots[0])}###");
             Console.WriteLine($"  #{Map(Rooms[0].Slots[1])}#{Map(Rooms[1].Slots[1])}#{Map(Rooms[2].Slots[1])}#{Map(Rooms[3].Slots[1])}#");
         }
