@@ -30,7 +30,7 @@ public class PuzzleInput : IEnumerable<char> {
     public SpanSplitEnumerable GetLines(SpanSplitOptions splitOptions = SpanSplitOptions.None)
         => AsSpan().SplitAnySpan(s_newlineSeparators, splitOptions);
 
-    public IEnumerator<char> GetEnumerator() => ((IEnumerable<char>)_text).GetEnumerator();
+    public IEnumerator<char> GetEnumerator() => _text.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
