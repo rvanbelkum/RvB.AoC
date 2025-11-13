@@ -64,13 +64,13 @@ internal class Program {
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
             if (year <= 2024) {
-                PuzzleInput input;
+                Shared.PuzzleInput input;
                 if (File.Exists(inputFileName)) {
-                    input = new PuzzleInput(File.ReadAllText(inputFileName));
+                    input = new Shared.PuzzleInput(File.ReadAllText(inputFileName));
                 } else {
-                    input = new PuzzleInput(string.Empty);
+                    input = new Shared.PuzzleInput(string.Empty);
                 }
-                var @base = (AoCDay?)Activator.CreateInstance(dayClass);
+                var @base = (Shared.AoCDay?)Activator.CreateInstance(dayClass);
                 if (@base is null) {
                     WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
                     return (0, 0);
@@ -81,13 +81,13 @@ internal class Program {
                 (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
                 HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath, validationErrors);
             } else {
-                PuzzleInput2 input;
+                Shared.New.PuzzleInput input;
                 if (File.Exists(inputFileName)) {
-                    input = new PuzzleInput2(File.ReadAllText(inputFileName));
+                    input = new Shared.New.PuzzleInput(File.ReadAllText(inputFileName));
                 } else {
-                    input = new PuzzleInput2(string.Empty);
+                    input = new Shared.New.PuzzleInput(string.Empty);
                 }
-                var @base = (AoCDay2?)Activator.CreateInstance(dayClass);
+                var @base = (Shared.New.AoCDay?)Activator.CreateInstance(dayClass);
                 if (@base is null) {
                     WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
                     return (0, 0);

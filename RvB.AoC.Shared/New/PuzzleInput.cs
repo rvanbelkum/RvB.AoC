@@ -1,45 +1,10 @@
 ﻿using System.Collections;
 using RvB.Span;
 using RvBSplitEnumeratorNew = RvB.Span.Iterable<RvB.Span.Split, RvB.Span.StringRange>;
-using static RvB.Utils.Display;
-using static System.Console;
 
 namespace RvB.AoC.Shared.New;
 
-public class AoCDay2 {
-    public HandleOutput HandleOutput { get; set; } = HandleOutput.Validate;
-
-    public (object? Result, long? TimeInMs) DoPart1(PuzzleInput2 input, bool microSeconds, int benchmark)
-        => DoPart("Part 1", input, Part1, microSeconds, benchmark);
-
-    public (object? Result, long? TimeInMs) DoPart2(PuzzleInput2 input, bool microSeconds, int benchmark)
-        => DoPart("Part 2", input, Part2, microSeconds, benchmark);
-
-    private static (object? Result, long? TimeInMs) DoPart(string name, PuzzleInput2 input, Func<PuzzleInput2, object?> part, bool microSeconds, int benchmark) {
-        WriteLine($"\t{name}", ConsoleColor.Yellow);
-        object? result = null;
-        var timing = Benchmark.BenchmarkTime(() => result = part(input), benchmark, Benchmark.Measure.Min);
-        if (result is null) {
-            return (null, null);
-        }
-        if (!microSeconds) {
-            timing /= 1000;
-        }
-        var metric = microSeconds ? "μs" : "ms";
-        WriteLine($"\tresult = {result}");
-        WriteLine($"\tFinished in {timing}{metric}\r\n", ConsoleColor.Green);
-        if (result is string strResult) {
-            result = strResult.Replace(Environment.NewLine, "_");
-        }
-        return (result, timing);
-    }
-
-
-    public virtual object? Part1(PuzzleInput2 input) => null;
-    public virtual object? Part2(PuzzleInput2 input) => null;
-}
-
-public class PuzzleInput2 : IEnumerable<char> {
+public class PuzzleInput : IEnumerable<char> {
     private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
     private static readonly string[] s_doubleNewlineSeparators = ["\r\n\r\n", "\n\n"];
 
@@ -47,22 +12,18 @@ public class PuzzleInput2 : IEnumerable<char> {
 
     public static string[] SectionSeparators { get; } = s_doubleNewlineSeparators;
 
-    private readonly string _text;
+    private readonly StringRange _text;
 
-    public PuzzleInput2(string text) {
-        _text = text;
+    public PuzzleInput(string text) {
+        _text = new(text);
     }
 
     public PuzzleSection AsSection(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
-        => new(new StringRange(_text), splitOptions);
+        => new(_text, splitOptions);
 
     public PuzzleSections AsSections(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
-        return new(new StringRange(_text), s_doubleNewlineSeparators, splitOptions);
+        return new(_text, s_doubleNewlineSeparators, splitOptions);
     }
-
-    public ReadOnlySpan<char> AsSpan() => _text.AsSpan();
-
-    public string AsString() => _text;
 
     public RvBSplitEnumeratorNew GetLines(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
         => _text.SplitAnySpan(s_newlineSeparators, splitOptions);
@@ -71,7 +32,7 @@ public class PuzzleInput2 : IEnumerable<char> {
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    public static implicit operator ReadOnlySpan<char>(PuzzleInput2 input) => input.AsSpan();
+    public static implicit operator StringRange(PuzzleInput input) => input._text;
 }
 
 public ref struct PuzzleSection {
@@ -98,17 +59,15 @@ public ref struct PuzzleSection {
         }
     }
 
-    public static implicit operator ReadOnlySpan<char>(PuzzleSection section) => section._text;
-
-    public readonly ReadOnlySpan<char> AsSpan() => _text;
-
     public readonly RvBSplitEnumeratorNew GetLines()
-        => _text.SplitAnySpan(PuzzleInput2.LineSeparators, _splitOptions);
+        => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions);
 
     public readonly RvBSplitEnumeratorNew GetEnumerator()
-        => _text.SplitAnySpan(PuzzleInput2.LineSeparators, _splitOptions).GetEnumerator();
+        => _text.SplitAnySpan(PuzzleInput.LineSeparators, _splitOptions).GetEnumerator();
 
     public override readonly string ToString() => _text.ToString();
+
+    public static implicit operator StringRange(PuzzleSection section) => section._text;
 }
 
 public ref struct PuzzleSections {
