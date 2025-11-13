@@ -4,23 +4,27 @@ using System.Numerics;
 namespace RvB.AoC.Shared;
 
 public static class StringRangeExtensions {
-    public static T[] ToNumberArray<T>(this Iterable<Split, StringRange> iterator) where T : INumber<T> {
-        return iterator.Select(n => T.Parse(n, null)).ToArray();
-    }
-
-    public static List<T> ToNumberList<T>(this Iterable<Split, StringRange> iterator) where T : INumber<T> {
-        return iterator.Select(n => T.Parse(n, null)).ToList();
-    }
-
-    public static (int, int, int) GetCountAndMinMaxLength(this Iterable<Split, StringRange> iterator) {
-        var minLength = int.MaxValue;
-        var maxLength = int.MinValue;
-        var count = 0;
-        foreach (var item in iterator) {
-            count += 1;
-            minLength = Math.Min(minLength, item.Length);
-            maxLength = Math.Max(maxLength, item.Length);
+    extension<T>(Iterable<Split, StringRange> iterator) where T : INumber<T> {
+        public T[] ToNumberArray() {
+            return iterator.Select(n => T.Parse(n, null)).ToArray();
         }
-        return (count, minLength, maxLength);
+
+        public List<T> ToNumberList() {
+            return iterator.Select(n => T.Parse(n, null)).ToList();
+        }
+    }
+
+    extension(Iterable<Split, StringRange> iterator) {
+        public (int, int, int) GetCountAndMinMaxLength() {
+            var minLength = int.MaxValue;
+            var maxLength = int.MinValue;
+            var count = 0;
+            foreach (var item in iterator) {
+                count += 1;
+                minLength = Math.Min(minLength, item.Length);
+                maxLength = Math.Max(maxLength, item.Length);
+            }
+            return (count, minLength, maxLength);
+        }
     }
 }

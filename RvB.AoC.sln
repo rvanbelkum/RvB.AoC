@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.0.11205.157 d18.0
+VisualStudioVersion = 18.0.11205.157
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RvB.Graphs", "..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj", "{8465CAB0-47E5-4018-9161-5FDB6E2400EB}"
 EndProject
@@ -50,11 +50,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvB.Span", "..\RvB.Common\RvB.Span\RvB.Span.csproj", "{53284447-27E0-887F-7CD2-C4F69C3EA5C2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvB.Utils", "..\RvB.Common\RvB.Utils\RvB.Utils.csproj", "{671F2C52-20AB-768A-79E6-414CB0BA23CB}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{457197E1-9FFD-453F-82C8-6320337F6057}"
-	ProjectSection(SolutionItems) = preProject
-		Directory.Build.props = Directory.Build.props
-	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
