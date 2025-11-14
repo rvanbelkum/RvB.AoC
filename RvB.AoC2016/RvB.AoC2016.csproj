@@ -8,7 +8,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+		<Compile Include="..\RvB.AoC\GlobalsOld.cs" Link="Globals.cs" />
 	</ItemGroup>
 
 	<ItemGroup>

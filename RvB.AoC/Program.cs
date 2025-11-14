@@ -64,13 +64,13 @@ internal class Program {
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
             if (year <= 2024) {
-                Shared.PuzzleInput input;
+                Shared.Old.PuzzleInput input;
                 if (File.Exists(inputFileName)) {
-                    input = new Shared.PuzzleInput(File.ReadAllText(inputFileName));
+                    input = new Shared.Old.PuzzleInput(File.ReadAllText(inputFileName));
                 } else {
-                    input = new Shared.PuzzleInput(string.Empty);
+                    input = new Shared.Old.PuzzleInput(string.Empty);
                 }
-                var @base = (Shared.AoCDay?)Activator.CreateInstance(dayClass);
+                var @base = (Shared.Old.AoCDay?)Activator.CreateInstance(dayClass);
                 if (@base is null) {
                     WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
                     return (0, 0);

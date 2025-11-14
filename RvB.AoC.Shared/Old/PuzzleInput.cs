@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace RvB.AoC.Shared;
+namespace RvB.AoC.Shared.Old;
 
 public class PuzzleInput : IEnumerable<char> {
     private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];

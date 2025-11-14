@@ -67,6 +67,8 @@ public ref struct PuzzleSection {
 
     public override readonly string ToString() => _text.ToString();
 
+    public StringRange AsStringRange() => _text;
+
     public static implicit operator StringRange(PuzzleSection section) => section._text;
 }
 
