@@ -43,7 +43,7 @@ public class Day02 : AoCDay {
                     var offset = MathEx.Pow(10, repeatLen);
                     var n = (sStart.Length < l) ? offset / 10 : long.Parse(sStart[0..repeatLen]);
                     while (n < offset) {
-                        var candidate = 0l;
+                        var candidate = 0L;
                         for (var i = 0; i < repeatCount; i++) {
                             candidate = offset * candidate + n;
                         }
