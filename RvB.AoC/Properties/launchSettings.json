@@ -6,7 +6,7 @@
     },
     "RvB.AoC.2025": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2025 -a -w -b 3 -u"
+      "commandLineArgs": "-y 2025 -a -w -b 3"
     },
     "RvB.AoC.All.1": {
       "commandName": "Project",
