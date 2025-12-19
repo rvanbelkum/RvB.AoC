@@ -25,15 +25,15 @@ public class Day10 : AoCDay {
 
 
     // From: https://old.reddit.com/r/adventofcode/comments/1pk87hl/2025_day_10_part_2_bifurcate_your_way_to_victory/
-    private static Dictionary<ValueArray<int>, int> Patterns(int[][] buttons, int num_variables) {
+    private static Dictionary<ValueArray<int>, int> Patterns(int[][] buttons, int valueCount) {
         var result = new Dictionary<ValueArray<int>, int> {
-            { new ValueArray<int>(num_variables), 0 }
+            { new ValueArray<int>(valueCount), 0 }
         };
         var num_buttons = buttons.Length;
 
         foreach (var pattern_len in Enumerable.Range(1, num_buttons)) {
             foreach (var buttonSubset in SetsV2.SubsetsOrderInsensitive(Enumerable.Range(0, num_buttons), pattern_len)) {
-                var pattern = new ValueArray<int>(num_variables);
+                var pattern = new ValueArray<int>(valueCount);
                 foreach (var button in buttonSubset) {
                     for (int i = 0; i < buttons[button].Length; i++) {
                         pattern[buttons[button][i]] += 1;
