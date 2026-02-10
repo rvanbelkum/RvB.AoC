@@ -2,7 +2,7 @@ namespace RvB.AoC2024;
 
 public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var graph = new Graph<string>() { GraphType = GraphType.Undirected };
+        var graph = new Graph<string>(GraphType.Undirected);
         foreach (var connection in input.GetLines()) {
             var (s, e) = connection.SplitSpan('-');
             graph.AddEdge(s.ToString(), e.ToString());
