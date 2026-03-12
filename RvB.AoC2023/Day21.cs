@@ -6,7 +6,7 @@ public class Day21 : AoCDay {
         for (int step = 0; step < stepCount; step++) {
             HashSet<GridPos> nextLastCells = [];
             foreach (var lastCell in lastCells) {
-                foreach (var neighbor in grid.GetOrthogonalNeighbors(lastCell)) {
+                foreach (var neighbor in grid.GetCardinalNeighbors(lastCell)) {
                     if (grid[neighbor] == '.') {
                         nextLastCells.Add(neighbor);
                     }
@@ -39,7 +39,7 @@ public class Day21 : AoCDay {
         var max = stepCounts.Max();
         for (int step = 1; step <= max; step++) {
             foreach (var lastPos in lastCells) {
-                foreach (var delta in Neighbors.GetOrthogonalNeighbors(lastPos)) {
+                foreach (var delta in Neighbors.GetCardinalNeighbors(lastPos)) {
                     var (col, row) = delta;
                     if ((uint)col >= (uint)grid.Width) {
                         col = col.Modulo(grid.Width);

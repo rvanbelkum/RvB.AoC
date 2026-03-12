@@ -64,7 +64,7 @@ public class Day17 : AoCDay {
             if (!visited.Add(location)) {
                 continue;
             }
-            var neighbors = Neighbors.GetOrthogonalNeighbors(location).Where(pathLocations.Contains).ToArray();
+            var neighbors = Neighbors.GetCardinalNeighbors(location).Where(pathLocations.Contains).ToArray();
             if (neighbors.Length > 2) {
                 crossings.Add(location);
             }
@@ -162,7 +162,7 @@ public class Day17 : AoCDay {
         while (true) {
             var nextLocation = (robotLocation.X + delta.X, robotLocation.Y + delta.Y);
             if (!pathLocations.Contains(nextLocation)) {
-                var neighbors = Neighbors.GetOrthogonalNeighbors(robotLocation).Where(l => pathLocations.Contains(l) && l != (robotLocation.X - delta.X, robotLocation.Y - delta.Y)).ToArray();
+                var neighbors = Neighbors.GetCardinalNeighbors(robotLocation).Where(l => pathLocations.Contains(l) && l != (robotLocation.X - delta.X, robotLocation.Y - delta.Y)).ToArray();
                 if (neighbors.Length == 0) {
                     stepSequence += $"{lastRotation},{pathLength}";
                     break;

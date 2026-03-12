@@ -8,12 +8,12 @@ public class Day24 : AoCDay {
 
         var grid = GridFactory.Create(input.AsSpan(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
-        var startPos = grid.Where(c => c.Value == '0').First().Pos;
+        var startPos = grid.First(c => c.Value == '0').Pos;
         var startState = new State(startPos, 1);
         return Dijkstra.CalcMinimalDistance(startState, s => s.CollectedItems == allCollected, GetNext, 0);
 
         IEnumerable<(State, int)> GetNext(State state) {
-            foreach (var neighbor in grid.GetOrthogonalNeighbors(state.Pos)) {
+            foreach (var neighbor in grid.GetCardinalNeighbors(state.Pos)) {
                 var c = grid[neighbor];
                 if (c == '#')
                     continue;
@@ -38,13 +38,13 @@ public class Day24 : AoCDay {
 
         var grid = GridFactory.Create(input.AsSpan(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
-        var startPos = grid.Where(c => c.Value == '0').First().Pos;
+        var startPos = grid.First(c => c.Value == '0').Pos;
         var startState = new State(startPos, 1);
         var endState = new State(startPos, allCollected);
         return Dijkstra.CalcMinimalDistance(startState, endState, GetNext, 0);
 
         IEnumerable<(State, int)> GetNext(State state) {
-            foreach (var neighbor in grid.GetOrthogonalNeighbors(state.Pos)) {
+            foreach (var neighbor in grid.GetCardinalNeighbors(state.Pos)) {
                 var c = grid[neighbor];
                 if (c == '#')
                     continue;

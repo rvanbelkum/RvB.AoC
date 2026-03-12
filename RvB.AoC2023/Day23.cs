@@ -48,7 +48,7 @@ public class Day23 : AoCDay {
                 if (!visited.Contains(pos))
                     todo.Enqueue((pos, visited));
             } else {
-                var n = grid.GetOrthogonalNeighborsPos(pos, Filter, neighbors);
+                var n = grid.GetCardinalNeighborsPos(pos, Filter, neighbors);
                 if (n == 1) {
                     todo.Enqueue((neighbors[0], visited));
                 } else {
@@ -81,7 +81,7 @@ public class Day23 : AoCDay {
         var endPos = grid.GetRow(grid.Height - 1).Where(c => c.Value == '.').Select(c => (c.Col, grid.Height - 1)).First();
 
         var junctions = grid
-            .Where(c => c.Value != '#' && grid.GetOrthogonalNeighbors(c.Pos).Where(n => grid[n] != '#').Count() > 2)
+            .Where(c => c.Value != '#' && grid.GetCardinalNeighbors(c.Pos).Where(n => grid[n] != '#').Count() > 2)
             .Select(c => c.Pos)
             .ToHashSet();
         junctions.Add(startPos);
@@ -94,7 +94,7 @@ public class Day23 : AoCDay {
             toDo.Enqueue((junction, [junction]));
             while (toDo.TryDequeue(out var item)) {
                 var (pos, path) = item;
-                foreach (var neighbor in grid.GetOrthogonalNeighbors(pos)) {
+                foreach (var neighbor in grid.GetCardinalNeighbors(pos)) {
                     if (grid[neighbor] == '#' || path.Contains(neighbor))
                         continue;
                     if (pos != neighbor && neighbor != startPos && junctions.Contains(neighbor)) {

@@ -86,7 +86,7 @@ class Day22 : AoCDay {
 
         static IEnumerable<(Node, int)> GetNext(Grid<int> grid, GridPos target, Node current) {
             var sourceType = grid[current.Pos] % 3;
-            foreach (var neighbor in grid.GetOrthogonalNeighbors(current.Pos)) {
+            foreach (var neighbor in grid.GetCardinalNeighbors(current.Pos)) {
                 foreach (var newPayload in s_transitions[(sourceType, grid[neighbor] % 3)]) {
                     var dist = 1;
                     if (current.Payload != newPayload) {

@@ -13,7 +13,7 @@ public class Day13 : AoCDay {
         return Dijkstra.CalcMinimalDistance(start, end, GetNext);
 
         IEnumerable<(Pos, int)> GetNext(Pos p) {
-            foreach (var n in Neighbors.GetOrthogonalNeighbors(p)) {
+            foreach (var n in Neighbors.GetCardinalNeighbors(p)) {
                 if (n.Col >= 0 && n.Row >= 0) {
                     if (!IsWall(n.Col, n.Row)) {
                         yield return (n, 1);
@@ -36,7 +36,7 @@ public class Day13 : AoCDay {
         return 1 + Dijkstra.CalcMinimalDistances(start, GetNext, 50).Count();
 
         IEnumerable<(Pos, int)> GetNext(Pos p) {
-            foreach (var n in Neighbors.GetOrthogonalNeighbors(p)) {
+            foreach (var n in Neighbors.GetCardinalNeighbors(p)) {
                 if (n.Col >= 0 && n.Row >= 0) {
                     if (!IsWall(n.Col, n.Row)) {
                         yield return (n, 1);

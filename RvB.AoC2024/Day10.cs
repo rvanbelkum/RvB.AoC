@@ -15,7 +15,7 @@ public class Day10 : AoCDay {
         return score;
 
         IEnumerable<(GridPos, int)> NextNodes(GridPos node) {
-            foreach (var n in grid.GetOrthogonalNeighbors(node)) {
+            foreach (var n in grid.GetCardinalNeighbors(node)) {
                 if (grid[n] == grid[node] + 1) {
                     yield return (n, 1);
                 }
@@ -34,7 +34,7 @@ public class Day10 : AoCDay {
 
         int CountUnqiuePaths(GridPos start) {
             int count = 0;
-            foreach (var n in grid.GetOrthogonalNeighbors(start)) {
+            foreach (var n in grid.GetCardinalNeighbors(start)) {
                 if (grid[n] == grid[start] + 1) {
                     if (grid[n] == 9) {
                         count += 1;

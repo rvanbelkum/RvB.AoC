@@ -46,7 +46,7 @@ public class Day14 : AoCDay {
                 pos = regionPos.ElementAt(0);
                 regionPos.Remove(pos);
                 allToVisit.Remove(pos);
-                foreach (var cell in grid.GetOrthogonalNeighbors(pos)) {
+                foreach (var cell in grid.GetCardinalNeighbors(pos)) {
                     if (allToVisit.Contains(cell)) {
                         regionPos.Add(cell);
                     }

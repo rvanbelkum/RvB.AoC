@@ -42,13 +42,13 @@ public class Day22 : AoCDay {
             grid[int.Parse(x[1..]), int.Parse(y[1..])] = (size, used, avail);
         }
 
-        var (_, emptyPos) = grid.Where(c => c.Value.Used == 0).First();
+        var (_, emptyPos) = grid.First(c => c.Value.Used == 0);
         var start = new State(emptyPos, (grid.Width - 1, 0));
 
         return Dijkstra.CalcMinimalDistance(start, state => state.TargetData == (0, 0), GetNextStates, 0);
 
         IEnumerable<(State, int)> GetNextStates(State state) {
-            foreach (var n in grid.GetOrthogonalNeighbors(state.EmptyNode)) {
+            foreach (var n in grid.GetCardinalNeighbors(state.EmptyNode)) {
                 if (grid[state.EmptyNode].Size >= grid[n].Used) {
                     var targetData = state.TargetData;
                     if (n == targetData)

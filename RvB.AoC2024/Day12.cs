@@ -29,7 +29,7 @@ public class Day12 : AoCDay {
                 }
                 area += 1;
                 var additionalFence = 4;
-                foreach (var p in grid.GetOrthogonalNeighbors(pos)) {
+                foreach (var p in grid.GetCardinalNeighbors(pos)) {
                     if (grid[p] == grid[pos]) {
                         toProcess.Enqueue(p);
                         additionalFence -= 1;
@@ -68,7 +68,7 @@ public class Day12 : AoCDay {
                     continue;
                 }
                 area += 1;
-                foreach (var p in grid.GetOrthogonalNeighbors(pos)) {
+                foreach (var p in grid.GetCardinalNeighbors(pos)) {
                     if (grid[p] == grid[pos]) {
                         toProcess.Enqueue(p);
                     }

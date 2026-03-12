@@ -52,7 +52,7 @@ public partial class Day04 : AoCDay {
         var grid = GridFactory.CreateCharGrid(input);
         var words = new HashSet<GridPos>();
         foreach (var (_, pos) in grid.Where(c => c.Value == 'M')) {
-            foreach (var dir in Neighbors.DiagonalNeighbors) {
+            foreach (var dir in Neighbors.OrdinalNeighbors) {
                 if (IsXMas(grid, pos, dir, out var location)) {
                     words.Add(location);
                 }

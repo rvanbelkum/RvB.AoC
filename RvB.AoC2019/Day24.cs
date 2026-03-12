@@ -45,7 +45,7 @@ public class Day24 : AoCDay {
             => bugs.Sum(b => 1 << (5 * b.Y + b.X));
 
         static IEnumerable<Location> GetNeighbors(Location bug) {
-            foreach (var n in Neighbors.GetOrthogonalNeighbors(bug)) {
+            foreach (var n in Neighbors.GetCardinalNeighbors(bug)) {
                 if ((uint)n.Col < 5u && (uint)n.Row < 5u)
                     yield return n;
             }
@@ -94,7 +94,7 @@ public class Day24 : AoCDay {
         return bugs.Count;
 
         static IEnumerable<Location3D> GetNeighbors(Location3D bug) {
-            foreach (var n in Neighbors.GetOrthogonalNeighbors((bug.X, bug.Y))) {
+            foreach (var n in Neighbors.GetCardinalNeighbors((bug.X, bug.Y))) {
                 if (n == (2, 2)) {
                     if (bug.X == 1 && bug.Y == 2) {
                         foreach (var y in Enumerable.Range(0, 5)) { 

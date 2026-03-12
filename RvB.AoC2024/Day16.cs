@@ -2,7 +2,7 @@ namespace RvB.AoC2024;
 
 public class Day16 : AoCDay {
     private static IEnumerable<((GridPos Pos, GridPos Dir) Node, int Distance)> GetNext(Grid<char> grid, (GridPos Pos, GridPos Dir) node) {
-        foreach (var n in grid.GetOrthogonalNeighbors(node.Pos)) {
+        foreach (var n in grid.GetCardinalNeighbors(node.Pos)) {
             if (grid[n] == '#')
                 continue;
             if (n == node.Pos.Shift(node.Dir))

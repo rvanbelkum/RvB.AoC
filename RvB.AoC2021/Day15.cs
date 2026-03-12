@@ -7,7 +7,7 @@ public class Day15 : AoCDay {
         return dist;
 
         IEnumerable<(GridPos, int)> GetNeighbors(GridPos pos) {
-            foreach (var neighbor in grid.GetOrthogonalNeighbors(pos)) {
+            foreach (var neighbor in grid.GetCardinalNeighbors(pos)) {
                 yield return (neighbor, grid[neighbor] - '0');
             }
         }
@@ -33,7 +33,7 @@ public class Day15 : AoCDay {
         return dist;
 
         IEnumerable<(GridPos, int)> GetNeighbors(GridPos pos) {
-            foreach (var neighbor in newGrid.GetOrthogonalNeighbors(pos)) {
+            foreach (var neighbor in newGrid.GetCardinalNeighbors(pos)) {
                 yield return (neighbor, newGrid[neighbor]);
             }
         }

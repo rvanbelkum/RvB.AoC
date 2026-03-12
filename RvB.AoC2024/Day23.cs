@@ -10,7 +10,7 @@ public class Day23 : AoCDay {
         HashSet<string> visited = [];
         foreach (var edge in graph.Edges) {
             if (edge.Vertex1[0] == 't' || edge.Vertex2[0] == 't') {
-                foreach (var n in graph.Neighbors(edge.Vertex1)) {
+                foreach (var n in graph.Connections(edge.Vertex1)) {
                     if (n == edge.Vertex2) {
                         continue;
                     }

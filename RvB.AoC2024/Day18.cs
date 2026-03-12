@@ -21,7 +21,7 @@ public class Day18 : AoCDay {
         return Dijkstra.CalcMinimalDistance(start, end, GetNext);
 
         IEnumerable<(GridPos Pos, int Distance)> GetNext(GridPos pos) {
-            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
+            foreach (var n in grid.GetCardinalNeighbors(pos)) {
                 if (grid[n])
                     continue;
                 yield return (n, 1);
@@ -57,7 +57,7 @@ public class Day18 : AoCDay {
         return $"{blocking.Col},{blocking.Row}";
 
         IEnumerable<(GridPos Pos, int Distance)> GetNext(GridPos pos) {
-            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
+            foreach (var n in grid.GetCardinalNeighbors(pos)) {
                 if (grid[n])
                     continue;
                 yield return (n, 1);

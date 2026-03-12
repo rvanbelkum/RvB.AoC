@@ -120,7 +120,7 @@ public class Day15 : AoCDay {
                     goto case Status.BacktrackFinished;
                 }
                 case Status.BacktrackFinished: {
-                    var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.OrthogonalNeighbors).AsEnumerable()
+                    var candidates = Neighbors.GetNeighbors(currentPosition, Neighbors.CardinalNeighbors).AsEnumerable()
                         .Where(neighbor => !visited.ContainsKey(neighbor));
                     if (candidates.Any()) {
                         direction = GetDirection(currentPosition, candidates.First());
@@ -153,7 +153,7 @@ public class Day15 : AoCDay {
         return Dijkstra.CalcMinimalDistance((0, 0), destinationPosition, GetNeighbors);
 
         IEnumerable<(Location, int)> GetNeighbors(Location location) {
-            foreach (var neighbor in Neighbors.GetNeighbors(location, Neighbors.OrthogonalNeighbors)) {
+            foreach (var neighbor in Neighbors.GetNeighbors(location, Neighbors.CardinalNeighbors)) {
                 if (pathLocations.Contains(neighbor)) {
                     yield return (neighbor, 1);
                 }
@@ -173,7 +173,7 @@ public class Day15 : AoCDay {
         while (positionsToGo > 0) {
             HashSet<Location> nextGeneration = [];
             foreach (var location in generation) {
-                foreach (var neighbor in Neighbors.GetNeighbors(location, Neighbors.OrthogonalNeighbors)) {
+                foreach (var neighbor in Neighbors.GetNeighbors(location, Neighbors.CardinalNeighbors)) {
                     if (pathLocations.Contains(neighbor) && !visited.Contains(neighbor)) {
                         if (nextGeneration.Add(neighbor))
                             positionsToGo -= 1;

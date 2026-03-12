@@ -98,14 +98,14 @@ public class Day20 : AoCDay {
 
         IEnumerable<Tile> GetNeighbors(Tile tile) {
             if (maze.TryGetPortalName(tile, out var name)) {
-                var tiles = maze.GetPortalTiles(name);
-                if (tiles.Inner == tile) {
-                    yield return tiles.Outer;
+                var (outer, inner) = maze.GetPortalTiles(name);
+                if (inner == tile) {
+                    yield return outer;
                 } else {
-                    yield return tiles.Inner;
+                    yield return inner;
                 }
             }
-            foreach (var neighbor in Neighbors.GetOrthogonalNeighbors(tile)) {
+            foreach (var neighbor in Neighbors.GetCardinalNeighbors(tile)) {
                 if (maze.Contains(neighbor))
                     yield return neighbor;
             }
@@ -125,15 +125,15 @@ public class Day20 : AoCDay {
 
         IEnumerable<(Tile tile, int Level)> GetNeighbors((Tile tile, int Level) vertex) {
             if (maze.TryGetPortalName(vertex.tile, out var name)) {
-                var tiles = maze.GetPortalTiles(name);
-                if (tiles.Outer == vertex.tile) {
+                var (outer, inner) = maze.GetPortalTiles(name);
+                if (outer == vertex.tile) {
                     if (vertex.Level > 0)
-                        yield return (tiles.Inner, vertex.Level - 1);
+                        yield return (inner, vertex.Level - 1);
                 } else {
-                    yield return (tiles.Outer, vertex.Level + 1);
+                    yield return (outer, vertex.Level + 1);
                 }
             }
-            foreach (var neighbor in Neighbors.GetOrthogonalNeighbors(vertex.tile)) {
+            foreach (var neighbor in Neighbors.GetCardinalNeighbors(vertex.tile)) {
                 if (maze.Contains(neighbor))
                     yield return (neighbor, vertex.Level);
             }

@@ -11,16 +11,7 @@ public class Day12 : AoCDay {
         grid[start] = 'a';
         grid[end] = 'z';
 
-        return Dijkstra.CalcMinimalDistance(start, end, GetNext);
-
-        IEnumerable<(GridPos, int)> GetNext(GridPos pos) {
-            var currValue = grid[pos];
-            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
-                if (grid[n] == currValue + 1 || grid[n] <= currValue) {
-                    yield return (n, 1);
-                }
-            }
-        }
+        return grid.GetMinimalDistanceCardinal(start, end, (f,t) => grid[t] <= grid[f] + 1);
     }
 
     public override object Part2(PuzzleInput input) {
@@ -33,15 +24,6 @@ public class Day12 : AoCDay {
         grid[start] = 'a';
         grid[end] = 'z';
 
-        return Dijkstra.CalcMinimalDistance(end, c => grid[c] == 'a', GetNext, 0);
-
-        IEnumerable<(GridPos, int)> GetNext(GridPos pos) {
-            var currValue = grid[pos];
-            foreach (var n in grid.GetOrthogonalNeighbors(pos)) {
-                if (grid[n] == currValue - 1 || grid[n] >= currValue) {
-                    yield return (n, 1);
-                }
-            }
-        }
+        return grid.GetMinimalDistanceCardinal(end, c => grid[c] == 'a', (f, t) => grid[t] >= grid[f] - 1);
     }
 }
