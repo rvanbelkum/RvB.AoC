@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/RvB.Common/">
+    <Project Path="../RvB.Common/RvB.Collections/RvB.Collections.csproj" />
+    <Project Path="../RvB.Common/RvB.CommandLine/RvB.CommandLine.csproj" />
+    <Project Path="../RvB.Common/RvB.Encryption/RvB.Encryption.csproj" />
+    <Project Path="../RvB.Common/RvB.Graphs/RvB.Graphs.csproj" />
+    <Project Path="../RvB.Common/RvB.Grids/RvB.Grids.csproj" />
+    <Project Path="../RvB.Common/RvB.Numerics/RvB.Numerics.csproj" />
+    <Project Path="../RvB.Common/RvB.Span/RvB.Span.csproj" />
+    <Project Path="../RvB.Common/RvB.Spans/RvB.Spans.csproj" />
+    <Project Path="../RvB.Common/RvB.Trees/RvB.Trees.csproj" />
+    <Project Path="../RvB.Common/RvB.Utils/RvB.Utils.csproj" />
+  </Folder>
+  <Project Path="RvB.AoC.Shared/RvB.AoC.Shared.csproj" />
+  <Project Path="RvB.AoC/RvB.AoC.csproj" />
+  <Project Path="RvB.AoC2015/RvB.AoC2015.csproj" />
+  <Project Path="RvB.AoC2016/RvB.AoC2016.csproj" />
+  <Project Path="RvB.AoC2017/RvB.AoC2017.csproj" />
+  <Project Path="RvB.AoC2018/RvB.AoC2018.csproj" />
+  <Project Path="RvB.AoC2019/RvB.AoC2019.csproj" />
+  <Project Path="RvB.AoC2020/RvB.AoC2020.csproj" />
+  <Project Path="RvB.AoC2021/RvB.AoC2021.csproj" />
+  <Project Path="RvB.AoC2022/RvB.AoC2022.csproj" />
+  <Project Path="RvB.AoC2023/RvB.AoC2023.csproj" />
+  <Project Path="RvB.AoC2024/RvB.AoC2024.csproj" />
+  <Project Path="RvB.AoC2025/RvB.AoC2025.csproj" />
+</Solution>
