@@ -56,11 +56,11 @@ internal class Program {
         }
     }
 
-    static (long?, long?) RunDay(int year, Type dayClass, bool microSeconds, int benchmark, List<string> validationErrors) {
+    static (long?, long?) RunDay(string type, int year, Type dayClass, bool microSeconds, int benchmark, List<string> validationErrors) {
         long? part1 = 0;
         long? part2 = 0;
         if (dayClass is not null) {
-            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC{year}\Assets\");
+            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.{type}{year}\Assets\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
             if (year <= 2024) {
@@ -123,6 +123,9 @@ internal class Program {
 
         [Option('u', "Micro", IsSwitch = true)]
         public bool Microseconds { get; set; } = false;
+
+        [Option('t', "Type")]
+        public string Type { get; set; } = "AoC";
     }
 
     static void Main(string[] args) {
@@ -145,24 +148,24 @@ internal class Program {
         }
         List<(int Year, string Day, (long? Part1, long? Part2) Time)> timings = [];
         foreach (var year in parsedArgs.Years) {
-            var assembly = Assembly.Load($"RvB.AoC{year}");
+            var assembly = Assembly.Load($"RvB.{parsedArgs.Type}{year}");
             var dayClasses = assembly.GetTypes()
                 .Where(t => t.Name.Length >= 5 && t.Name.StartsWith("Day"))
                 .OrderBy(t => int.Parse(t.Name.AsSpan()[3..]));
 
             if (parsedArgs.AllDays) {
-                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
+                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(parsedArgs.Type, year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
             } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}");
                     if (dayClass is not null) {
-                        timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                        timings.Add((year, dayClass.Name, RunDay(parsedArgs.Type, year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
                     }
                 }
             } else if (parsedArgs.Latest) {
                 var dayClass = dayClasses.LastOrDefault();
                 if (dayClass is not null) {
-                    timings.Add((year, dayClass.Name, RunDay(year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
+                    timings.Add((year, dayClass.Name, RunDay(parsedArgs.Type, year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
                 }
             }
         }
