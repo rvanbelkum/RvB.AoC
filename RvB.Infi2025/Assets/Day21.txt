@@ -1,0 +1,17 @@
+261869 onderdelen missen
+Lightsaber: 37 Batterij, 19 Unobtanium
+HandheldComputer: 97 Batterij, 79 Printplaat, 37 Plastic
+ElectrischeRacebaan: 23 AutoChassis, 97 Printplaat, 47 Plastic, 97 Batterij, 29 Wiel
+QuadDrone: 67 Accu, 83 Plastic, 5 Printplaat
+PikachuPlushy: 37 Batterij
+Trampoline: 47 Schokdemper, 67 IJzer
+BatmobileReplica: 43 BatmobileChassis, 7 Schokdemper, 59 Unobtanium, 13 Wiel
+DanceDanceRevolutionMat: 73 Schokdemper, 53 Batterij
+Printplaat: 53 Hars, 31 Koper, 41 Chip, 7 Led
+Accu: 19 Batterij
+Schokdemper: 43 IJzer, 37 Staal
+Batterij: 47 Staal
+BatmobileChassis: 89 AutoChassis, 13 Staal
+AutoChassis: 2 IJzer
+Wiel: 43 Rubber, 97 IJzer
+Unobtanium: 89 IJzer, 89 Kryptonite
