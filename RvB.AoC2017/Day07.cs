@@ -16,7 +16,7 @@ public class Day07 : AoCDay {
                 }
             }
         }
-        return supporting.Where(s => !supportedBy.ContainsKey(s)).FirstOrDefault();
+        return supporting.FirstOrDefault(s => !supportedBy.ContainsKey(s));
     }
 
     bool Balance(Dictionary<string, (int, HashSet<string>)> supporting, string program, out int totalWeight) {
@@ -35,7 +35,7 @@ public class Day07 : AoCDay {
             weight += subWeight;
         }
         if (subWeights.Count == 2) {
-            var wrongProgram = subWeights.Where(kv => kv.Value.Count ==1).First();
+            var wrongProgram = subWeights.First(kv => kv.Value.Count == 1);
             var currentWeight = supporting[wrongProgram.Value[0]].Item1;
             var wrongWeight = wrongProgram.Key;
             var rightWeight = subWeights.Where(kv => kv.Value.Count > 1).Select(kv => kv.Key).First();
@@ -65,7 +65,7 @@ public class Day07 : AoCDay {
             }
             supporting.Add(strFirstName, (iWeight, programs));
         }
-        var bottom = supporting.Keys.Where(p => !supported.Contains(p)).First();
+        var bottom = supporting.Keys.First(p => !supported.Contains(p));
         Balance(supporting, bottom, out var newWeight);
         return newWeight;
     }
