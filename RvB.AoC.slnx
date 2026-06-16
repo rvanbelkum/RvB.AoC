@@ -8,6 +8,7 @@
     <Project Path="../RvB.Common/RvB.Grids/RvB.Grids.csproj" />
     <Project Path="../RvB.Common/RvB.Numerics/RvB.Numerics.csproj" />
     <Project Path="../RvB.Common/RvB.Span/RvB.Span.csproj" />
+    <Project Path="../RvB.Common/RvB.Spans/RvB.Spans.csproj" />
     <Project Path="../RvB.Common/RvB.Trees/RvB.Trees.csproj" />
     <Project Path="../RvB.Common/RvB.Utils/RvB.Utils.csproj" />
   </Folder>
