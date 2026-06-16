@@ -9,7 +9,7 @@ public class Day20 : AoCDay {
             line.Split('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }
-        ranges = ranges.OrderBy(r => r.Start).ToList();
+        ranges = [.. ranges.OrderBy(r => r.Start)];
 
         var (start, end) = ranges[0];
         uint result = 0;
@@ -30,7 +30,7 @@ public class Day20 : AoCDay {
             line.Split('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }
-        ranges = ranges.OrderBy(r => r.Start).ToList();
+        ranges = [.. ranges.OrderBy(r => r.Start)];
 
         var (start, end) = ranges[0];
         var result = start;

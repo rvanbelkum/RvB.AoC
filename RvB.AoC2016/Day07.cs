@@ -14,8 +14,8 @@ public class Day07 : AoCDay {
                         supportsTLS = false;
                         break;
                     }
-                    supportsTLS |= HasABBA(address.Slice(0, start));
-                    address = address.Slice(end + 1);
+                    supportsTLS |= HasABBA(address[..start]);
+                    address = address[(end + 1)..];
                 } else {
                     supportsTLS |= HasABBA(address);
                     break;
@@ -27,7 +27,7 @@ public class Day07 : AoCDay {
         }
         return count;
 
-        bool HasABBA(ReadOnlySpan<char> chars) {
+        static bool HasABBA(ReadOnlySpan<char> chars) {
             for (var i = 0; i < chars.Length - 3; i++) {
                 if (chars[i] == chars[i + 3] && chars[i + 1] == chars[i + 2] && chars[i] != chars[i + 1]) {
                     return true;
@@ -48,8 +48,8 @@ public class Day07 : AoCDay {
                 if (start != -1) {
                     var end = address.IndexOf(']');
                     hypernets.Add(address.Slice(start + 1, end - start - 1).ToString());
-                    supernets.Add(address.Slice(0, start).ToString());
-                    address = address.Slice(end + 1);
+                    supernets.Add(address[..start].ToString());
+                    address = address[(end + 1)..];
                 } else {
                     supernets.Add(address.ToString());
                     break;

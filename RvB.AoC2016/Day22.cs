@@ -7,8 +7,7 @@ public class Day22 : AoCDay {
         var nodes = new List<Node>(); //new Grid<Node>(31, 31);
         foreach (var node in input.GetLines().Skip(2)) {
             var enumerator = node.Split(' ', SpanSplitOptions.RemoveEmptyEntries);
-            enumerator.TryTake(out var name);
-            var (sizeRaw, usedRaw, availRaw) = enumerator;
+            var (sizeRaw, usedRaw, availRaw) = enumerator.Skip(1);
             var size = int.Parse(sizeRaw[..^1]);
             var used = int.Parse(usedRaw[..^1]);
             var avail = int.Parse(availRaw[..^1]);

@@ -11,7 +11,7 @@ public class Day09 : AoCDay {
                 decompressedLength += markerStart;
                 compressed.Slice(markerStart + 1, markerEnd - markerStart - 1).Split('x').TryTake(out int length, out int repeat);
                 decompressedLength += length * repeat;
-                compressed = compressed.Slice(markerEnd + length + 1);
+                compressed = compressed[(markerEnd + length + 1)..];
             } else {
                 decompressedLength += compressed.Length;
                 break;
@@ -20,7 +20,7 @@ public class Day09 : AoCDay {
         return decompressedLength;
     }
 
-    private long GetDecompressedLength(StringRange compressed) {
+    private static long GetDecompressedLength(StringRange compressed) {
         var decompressedLength = 0L;
         while (compressed.Length > 0) {
             var markerStart = compressed.IndexOf('(');
@@ -29,7 +29,7 @@ public class Day09 : AoCDay {
                 decompressedLength += markerStart;
                 compressed.Slice(markerStart + 1, markerEnd - markerStart - 1).Split('x').TryTake(out int length, out int repeat);
                 decompressedLength += repeat * GetDecompressedLength(compressed.Slice(markerEnd + 1, length));
-                compressed = compressed.Slice(markerEnd + length + 1);
+                compressed = compressed[(markerEnd + length + 1)..];
             } else {
                 decompressedLength += compressed.Length;
                 break;

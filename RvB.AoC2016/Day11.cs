@@ -69,7 +69,7 @@ public class Day11 : AoCDay {
 
     private static void SetBits(int bits) {
         s_bitsUsed = bits;
-        s_indices = Enumerable.Range(0, bits).Concat(Enumerable.Range(8, bits)).ToArray();
+        s_indices = [.. Enumerable.Range(0, bits), .. Enumerable.Range(8, bits)];
     }
 
     private static bool IsEndState(ulong floorItems) => (floorItems & 0xFFFFFFFFFFFF) == 0;

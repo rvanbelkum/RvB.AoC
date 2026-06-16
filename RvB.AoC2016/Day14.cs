@@ -98,7 +98,7 @@ public class Day14 : AoCDay {
                                 results.Add(realIndex);
                                 triplets[idx] = '\0';
 
-                                var newIdx = triplets.Slice(idx).IndexOf(hexHash[i]);
+                                var newIdx = triplets[idx..].IndexOf(hexHash[i]);
                                 if (newIdx != -1) {
                                     idx += newIdx;
                                 } else {

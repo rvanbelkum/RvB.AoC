@@ -25,16 +25,16 @@ public class Day10 : AoCDay {
                 var enumerator1 = enumerator.Skip(3);
                 _ = enumerator1.TryTake(out var loType, out var lowDest);
                 _ = enumerator1.Skip(3).TryTake(out var hitype, out var hiDest);
-                var botName = $"bot {botNr.ToString()}";
+                var botName = $"bot {botNr}";
                 var bot = new Bot(
                     botName,
-                    $"{loType.ToString()} {lowDest.ToString()}",
-                    $"{hitype.ToString()} {hiDest.ToString()}");
+                    $"{loType} {lowDest}",
+                    $"{hitype} {hiDest}");
                 bots.Add(botName, bot);
             } else {
                 _ = enumerator.TryTake(out int value);
                 _ = enumerator.Skip(3).TryTake(out var dest);
-                botValues.AddOrUpdate($"bot {dest.ToString()}", value);
+                botValues.AddOrUpdate($"bot {dest}", value);
             }
         }
         var theBotName = botValues.Where(bv => bv.Value.Count == 2).Select(bv => bv.Key).First();
@@ -72,16 +72,16 @@ public class Day10 : AoCDay {
                 var enumerator1 = enumerator.Skip(3);
                 _ = enumerator1.TryTake(out var loType, out var lowDest);
                 _ = enumerator1.Skip(3).TryTake(out var hitype, out var hiDest);
-                var botName = $"bot {botNr.ToString()}";
+                var botName = $"bot {botNr}";
                 var bot = new Bot(
                     botName,
-                    $"{loType.ToString()} {lowDest.ToString()}",
-                    $"{hitype.ToString()} {hiDest.ToString()}");
+                    $"{loType} {lowDest}",
+                    $"{hitype} {hiDest}");
                 bots.Add(botName, bot);
             } else {
                 _ = enumerator.TryTake(out int value);
                 _ = enumerator.Skip(3).TryTake(out var dest);
-                botValues.AddOrUpdate($"bot {dest.ToString()}", value);
+                botValues.AddOrUpdate($"bot {dest}", value);
             }
         }
         var theBotName = botValues.Where(bv => bv.Value.Count == 2).Select(bv => bv.Key).First();

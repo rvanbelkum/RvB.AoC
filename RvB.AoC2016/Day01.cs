@@ -12,7 +12,7 @@ public class Day01 : AoCDay {
             } else {
                 direction = direction.TurnLeft();
             }
-            var distance = int.Parse(step.Slice(1));
+            var distance = int.Parse(step[1..]);
             position = position.Move((direction.X * distance, direction.Y * distance));
         }
         return Math.Abs(position.X) + Math.Abs(position.Y);
@@ -28,7 +28,7 @@ public class Day01 : AoCDay {
             } else {
                 direction = direction.TurnLeft();
             }
-            var distance = int.Parse(step.Slice(1));
+            var distance = int.Parse(step[1..]);
             while (distance > 0) {
                 position = position.Move(direction);
                 if (!visited.Add(position)) {
