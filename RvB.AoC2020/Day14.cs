@@ -17,7 +17,7 @@ class Day14 : AoCDay {
                     orMask = (orMask << 1) + ((c == '1') ? 1 : 0);
                 }
             } else {
-                line.Slice("mem[".Length).SplitSpan("] = ").TryTake(out long address, out long value);
+                line.Slice("mem[".Length).Split("] = ").TryTake(out long address, out long value);
                 value &= andMask;
                 value |= orMask;
                 memory[(int)address] = value;
@@ -47,7 +47,7 @@ class Day14 : AoCDay {
                     bitValue <<= 1;
                 }
             } else {
-                _ = line.Slice("mem[".Length).SplitSpan("] = ").TryTake(out long address, out long value);
+                _ = line.Slice("mem[".Length).Split("] = ").TryTake(out long address, out long value);
                 address |= orMask;
                 for (long i = 0; i < MathEx.Pow(2, bits.Count); ++i) {
                     long newAddress = address;

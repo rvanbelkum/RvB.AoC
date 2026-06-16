@@ -5,14 +5,14 @@ public class Day04 : AoCDay {
         var result = 0;
         foreach (var room in input.GetLines()) {
             var occs = new int[26];
-            var enumerator = room.SplitSpan('-');
+            var enumerator = room.Split('-');
             foreach (var ss in enumerator.SkipLast(1)) {
                 foreach (var ch in ss) {
                     occs[ch - 'a']++;
                 }
             }
             var seq = string.Join("", occs.Select((c, i) => new { c, i }).OrderByDescending(ci => ci.c).ThenBy(ci => ci.i).Take(5).Select(ci => ((char)(ci.i + 'a'))));
-            var (id, checksum) = enumerator.Last().SplitSpan('[');
+            var (id, checksum) = enumerator.Last().Split('[');
             if (checksum[..^1].SequenceEqual(seq)) {
                 result += int.Parse(id, null);
             }
@@ -24,14 +24,14 @@ public class Day04 : AoCDay {
         var result = 0;
         foreach (var room in input.GetLines()) {
             var occs = new int[26];
-            var enumerator = room.SplitSpan('-');
+            var enumerator = room.Split('-');
             foreach (var ss in enumerator.SkipLast(1)) {
                 foreach (var ch in ss) {
                     occs[ch - 'a']++;
                 }
             }
             var seq = string.Join("", occs.Select((c, i) => new { c, i }).OrderByDescending(ci => ci.c).ThenBy(ci => ci.i).Take(5).Select(ci => ((char)(ci.i + 'a'))));
-            var (id, checksum) = enumerator.Last().SplitSpan('[');
+            var (id, checksum) = enumerator.Last().Split('[');
             if (checksum[..^1].SequenceEqual(seq)) {
                 var sectorId = int.Parse(id, null);
                 var text = string.Empty;

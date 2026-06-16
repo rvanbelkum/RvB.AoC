@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-
-namespace RvB.AoC.Shared;
+﻿namespace RvB.AoC.Shared;
 
 public class Benchmark {
     public enum Measure {

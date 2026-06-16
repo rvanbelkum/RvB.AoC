@@ -4,7 +4,7 @@ namespace RvB.AoC2018;
 
 class Day18 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         for (int s = 0; s < 10; ++s) {
             var newGrid = grid.Clone();
             foreach (var (value, pos) in grid) {
@@ -49,7 +49,7 @@ class Day18 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
 
         Dictionary<string, (int Step, int Result)> cache = [];
         int result = 0;

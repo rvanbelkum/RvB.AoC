@@ -4,7 +4,7 @@ using Location = (int X, int Y);
 
 public class Day19 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         int inBeamScope = 0;
         for (var y = 0; y < 50; y += 1) {
@@ -30,7 +30,7 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
         var grid = new Grid<char>(50, 50);
 
         var cl = Console.CursorLeft;

@@ -14,7 +14,7 @@ public class Day05 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var doorId = input.AsString();
+        var doorId = input.AsStringRange().ToString();
 
         var results = new Dictionary<int, byte>();
         var stop = false;
@@ -56,7 +56,7 @@ public class Day05 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var doorId = input.AsString();
+        var doorId = input.AsStringRange().ToString();
 
         var result = new char[8];
         int found = 0;

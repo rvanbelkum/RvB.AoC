@@ -6,11 +6,11 @@ public class Day14 : AoCDay {
 
         var maxDistance = int.MinValue;
         foreach (var item in input.GetLines()) {
-            var split = item.SplitSpan(' ').Skip(3);
+            var split = item.Split(' ').Skip(3);
             split.TryTake(out int speed);
-            split = split.Skip(2);
-            split.TryTake(out int flyTime);
-            split.Reverse().Skip(1).TryTake(out int restTime);
+            var split1 = split.Skip(2);
+            split1.TryTake(out int flyTime);
+            split1.Reverse().Skip(1).TryTake(out int restTime);
 
             // X * flyTime + (X - 1) * restTime = 2503 => X = (2503 + restTime) / (flyTime + restTime)
             var n = (duration + restTime) / (flyTime + restTime);
@@ -30,11 +30,11 @@ public class Day14 : AoCDay {
 
         List<(int, int, int)> reindeers = [];
         foreach (var item in input.GetLines()) {
-            var split = item.SplitSpan(' ').Skip(3);
+            var split = item.Split(' ').Skip(3);
             split.TryTake(out int speed);
-            split = split.Skip(2);
-            split.TryTake(out int flyTime);
-            split.Reverse().Skip(1).TryTake(out int restTime);
+            var split1 = split.Skip(2);
+            split1.TryTake(out int flyTime);
+            split1.Reverse().Skip(1).TryTake(out int restTime);
 
             reindeers.Add((speed, flyTime, restTime));
         }

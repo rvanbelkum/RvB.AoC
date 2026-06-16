@@ -99,12 +99,12 @@ class Day16 : AoCDay {
 
         var sections = input.AsSections();
         while (sections.TryTake(out var section)) {
-            if (section.AsSpan().Length == 0)
+            if (section.AsStringRange().Length == 0)
                 break;
             var (b, o, a) = section.GetLines();
-            var before = b["Before: [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
-            var oper = o.SplitSpan(' ').ToNumberArray<int>();
-            var after = a["After:  [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
+            var before = b["Before: [".Length..^1].Split(", ").ToNumberArray<int>();
+            var oper = o.Split(' ').ToNumberArray<int>();
+            var after = a["After:  [".Length..^1].Split(", ").ToNumberArray<int>();
 
             int matches = 0;
             foreach (var opcode in Computer.Opcodes) {
@@ -128,12 +128,12 @@ class Day16 : AoCDay {
         var candidates = new Dictionary<int, List<int>>();
         var sections = input.AsSections();
         while (sections.TryTake(out var section)) {
-            if (section.AsSpan().Length == 0)
+            if (section.AsStringRange().Length == 0)
                 break;
             var (b, o, a) = section.GetLines();
-            var before = b["Before: [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
-            var oper = o.SplitSpan(' ').ToNumberArray<int>();
-            var after = a["After:  [".Length..^1].SplitSpan(", ").ToNumberArray<int>();
+            var before = b["Before: [".Length..^1].Split(", ").ToNumberArray<int>();
+            var oper = o.Split(' ').ToNumberArray<int>();
+            var after = a["After:  [".Length..^1].Split(", ").ToNumberArray<int>();
 
             for (int iOpcode = 0; iOpcode < Computer.Opcodes.Length; ++iOpcode) {
                 var opcode = Computer.Opcodes[iOpcode];
@@ -167,11 +167,11 @@ class Day16 : AoCDay {
 
         comp.Register = [0, 0, 0, 0];
         while (sections.TryTake(out var section)) {
-            if (section.AsSpan().Length == 0) {
+            if (section.AsStringRange().Length == 0) {
                 continue;
             }
             foreach (var line in section) {
-                var oper = line.SplitSpan(' ').ToNumberArray<int>();
+                var oper = line.Split(' ').ToNumberArray<int>();
                 comp.Execute(Computer.Opcodes[map[oper[0]]], oper[1], oper[2], oper[3]);
             }
         }

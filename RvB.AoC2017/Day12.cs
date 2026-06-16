@@ -4,9 +4,9 @@ public class Day12 : AoCDay {
     private static Dictionary<int, HashSet<int>> ProcessInput(PuzzleInput input) {
         Dictionary<int, HashSet<int>> pipes = [];
         foreach (var item in input.GetLines()) {
-            var (source, targets) = item.SplitSpan(" <-> ");
+            var (source, targets) = item.Split(" <-> ");
             var iSource = int.Parse(source);
-            foreach (var target in targets.SplitSpan(", ")) {
+            foreach (var target in targets.Split(", ")) {
                 var iTarget = int.Parse(target);
                 pipes.AddOrUpdate(iSource, iTarget);
                 pipes.AddOrUpdate(iTarget, iSource);

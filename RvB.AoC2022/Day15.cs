@@ -33,10 +33,10 @@ public class Day15 : AoCDay {
         long maxBx = int.MinValue;
 
         foreach (var line in input.GetLines()) {
-            var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
-            var (x, y) = pair1.SplitSpan(", ");
+            var (pair1, pair2) = line.Slice("Sensor at ".Length).Split(": closest beacon is at ");
+            var (x, y) = pair1.Split(", ");
             var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
-            (x, y) = pair2.SplitSpan(", ");
+            (x, y) = pair2.Split(", ");
             var beaconPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
 
             if (sensorPos.Y - Distance(sensorPos, beaconPos) <= theRow && sensorPos.Y + Distance(sensorPos, beaconPos) >= theRow) {
@@ -107,10 +107,10 @@ public class Day15 : AoCDay {
         List<Sensor> sensors = [];
 
         foreach (var line in input.GetLines()) {
-            var (pair1, pair2) = line.Slice("Sensor at ".Length).SplitSpan(": closest beacon is at ");
-            var (x, y) = pair1.SplitSpan(", ");
+            var (pair1, pair2) = line.Slice("Sensor at ".Length).Split(": closest beacon is at ");
+            var (x, y) = pair1.Split(", ");
             var sensorPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
-            (x, y) = pair2.SplitSpan(", ");
+            (x, y) = pair2.Split(", ");
             var beaconPos = new Position() { X = long.Parse(x.Slice(2)), Y = long.Parse(y.Slice(2)) };
 
             sensors.Add(new(sensorPos, beaconPos));

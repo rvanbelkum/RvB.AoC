@@ -25,7 +25,7 @@ public class Day12 : AoCDay {
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
         foreach (var line in input.GetLines()) {
-            var (cave1, cave2) = line.SplitSpan('-');
+            var (cave1, cave2) = line.Split('-');
             if (!cavesLookup.TryGetValue(cave1, out var connected)) {
                 connected = [];
                 cavesLookup[cave1] = connected;
@@ -71,7 +71,7 @@ public class Day12 : AoCDay {
         var caves = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var cavesLookup = caves.GetAlternateLookup<ReadOnlySpan<char>>();
         foreach (var line in input.GetLines()) {
-            var (cave1, cave2) = line.SplitSpan('-');
+            var (cave1, cave2) = line.Split('-');
             if (!cavesLookup.TryGetValue(cave1, out var connected)) {
                 connected = [];
                 cavesLookup[cave1] = connected;

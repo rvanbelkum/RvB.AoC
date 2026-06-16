@@ -7,7 +7,7 @@ public class Day18 : AoCDay {
 
         List<string[]> program = [];
         foreach (var stmt in input.GetLines()) {
-            program.Add(stmt.SplitSpan(' ').ToArray());
+            program.Add(stmt.Split(' ').Select(l => l.ToString()).ToArray());
         }
         int line = 0;
         bool finished = false;
@@ -137,7 +137,7 @@ public class Day18 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         List<string[]> program = [];
         foreach (var stmt in input.GetLines()) {
-            program.Add(stmt.SplitSpan(' ').ToArray());
+            program.Add(stmt.Split(' ').Select(l => l.ToString()).ToArray());
         }
 
         var program0 = new Program(program, 0);

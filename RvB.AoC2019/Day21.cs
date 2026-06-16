@@ -2,7 +2,7 @@ namespace RvB.AoC2019;
 
 public class Day21 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
         var comp = new IntcodeInterpreter(code);
 
         /*
@@ -32,7 +32,7 @@ public class Day21 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
         var comp = new IntcodeInterpreter(code);
 
         /*

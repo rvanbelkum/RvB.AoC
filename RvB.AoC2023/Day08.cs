@@ -5,7 +5,7 @@ public class Day08 : AoCDay {
         long result = 0;
 
         var (section1, section2) = input.AsSections();
-        var directions = section1.AsSpan().ToArray();
+        var directions = section1.AsStringRange().ToArray();
         Dictionary<string, (string L, string R)> map = [];
         foreach (var line in section2.GetLines()) {
             var from = line.Slice(0, 3);
@@ -33,7 +33,7 @@ public class Day08 : AoCDay {
         long result = 0;
 
         var (section1, section2) = input.AsSections();
-        var directions = section1.AsSpan().ToArray();
+        var directions = section1.AsStringRange().ToArray();
         Dictionary<string, (string L, string R)> map = [];
         List<string> nodes = [];
         foreach (var line in section2.GetLines()) {

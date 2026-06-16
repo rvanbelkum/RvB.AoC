@@ -6,16 +6,16 @@ public class Day15 : AoCDay {
     private static List<int[]> GetIngredientes(PuzzleInput input) {
         List<int[]> ingredients = [];
         foreach (var item in input.GetLines()) {
-            var split = item.SplitSpan(", ");
-            split.First().SplitSpan(' ').Skip(2).TryTake(out int capacity);
-            split = split.Skip(1);
-            split.First().SplitSpan(' ').Skip(1).TryTake(out int durability);
-            split = split.Skip(1);
-            split.First().SplitSpan(' ').Skip(1).TryTake(out int flavor);
-            split = split.Skip(1);
-            split.First().SplitSpan(' ').Skip(1).TryTake(out int texture);
-            split = split.Skip(1);
-            split.First().SplitSpan(' ').Skip(1).TryTake(out int calories);
+            var split = item.Split(", ");
+            split.First().Split(' ').Skip(2).TryTake(out int capacity);
+            var split1 = split.Skip(1);
+            split1.First().Split(' ').Skip(1).TryTake(out int durability);
+            var split2 = split1.Skip(1);
+            split2.First().Split(' ').Skip(1).TryTake(out int flavor);
+            var split3 = split2.Skip(1);
+            split3.First().Split(' ').Skip(1).TryTake(out int texture);
+            var split4 = split3.Skip(1);
+            split4.First().Split(' ').Skip(1).TryTake(out int calories);
             ingredients.Add([capacity, durability, flavor, texture, calories]);
         }
         return ingredients;

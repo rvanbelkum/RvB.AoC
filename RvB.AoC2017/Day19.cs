@@ -4,7 +4,7 @@ using Pos = (int Col, int Row);
 
 public class Day19 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         Pos pos = grid.GetRow(0).Where(p => p.Value != ' ').Select(c => (c.Col, 0)).First();
         Pos dir = (0, 1);
         var result = string.Empty;
@@ -47,7 +47,7 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         Pos pos = grid.GetRow(0).Where(p => p.Value != ' ').Select(c => (c.Col, 0)).First();
         Pos dir = (0, 1);
         var result = 0;

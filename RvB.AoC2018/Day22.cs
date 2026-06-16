@@ -5,9 +5,9 @@ namespace RvB.AoC2018;
 class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var (line1, line2) = input.GetLines();
-        line1.SplitSpan(' ').Skip(1).TryTake(out int depth);
+        line1.Split(' ').Skip(1).TryTake(out int depth);
         Point start = (0, 0);
-        line2.SplitSpan(' ').Last().SplitSpan(',').TryTake(out int xTarget, out int yTarget);
+        line2.Split(' ').Last().Split(',').TryTake(out int xTarget, out int yTarget);
         Point target = (xTarget, yTarget);
 
         int[,] grid = new int[target.X + 1, target.Y + 1];
@@ -56,9 +56,9 @@ class Day22 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var (line1, line2) = input.GetLines();
-        line1.SplitSpan(' ').Skip(1).TryTake(out int depth);
+        line1.Split(' ').Skip(1).TryTake(out int depth);
         GridPos start = (0, 0);
-        line2.SplitSpan(' ').Last().SplitSpan(',').TryTake(out int xTarget, out int yTarget);
+        line2.Split(' ').Last().Split(',').TryTake(out int xTarget, out int yTarget);
         GridPos target = (xTarget, yTarget);
 
         int width = target.Col + 1000;

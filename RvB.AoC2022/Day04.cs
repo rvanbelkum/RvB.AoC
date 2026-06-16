@@ -5,9 +5,9 @@ public class Day04 : AoCDay {
         long result = 0;
 
         foreach (var assignments in input.GetLines()) {
-            var (part1, part2) = assignments.SplitSpan(',');
-            _ = part1.SplitSpan('-').TryTake(out var a10, out int a11);
-            _ = part2.SplitSpan('-').TryTake(out int a20, out int a21);
+            var (part1, part2) = assignments.Split(',');
+            _ = part1.Split('-').TryTake(out var a10, out int a11);
+            _ = part2.Split('-').TryTake(out int a20, out int a21);
             if ((a10 >= a20 && a11 <= a21) || (a20 >= a10 && a21 <= a11)) {
                 result += 1;
             }
@@ -20,9 +20,9 @@ public class Day04 : AoCDay {
         long result = 0;
 
         foreach (var assignments in input.GetLines()) {
-            var (part1, part2) = assignments.SplitSpan(',');
-            _ = part1.SplitSpan('-').TryTake(out var a10, out int a11);
-            _ = part2.SplitSpan('-').TryTake(out int a20, out int a21);
+            var (part1, part2) = assignments.Split(',');
+            _ = part1.Split('-').TryTake(out var a10, out int a11);
+            _ = part2.Split('-').TryTake(out int a20, out int a21);
             if ((a10 <= a21 && a11 >= a20) || (a20 <= a11 && a21 >= a10)) {
                 result += 1;
             }

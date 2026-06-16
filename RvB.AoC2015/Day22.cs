@@ -37,8 +37,8 @@ public class Day22 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var (h, d) = input.GetLines();
-        h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
-        d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
+        h.Split(": ").Skip(1).TryTake(out int bossHitPoints);
+        d.Split(": ").Skip(1).TryTake(out int bossDamage);
 
         var start = new GameState() {
             Player = (50, 0, 0),
@@ -102,8 +102,8 @@ public class Day22 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var (h, d) = input.GetLines();
-        h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
-        d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
+        h.Split(": ").Skip(1).TryTake(out int bossHitPoints);
+        d.Split(": ").Skip(1).TryTake(out int bossDamage);
 
         var start = new GameState() {
             Player = (50, 0, 0),

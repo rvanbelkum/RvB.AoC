@@ -2,7 +2,7 @@ namespace RvB.AoC2015;
 
 public class Day18 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.Create(input.AsSpan(), c => c == '#');
+        var grid = GridFactory.Create(input.AsStringRange(), c => c == '#');
 
         var tmpGrid = new Grid<bool>(grid.Width, grid.Height);
         for (var step = 0; step < 100; step += 1) {
@@ -20,7 +20,7 @@ public class Day18 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.Create(input.AsSpan(), c => c == '#');
+        var grid = GridFactory.Create(input.AsStringRange(), c => c == '#');
         // Turn on all corner lights.
         grid[0, 0] = grid[0, grid.Height - 1] = grid[grid.Width - 1, 0] = grid[grid.Width - 1, grid.Height - 1] = true;
 

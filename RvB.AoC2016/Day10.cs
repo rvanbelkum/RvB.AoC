@@ -18,13 +18,13 @@ public class Day10 : AoCDay {
         Dictionary<string, List<int>> botValues = [];
 
         foreach (var instruction in input.GetLines()) {
-            var enumerator = instruction.SplitSpan(' ');
+            var enumerator = instruction.Split(' ');
             _ = enumerator.TryTake(out var command);
             if (command.SequenceEqual("bot")) {
                 _ = enumerator.TryTake(out var botNr);
-                enumerator = enumerator.Skip(3);
-                _ = enumerator.TryTake(out var loType, out var lowDest);
-                _ = enumerator.Skip(3).TryTake(out var hitype, out var hiDest);
+                var enumerator1 = enumerator.Skip(3);
+                _ = enumerator1.TryTake(out var loType, out var lowDest);
+                _ = enumerator1.Skip(3).TryTake(out var hitype, out var hiDest);
                 var botName = $"bot {botNr.ToString()}";
                 var bot = new Bot(
                     botName,
@@ -65,13 +65,13 @@ public class Day10 : AoCDay {
         Dictionary<string, List<int>> botValues = [];
 
         foreach (var instruction in input.GetLines()) {
-            var enumerator = instruction.SplitSpan(' ');
+            var enumerator = instruction.Split(' ');
             _ = enumerator.TryTake(out var command);
             if (command.SequenceEqual("bot")) {
                 _ = enumerator.TryTake(out var botNr);
-                enumerator = enumerator.Skip(3);
-                _ = enumerator.TryTake(out var loType, out var lowDest);
-                _ = enumerator.Skip(3).TryTake(out var hitype, out var hiDest);
+                var enumerator1 = enumerator.Skip(3);
+                _ = enumerator1.TryTake(out var loType, out var lowDest);
+                _ = enumerator1.Skip(3).TryTake(out var hitype, out var hiDest);
                 var botName = $"bot {botNr.ToString()}";
                 var bot = new Bot(
                     botName,

@@ -6,7 +6,7 @@ public class Day20 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<Range> ranges = [];
         foreach (var line in input.GetLines()) {
-            line.SplitSpan('-').TryTake(out uint s, out uint e);
+            line.Split('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }
         ranges = ranges.OrderBy(r => r.Start).ToList();
@@ -27,7 +27,7 @@ public class Day20 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         List<Range> ranges = [];
         foreach (var line in input.GetLines()) {
-            line.SplitSpan('-').TryTake(out uint s, out uint e);
+            line.Split('-').TryTake(out uint s, out uint e);
             ranges.Add((s, e));
         }
         ranges = ranges.OrderBy(r => r.Start).ToList();

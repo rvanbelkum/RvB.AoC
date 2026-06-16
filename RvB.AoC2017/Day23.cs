@@ -5,7 +5,7 @@ public class Day23 : AoCDay {
         Dictionary<char, long> registers = [];
         List<string[]> program = [];
         foreach (var stmt in input.GetLines()) {
-            program.Add(stmt.SplitSpan(' ').ToArray());
+            program.Add(stmt.Split(' ').Select(l => l.ToString()).ToArray());
         }
         int line = 0;
         bool finished = false;

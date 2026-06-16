@@ -4,7 +4,7 @@ namespace RvB.AoC2015;
 
 public class Day10 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var seq = input.AsSpan();
+        var seq = input.AsStringRange();
         for (int s = 0; s < 40; s += 1) {
             var buf = new StringBuilder();
             var c = seq[0];
@@ -21,13 +21,13 @@ public class Day10 : AoCDay {
             }
             buf.Append(n);
             buf.Append(c);
-            seq = buf.ToString();
+            seq = new(buf.ToString());
         }
         return seq.Length;
     }
 
     public override object? Part2(PuzzleInput input) {
-        var seq = input.AsSpan();
+        var seq = input.AsStringRange();
         var buf = new StringBuilder();
         for (int s = 0; s < 50; s += 1) {
             var c = seq[0];
@@ -44,7 +44,7 @@ public class Day10 : AoCDay {
             }
             buf.Append(n);
             buf.Append(c);
-            seq = buf.ToString();
+            seq = new(buf.ToString());
             buf.Clear();
         }
         return seq.Length;

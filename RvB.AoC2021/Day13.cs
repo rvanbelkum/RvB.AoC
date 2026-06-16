@@ -33,7 +33,7 @@ public class Day13 : AoCDay {
         var (section1, section2) = input.AsSections();
         var points = new List<(int, int)>();
         foreach (var line in section1) {
-            _ = line.SplitSpan(',').TryTake(out int x, out int y);
+            _ = line.Split(',').TryTake(out int x, out int y);
             points.Add((x, y));
         }
 
@@ -51,7 +51,7 @@ public class Day13 : AoCDay {
         var (section1, section2) = input.AsSections();
         var points = new List<(int, int)>();
         foreach (var line in section1) {
-            _ = line.SplitSpan(',').TryTake(out int x, out int y);
+            _ = line.Split(',').TryTake(out int x, out int y);
             points.Add((x, y));
         }
 

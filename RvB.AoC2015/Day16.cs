@@ -20,15 +20,15 @@ public class Day16 : AoCDay {
         s_matchLookup = s_match.GetAlternateLookup<ReadOnlySpan<char>>();
     }
 
-    private int Solve(PuzzleInput input, Func<ReadOnlySpan<char>, bool> matchFunc) {
+    private int Solve(PuzzleInput input, Func<StringRange, bool> matchFunc) {
         var result = 0;
         foreach (var sue in input.GetLines()) {
-            var (p01, attrib2, attrib3) = sue.SplitSpan(", ");
+            var (p01, attrib2, attrib3) = sue.Split(", ");
             var i = p01.IndexOf(':');
             var sueName = p01[..i];
             var attrib1 = p01[(i + 2)..];
             if (matchFunc(attrib1) && matchFunc(attrib2) && matchFunc(attrib3)) {
-                sueName.SplitSpan(' ').Skip(1).TryTake(out result);
+                sueName.Split(' ').Skip(1).TryTake(out result);
                 break;
             }
         }
@@ -38,8 +38,8 @@ public class Day16 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         return Solve(input, Matches);
 
-        static bool Matches(ReadOnlySpan<char> attrib) {
-            var (key, value) = attrib.SplitSpan(": ");
+        static bool Matches(StringRange attrib) {
+            var (key, value) = attrib.Split(": ");
             var v = int.Parse(value);
             if (s_matchLookup.TryGetValue(key, out var amount)) {
                 return amount == v;
@@ -51,11 +51,11 @@ public class Day16 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         return Solve(input, Matches);
 
-        static bool Matches(ReadOnlySpan<char> attrib) {
-            var (key, v) = attrib.SplitSpan(": ");
+        static bool Matches(StringRange attrib) {
+            var (key, v) = attrib.Split(": ");
             var value = int.Parse(v);
             if (s_matchLookup.TryGetValue(key, out var amount)) {
-                return key switch {
+                return key.ToString() switch {
                     "cats" or "trees" => value > amount,
                     "pomeranians" or "goldfish" => value < amount,
                     _ => value == amount,

@@ -4,7 +4,7 @@ namespace RvB.AoC2024;
 
 public class Day06 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var (_, pos) = grid.Where(c => c.Value == '^').First();
         (int Col, int Row) dir = (0, -1);
         var visited = new HashSet<GridPos>();
@@ -58,7 +58,7 @@ public class Day06 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var (_, pos) = grid.Where(c => c.Value == '^').First();
         var dir = North;
         var visited = new Dictionary<GridPos, int>();

@@ -2,7 +2,7 @@ namespace RvB.AoC2016;
 
 public class Day19 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var number = int.Parse(input);
+        var number = int.Parse(input.AsStringRange());
 
         var begin = 1;
         var length = number;
@@ -18,7 +18,7 @@ public class Day19 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var number = int.Parse(input);
+        var number = int.Parse(input.AsStringRange());
 
         int winner = 1;
         for (var i = 1; i < number; i++) {

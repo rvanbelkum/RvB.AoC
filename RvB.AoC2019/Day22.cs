@@ -25,7 +25,7 @@ public class Day22 : AoCDay {
                     position -= cutSize;
                 }
             } else if (line.StartsWith("deal with")) {
-                var (_, i) = line.SplitSpan("increment ");
+                var (_, i) = line.Split("increment ");
                 var increment = int.Parse(i);
                 position = (position * increment) % CardCount;
             } else {

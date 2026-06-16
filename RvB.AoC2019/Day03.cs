@@ -4,10 +4,10 @@ using Line = ((int X, int Y) P1, (int X, int Y) P2);
 namespace RvB.AoC2019;
 
 public class Day03 : AoCDay {
-    private List<(int X, int Y)> GetLineSegments(ReadOnlySpan<char> line) {
+    private List<(int X, int Y)> GetLineSegments(StringRange line) {
         var (x, y) = (0, 0);
         List<(int X, int Y)> lineSegments = [(x, y)];
-        foreach (var step in line.SplitSpan(",")) {
+        foreach (var step in line.Split(",")) {
             var delta = int.Parse(step.Slice(1));
             (x, y) = step[0] switch {
                 'U' => (x, y - delta),

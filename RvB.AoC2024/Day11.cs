@@ -29,7 +29,7 @@ public class Day11 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var list = new Dictionary<long, long>();
-        var enumerator = input.AsSpan().SplitSpan(' ');
+        var enumerator = input.AsStringRange().Split(' ');
         while (enumerator.TryTake(out long n)) {
             list.AddOrUpdate(n, 1);
         }
@@ -38,7 +38,7 @@ public class Day11 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var list = new Dictionary<long, long>();
-        var enumerator = input.AsSpan().SplitSpan(' ');
+        var enumerator = input.AsStringRange().Split(' ');
         while (enumerator.TryTake(out long n)) {
             list.AddOrUpdate(n, 1);
         }

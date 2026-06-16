@@ -5,7 +5,7 @@ using Pos = (int X, int Y);
 
 public class Day13 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var favoriteNumber = int.Parse(input);
+        var favoriteNumber = int.Parse(input.AsStringRange());
 
         Pos start = (1, 1);
         Pos end = (31, 39);
@@ -29,7 +29,7 @@ public class Day13 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var favoriteNumber = int.Parse(input);
+        var favoriteNumber = int.Parse(input.AsStringRange());
 
         Pos start = (1, 1);
         // Add 1 to CalcMinimalDistances to include start position

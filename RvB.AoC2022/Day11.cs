@@ -22,11 +22,11 @@ public class Day11 : AoCDay {
             var monkey = new Monkey();
             var aspects = monkeyInfo.GetLines().Skip(1);
             aspects.TryTake(out var starting);
-            foreach (var item in starting.Slice("  Starting items: ".Length).SplitSpan(',')) {
+            foreach (var item in starting.Slice("  Starting items: ".Length).Split(',')) {
                 monkey.Items.Add(int.Parse(item.Trim()));
             }
             aspects.TryTake(out var operation);
-            var (op, source) = operation.Slice("  Operation: new = old ".Length).SplitSpan(' ');
+            var (op, source) = operation.Slice("  Operation: new = old ".Length).Split(' ');
             if (op[0] == '*') {
                 if (source.SequenceEqual("old")) {
                     monkey.NewValue = c => c * c;

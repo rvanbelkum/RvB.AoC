@@ -11,12 +11,12 @@ public class Day22 : AoCDay {
         char[][] grid = new char[gridLines.Length][];
         int lineNr = 0;
         foreach (var line in gridLines) {
-            grid[lineNr++] = line.ToCharArray();
+            grid[lineNr++] = line.AsEnumerable().ToArray();
         }
         int y = 0;
         int x = grid[y].Select((c, i) => new { c, i }).Where(p => p.c == '.').Select(p => p.i).First();
 
-        var directions = section2.AsSpan();
+        var directions = section2.AsStringRange();
 
         var dirs = new (int, int)[] { (1, 0), (0, 1), (-1, 0), (0, -1) };
         int dirIndex = 0;
@@ -72,12 +72,12 @@ public class Day22 : AoCDay {
         char[][] grid = new char[gridLines.Length][];
         int lineNr = 0;
         foreach (var line in gridLines) {
-            grid[lineNr++] = line.ToCharArray();
+            grid[lineNr++] = line.AsEnumerable().ToArray();
         }
         int y = 0;
         int x = grid[y].Select((c, i) => new { c, i }).Where(p => p.c == '.').Select(p => p.i).First();
 
-        var directions = section2.AsSpan();
+        var directions = section2.AsStringRange();
 
         var dirs = new (int, int)[] { (1, 0), (0, 1), (-1, 0), (0, -1) };
         int dirIndex = 0;

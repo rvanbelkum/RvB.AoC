@@ -5,12 +5,12 @@ public class Day05 : AoCDay {
         var (section1, section2) = input.AsSections();
         var beforeRules = new Dictionary<int, List<int>>();
         foreach (var rule in section1) {
-            rule.SplitSpan('|').TryTake(out int before, out int after);
+            rule.Split('|').TryTake(out int before, out int after);
             beforeRules.AddOrUpdate(before, after);
         }
         var sum = 0;
         foreach (var print in section2) {
-            var pages = print.SplitSpan(',').ToNumberArray<int>();
+            var pages = print.Split(',').ToNumberArray<int>();
             var ok = true;
             for (var p1 = 0; p1 < pages.Length - 1 && ok; p1++) {
                 for (var p2 = p1 + 1; p2 < pages.Length; p2++) {
@@ -31,12 +31,12 @@ public class Day05 : AoCDay {
         var (section1, section2) = input.AsSections();
         var beforeRules = new Dictionary<int, List<int>>();
         foreach (var rule in section1) {
-            rule.SplitSpan('|').TryTake(out int before, out int after);
+            rule.Split('|').TryTake(out int before, out int after);
             beforeRules.AddOrUpdate(before, after);
         }
         var sum = 0;
         foreach (var print in section2) {
-            var pages = print.SplitSpan(',').ToNumberList<int>();
+            var pages = print.Split(',').ToNumberList<int>();
             var ok = true;
             for (var p1 = 0; p1 < pages.Count - 1 && ok; p1++) {
                 for (var p2 = p1 + 1; p2 < pages.Count; p2++) {

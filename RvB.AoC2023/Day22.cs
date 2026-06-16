@@ -60,9 +60,9 @@ public class Day22 : AoCDay {
         var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {
-            var (part0, part1) = line.SplitSpan("~");
-            var p1 = part0.SplitSpan(",").ToNumberArray<int>();
-            var p2 = part1.SplitSpan(",").ToNumberArray<int>();
+            var (part0, part1) = line.Split("~");
+            var p1 = part0.Split(",").ToNumberArray<int>();
+            var p2 = part1.Split(",").ToNumberArray<int>();
             blocks.Add(new(l) {
                 Min = (Math.Min(p1[0], p2[0]), Math.Min(p1[1], p2[1]), Math.Min(p1[2], p2[2])),
                 Max = (Math.Max(p1[0], p2[0]), Math.Max(p1[1], p2[1]), Math.Max(p1[2], p2[2]))
@@ -130,9 +130,9 @@ public class Day22 : AoCDay {
         var blocks = new List<Block>();
         int l = 0;
         foreach (var line in lines) {
-            var (part0, part1) = line.SplitSpan("~");
-            var p1 = part0.SplitSpan(",").ToNumberArray<int>();
-            var p2 = part1.SplitSpan(",").ToNumberArray<int>();
+            var (part0, part1) = line.Split("~");
+            var p1 = part0.Split(",").ToNumberArray<int>();
+            var p2 = part1.Split(",").ToNumberArray<int>();
             blocks.Add(new(l) {
                 Min = (Math.Min(p1[0], p2[0]), Math.Min(p1[1], p2[1]), Math.Min(p1[2], p2[2])),
                 Max = (Math.Max(p1[0], p2[0]), Math.Max(p1[1], p2[1]), Math.Max(p1[2], p2[2]))

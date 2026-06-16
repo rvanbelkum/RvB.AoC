@@ -18,7 +18,7 @@ public class Day24 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         Dictionary<int, HashSet<(int L, int R)>> map = [];
         foreach (var part in input.GetLines()) {
-            _ = part.SplitSpan('/').TryTake(out int l, out int r);
+            _ = part.Split('/').TryTake(out int l, out int r);
             map.AddOrUpdate(l, (l, r));
             map.AddOrUpdate(r, (l, r));
         }
@@ -53,7 +53,7 @@ public class Day24 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         Dictionary<int, HashSet<(int L, int R)>> map = [];
         foreach (var part in input.GetLines()) {
-            _ = part.SplitSpan('/').TryTake(out int l, out int r);
+            _ = part.Split('/').TryTake(out int l, out int r);
             map.AddOrUpdate(l, (l, r));
             map.AddOrUpdate(r, (l, r));
         }

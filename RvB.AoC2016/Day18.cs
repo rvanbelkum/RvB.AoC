@@ -2,7 +2,7 @@ namespace RvB.AoC2016;
 
 public class Day18 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var row1 = input.AsSpan().Select(c => c == '.').ToArray();
+        var row1 = input.AsStringRange().Select(c => c == '.').ToArray();
         var row2 = new bool[row1.Length];
 
         var count = row1.Count(t => t);
@@ -25,7 +25,7 @@ public class Day18 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var row1 = input.AsSpan().Select(c => c == '.').ToArray();
+        var row1 = input.AsStringRange().Select(c => c == '.').ToArray();
         var row2 = new bool[row1.Length];
 
         var count = row1.Count(t => t);

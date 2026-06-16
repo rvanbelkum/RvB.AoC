@@ -4,7 +4,7 @@ class Day22 : AoCDay {
     public override object Part1(PuzzleInput input) {
         List<List<int>> decks = [];
         foreach (var section in input.AsSections()) {
-            decks.Add(section.GetLines().Skip(1).ToNumberList<int>());
+            decks.Add(section.GetLines().Skip(1).Select(l => int.Parse(l)).ToList());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;
@@ -17,7 +17,10 @@ class Day22 : AoCDay {
             decks[1 - winDeckNr].RemoveAt(0);
         }
         List<int> theDeck;
-        if (decks[0].Count > 0) theDeck = decks[0]; else theDeck = decks[1];
+        if (decks[0].Count > 0)
+            theDeck = decks[0];
+        else
+            theDeck = decks[1];
         int score = theDeck.Select((v, i) => (theDeck.Count - i) * v).Sum();
         return score;
     }
@@ -49,7 +52,7 @@ class Day22 : AoCDay {
     public override object Part2(PuzzleInput input) {
         List<List<int>> decks = [];
         foreach (var section in input.AsSections()) {
-            decks.Add(section.GetLines().Skip(1).ToNumberList<int>());
+            decks.Add(section.GetLines().Skip(1).Select(l => int.Parse(l)).ToList());
         }
         while (decks[0].Count > 0 && decks[1].Count > 0) {
             int winDeckNr = 0;
@@ -68,7 +71,10 @@ class Day22 : AoCDay {
             decks[1 - winDeckNr].RemoveAt(0);
         }
         List<int> theDeck;
-        if (decks[0].Count > 0) theDeck = decks[0]; else theDeck = decks[1];
+        if (decks[0].Count > 0)
+            theDeck = decks[0];
+        else
+            theDeck = decks[1];
         int score = theDeck.Select((v, i) => (theDeck.Count - i) * v).Sum();
         return score;
     }

@@ -8,7 +8,7 @@ class Day11 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        var gridSerial = int.Parse(input);
+        var gridSerial = int.Parse(input.AsStringRange());
         int maxPL = int.MinValue;
         int maxX = int.MinValue, maxY = int.MinValue;
         for (int y = 1; y <= 300 - 3; ++y) {
@@ -49,7 +49,7 @@ class Day11 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var gridSerial = int.Parse(input);
+        var gridSerial = int.Parse(input.AsStringRange());
         int maxPowerLevel = int.MinValue;
         int maxX = int.MinValue, maxY = int.MinValue, maxSize = int.MinValue;
 

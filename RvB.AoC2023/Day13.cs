@@ -9,7 +9,7 @@ public class Day13 : AoCDay {
         long result = 0;
 
         foreach (var block in input.AsSections()) {
-            var grid = GridFactory.CreateCharGrid(block);
+            var grid = GridFactory.CreateCharGrid(block.AsStringRange());
             for (var row = 1; row < grid.Height; ++row) {
                 if (RowsDiff(grid, row, row - 1) == 0) {
                     var row0 = row - 2;
@@ -55,7 +55,7 @@ public class Day13 : AoCDay {
         long result = 0;
 
         foreach (var block in input.AsSections()) {
-            var grid = GridFactory.CreateCharGrid(block);
+            var grid = GridFactory.CreateCharGrid(block.AsStringRange());
             for (var row = 1; row < grid.Height; ++row) {
                 var diffs = RowsDiff(grid, row, row - 1);
                 if (diffs <= 1) {

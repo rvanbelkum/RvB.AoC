@@ -8,7 +8,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="..\RvB.AoC\GlobalsOld.cs" Link="Globals.cs" />
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -16,7 +16,6 @@
 		<ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Span\RvB.Span.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Utils\RvB.Utils.csproj" />
 	</ItemGroup>
 

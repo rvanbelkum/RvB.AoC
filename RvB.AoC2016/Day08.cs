@@ -6,11 +6,11 @@ public class Day08 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var display = new Grid<bool>(50, 6);
         foreach (var instruction in input.GetLines()) {
-            var split = instruction.SplitSpan(' ');
+            var split = instruction.Split(' ');
             _ = split.TryTake(out var op);
             if (op.SequenceEqual("rect")) {
                 _ = split.TryTake(out var rect);
-                rect.SplitSpan('x').TryTake(out int w, out int h);
+                rect.Split('x').TryTake(out int w, out int h);
                 for (var y = 0; y < h; ++y) {
                     for (var x = 0; x < w; ++x) {
                         display[x, y] = true;
@@ -40,11 +40,11 @@ public class Day08 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var display = new Grid<bool>(50, 6);
         foreach (var instruction in input.GetLines()) {
-            var split = instruction.SplitSpan(' ');
+            var split = instruction.Split(' ');
             _ = split.TryTake(out var op);
             if (op.SequenceEqual("rect")) {
                 _ = split.TryTake(out var rect);
-                rect.SplitSpan('x').TryTake(out int w, out int h);
+                rect.Split('x').TryTake(out int w, out int h);
                 for (var y = 0; y < h; ++y) {
                     for (var x = 0; x < w; ++x) {
                         display[x, y] = true;

@@ -4,7 +4,7 @@ namespace RvB.AoC2019;
 
 public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         const int CompCount = 50;
 
@@ -162,7 +162,7 @@ public class Day23 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
         var cancellationSource = new CancellationTokenSource();
         var network = new Network(code, cancellationSource);
         var result = network.Start();

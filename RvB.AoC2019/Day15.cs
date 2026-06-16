@@ -147,7 +147,7 @@ public class Day15 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         var (destinationPosition, pathLocations) = GeneratePathLocations(code);
         return Dijkstra.CalcMinimalDistance((0, 0), destinationPosition, GetNeighbors);
@@ -162,7 +162,7 @@ public class Day15 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var code = input.AsSpan().SplitSpan(",").ToNumberArray<long>();
+        var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         var (destinationPosition, pathLocations) = GeneratePathLocations(code);
 

@@ -6,7 +6,7 @@ public class Day07 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        var positions = input.AsSpan().SplitSpan(',').Select(h => int.Parse(h)).ToArray();
+        var positions = input.AsStringRange().Split(',').Select(h => int.Parse(h)).ToArray();
         Array.Sort(positions);
         var l = positions.Length / 2;
         var med = positions[l];
@@ -24,7 +24,7 @@ public class Day07 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var positions = input.AsSpan().SplitSpan(',').Select(h => int.Parse(h)).ToArray();
+        var positions = input.AsStringRange().Split(',').Select(h => int.Parse(h)).ToArray();
         Array.Sort(positions);
         var l = positions.Length / 2;
         var med = positions[l];

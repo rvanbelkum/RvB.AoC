@@ -46,7 +46,7 @@ public class Day12 : AoCDay {
 
         List<string[]> program = [];
         foreach (var line in input.GetLines()) {
-            program.Add(line.SplitSpan(' ').ToArray());
+            program.Add(line.Split(' ').Select(l => l.ToString()).ToArray());
         }
         Run(program, registers);
         return registers['a'];
@@ -57,7 +57,7 @@ public class Day12 : AoCDay {
 
         List<string[]> program = [];
         foreach (var line in input.GetLines()) {
-            program.Add(line.SplitSpan(' ').ToArray());
+            program.Add(line.Split(' ').Select(l => l.ToString()).ToArray());
         }
         registers['c'] = 1;
         Run(program, registers);

@@ -10,7 +10,7 @@ public class Day17 : AoCDay {
     private static readonly (int X, int Y)[] s_dirs = [(0, -1), (0, 1), (-1, 0), (1, 0)];
 
     public override object? Part1(PuzzleInput input) {
-        var passcode = input.AsString();
+        var passcode = input.AsStringRange();
 
         Node start = ((0, 0), string.Empty);
 
@@ -34,7 +34,7 @@ public class Day17 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var passcode = input.AsString();
+        var passcode = input.AsStringRange();
 
         Node start = ((0, 0), string.Empty);
 

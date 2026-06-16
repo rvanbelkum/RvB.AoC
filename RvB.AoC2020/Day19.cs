@@ -92,15 +92,15 @@ class Day19 : AoCDay {
         }
     }
 
-    private static Rule MakeRule(ReadOnlySpan<char> input) {
-        var (name, seqPart) = input.SplitSpan(": ");
+    private static Rule MakeRule(StringRange input) {
+        var (name, seqPart) = input.Split(": ");
         Rule rule;
         if (seqPart[0] == '"') {
             rule = new Rule(name.ToString(), seqPart[1]);
         } else {
             List<Sequence> seq = new List<Sequence>();
-            foreach (var o in seqPart.SplitSpan(" | ")) {
-                var s = new Sequence(o.SplitSpan(' ').ToArray());
+            foreach (var o in seqPart.Split(" | ")) {
+                var s = new Sequence(o.Split(' ').Select(s => s.ToString()).ToArray());
                 seq.Add(s);
             }
             rule = new Rule(name.ToString(), seq.ToArray());

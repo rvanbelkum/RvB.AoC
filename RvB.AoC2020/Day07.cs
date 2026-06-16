@@ -16,7 +16,7 @@ class Day07 : AoCDay {
         Regex re = new Regex(@"(\d+) (\w+ \w+) bags{0,1}");
         foreach (var line in input.GetLines()) {
             MatchCollection mc = re.Matches(line.ToString());
-            var (name1, name2) = line.SplitSpan(' ');
+            var (name1, name2) = line.Split(' ');
             string bagName = $"{name1} {name2}";
             Bag bag;
             if (bags.ContainsKey(bagName)) {
@@ -59,7 +59,7 @@ class Day07 : AoCDay {
         Regex re = new Regex(@"(\d+) (\w+ \w+) bags{0,1}");
         foreach (var line in input.GetLines()) {
             MatchCollection mc = re.Matches(line.ToString());
-            var (name1, name2) = line.SplitSpan(' ');
+            var (name1, name2) = line.Split(' ');
             string bagName = $"{name1} {name2}";
             Bag bag;
             if (bags.ContainsKey(bagName)) {

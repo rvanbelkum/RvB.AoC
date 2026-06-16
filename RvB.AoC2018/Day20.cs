@@ -91,7 +91,7 @@ class Day20 : AoCDay {
         var p = (0, 0);
 
         int idx = 1;
-        var phrase = MakePhrases(input, ref idx);
+        var phrase = MakePhrases(input.AsStringRange(), ref idx);
         var map = new Map();
         ParseRegEx(p, phrase, map);
         int dist = BFS(p, map);
@@ -125,7 +125,7 @@ class Day20 : AoCDay {
         var p = (0, 0);
 
         int idx = 1;
-        var phrase = MakePhrases(input, ref idx);
+        var phrase = MakePhrases(input.AsStringRange(), ref idx);
         var map = new Map();
         ParseRegEx(p, phrase, map);
         int dist = BFS2(p, map);

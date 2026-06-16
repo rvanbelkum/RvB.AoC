@@ -145,7 +145,7 @@ class Day20 : AoCDay {
         foreach (var tilesDef in input.AsSections()) {
             var enumerator = tilesDef.GetLines();
             _ = enumerator.TryTake(out var title);
-            var id = int.Parse(title.SplitSpan(' ').Last()[..^1]);
+            var id = int.Parse(title.Split(' ').Last()[..^1]);
 
             var (height, _, width) = enumerator.GetCountAndMinMaxLength();
             var grid = new Grid<bool>(width, height);

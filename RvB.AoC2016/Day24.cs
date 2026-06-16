@@ -6,7 +6,7 @@ public class Day24 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         int maxDigit = 0;
 
-        var grid = GridFactory.Create(input.AsSpan(), Map);
+        var grid = GridFactory.Create(input.AsStringRange(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
         var startPos = grid.First(c => c.Value == '0').Pos;
         var startState = new State(startPos, 1);
@@ -36,7 +36,7 @@ public class Day24 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         int maxDigit = 0;
 
-        var grid = GridFactory.Create(input.AsSpan(), Map);
+        var grid = GridFactory.Create(input.AsStringRange(), Map);
         int allCollected = (int)Math.Pow(2, maxDigit + 1) - 1;
         var startPos = grid.First(c => c.Value == '0').Pos;
         var startState = new State(startPos, 1);

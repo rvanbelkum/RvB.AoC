@@ -45,7 +45,7 @@ class Day06 : AoCDay {
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
         foreach (var coord in input.GetLines()) {
-            _ = coord.SplitSpan(", ").TryTake(out int x, out int y);
+            _ = coord.Split(", ").TryTake(out int x, out int y);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);
@@ -100,7 +100,7 @@ class Day06 : AoCDay {
         int minx = int.MaxValue, maxx = int.MinValue;
         int miny = int.MaxValue, maxy = int.MinValue;
         foreach (var coord in input.GetLines()) {
-            _ = coord.SplitSpan(", ").TryTake(out int x, out int y);
+            _ = coord.Split(", ").TryTake(out int x, out int y);
             minx = Math.Min(minx, x);
             maxx = Math.Max(maxx, x);
             miny = Math.Min(miny, y);

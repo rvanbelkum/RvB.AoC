@@ -77,7 +77,7 @@ public class Day23 : AoCDay {
 
         List<string[]> program = [];
         foreach (var line in input.GetLines()) {
-            program.Add(line.SplitSpan(' ').ToArray());
+            program.Add(line.Split(' ').Select(l => l.ToString()).ToArray());
         }
         registers['a'] = 7;
         Run(program, registers);

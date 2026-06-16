@@ -22,7 +22,7 @@ class Day08 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var tree = new Tree {
-            items = input.AsSpan().SplitSpan(' ').Select(x => int.Parse(x)).ToArray()
+            items = input.AsStringRange().Split(' ').Select(x => int.Parse(x)).ToArray()
         };
         return ParseTree(tree);
     }
@@ -52,7 +52,7 @@ class Day08 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var tree = new Tree {
-            items = input.AsSpan().SplitSpan(' ').Select(x => int.Parse(x)).ToArray()
+            items = input.AsStringRange().Split(' ').Select(x => int.Parse(x)).ToArray()
         };
         return ParseTree2(tree);
     }

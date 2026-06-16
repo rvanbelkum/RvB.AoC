@@ -3,8 +3,6 @@ using System.Buffers;
 namespace RvB.AoC2023;
 
 public class Day01 : AoCDay {
-    private static readonly SearchValues<char> s_digits = SearchValues.Create("123456789");
-
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
@@ -40,11 +38,11 @@ public class Day01 : AoCDay {
                     fmaxval = d;
                 }
             }
-            var f = line.IndexOfAny(s_digits);
+            var f = line.IndexOfAny("123456789");
             if (f >= 0 && f < fmin) {
                 fminval = line[f] - '0';
             }
-            f = line.LastIndexOfAny(s_digits);
+            f = line.LastIndexOfAny("123456789");
             if (f >= 0 && f > fmax) {
                 fmaxval = line[f] - '0';
             }

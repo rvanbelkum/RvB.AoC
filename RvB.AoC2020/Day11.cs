@@ -8,7 +8,7 @@ class Day11 : AoCDay {
     }
 
     public override object Part1(PuzzleInput input) {
-        var map = GridFactory.CreateEnumGrid(input.AsSpan(), c => c == 'L' ? State.Free : State.Floor);
+        var map = GridFactory.CreateEnumGrid(input.AsStringRange(), c => c == 'L' ? State.Free : State.Floor);
 
         bool changed = true;
         int occupied = 0;
@@ -54,7 +54,7 @@ class Day11 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var map = GridFactory.CreateEnumGrid(input.AsSpan(), c => c == 'L' ? State.Free : State.Floor);
+        var map = GridFactory.CreateEnumGrid(input.AsStringRange(), c => c == 'L' ? State.Free : State.Floor);
 
         bool changed = true;
         int occupied = 0;

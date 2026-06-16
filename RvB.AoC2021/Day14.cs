@@ -16,7 +16,7 @@ public class Day14 : AoCDay {
         var start = section1.ToString();
         var insertion = new Dictionary<string, char>();
         foreach (var line in section2) {
-            var (pair, replacement) = line.SplitSpan(" -> ");
+            var (pair, replacement) = line.Split(" -> ");
             insertion[pair.ToString()] = replacement[0];
         }
 
@@ -52,7 +52,7 @@ public class Day14 : AoCDay {
         var start = section1.ToString();
         var insertion = new Dictionary<string, char>();
         foreach (var line in section2) {
-            var (pair, replacement) = line.SplitSpan(" -> ");
+            var (pair, replacement) = line.Split(" -> ");
             insertion[pair.ToString()] = replacement[0];
         }
 

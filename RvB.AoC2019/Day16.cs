@@ -20,7 +20,7 @@ static class Ext {
 
 public class Day16 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var inputArray = input.AsSpan().Select(c => c - '0').ToArray();
+        var inputArray = input.AsStringRange().Select(c => c - '0').ToArray();
         var inputSpan = inputArray.AsSpan();
         var outputArray = new int[inputArray.Length];
         var outputSpan = outputArray.AsSpan();
@@ -56,8 +56,8 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var span = input.AsSpan();
-        var offset = int.Parse(input.AsSpan()[..7]);
+        var span = input.AsStringRange();
+        var offset = int.Parse(input.AsStringRange()[..7]);
 
         var arraySize = 10_000 * span.Length - offset;
         var inputArray = new int[arraySize];

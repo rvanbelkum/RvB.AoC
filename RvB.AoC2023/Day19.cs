@@ -141,13 +141,13 @@ public class Day19 : AoCDay {
         var rules = new Dictionary<string, Rule>();
         foreach (var ruleString in section.GetLines()) {
             //var matches = regex.Matches(rule);
-            var (name, ruleDef) = ruleString.SplitSpan("{");
-            var ruleParts = ruleDef[..^1].SplitSpan(",");
+            var (name, ruleDef) = ruleString.Split("{");
+            var ruleParts = ruleDef[..^1].Split(",");
             var conditions = new List<Condition>();
             foreach (var rulePart in ruleParts.SkipLast(1)) {
-                var (p0, p1) = rulePart.SplitSpan(":");
+                var (p0, p1) = rulePart.Split(":");
                 char op = p0.Contains('<') ? '<' : '>';
-                var (q0, q1) = p0.SplitAnySpan(["<", ">"]);
+                var (q0, q1) = p0.SplitAny(["<", ">"]);
                 var condition = new Condition(
                     Enum.Parse<Cat>(q0),
                     op,
@@ -176,9 +176,9 @@ public class Day19 : AoCDay {
             //{x=787,m=2655,a=1222,s=2876}
             int[] vals = new int[4];
             int i = 0;
-            foreach (var v in ruleString[1..^1].SplitSpan(",")) {
+            foreach (var v in ruleString[1..^1].Split(",")) {
                 //.Select(r => r.Split('='))
-                var (_, v1) = v.SplitSpan("=");
+                var (_, v1) = v.Split("=");
                 vals[i++] = int.Parse(v1);
             }
             var rule = startRule;

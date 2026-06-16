@@ -2,7 +2,7 @@ namespace RvB.AoC2021;
 
 public class Day15 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var dist = Dijkstra.CalcMinimalDistance((0, 0), (grid.Width - 1, grid.Height - 1), GetNeighbors);
         return dist;
 
@@ -14,7 +14,7 @@ public class Day15 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var originalGrid = GridFactory.CreateNumericGrid<int>(input);
+        var originalGrid = GridFactory.CreateNumericGrid<int>(input.AsStringRange());
         var newGrid = new Grid<int>(originalGrid.Width * 5, originalGrid.Height * 5);
 
         for (var dy = 0; dy < 5; ++dy) {

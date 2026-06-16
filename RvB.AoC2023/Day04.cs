@@ -5,15 +5,15 @@ public class Day04 : AoCDay {
         long result = 0;
 
         foreach (var card in input.GetLines()) {
-            var (_, ranges) = card.SplitSpan(": ");
-            var (numberRange0, numberRange1) = ranges.SplitSpan(" | ");
+            var (_, ranges) = card.Split(": ");
+            var (numberRange0, numberRange1) = ranges.Split(" | ");
 
             HashSet<int> wins = [];
-            foreach (var range in numberRange0.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries)) {
+            foreach (var range in numberRange0.Split(" ", SpanSplitOptions.RemoveEmptyEntries)) {
                 wins.Add(int.Parse(range));
             }
             int count = 0;
-            foreach (var range in numberRange1.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries)) {
+            foreach (var range in numberRange1.Split(" ", SpanSplitOptions.RemoveEmptyEntries)) {
                 var number = int.Parse(range);
                 if (wins.Contains(number))
                     count += 1;
@@ -41,15 +41,15 @@ public class Day04 : AoCDay {
                 copyCount = 0;
             }
 
-            var (_, ranges) = card.SplitSpan(": ");
-            var (numberRange0, numberRange1) = ranges.SplitSpan(" | ");
+            var (_, ranges) = card.Split(": ");
+            var (numberRange0, numberRange1) = ranges.Split(" | ");
 
             HashSet<int> wins = [];
-            foreach (var range in numberRange0.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries)) {
+            foreach (var range in numberRange0.Split(" ", SpanSplitOptions.RemoveEmptyEntries)) {
                 wins.Add(int.Parse(range));
             }
             int count = 0;
-            foreach (var range in numberRange1.SplitSpan(" ", SpanSplitOptions.RemoveEmptyEntries)) {
+            foreach (var range in numberRange1.Split(" ", SpanSplitOptions.RemoveEmptyEntries)) {
                 var number = int.Parse(range);
                 if (wins.Contains(number))
                     count += 1;

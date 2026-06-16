@@ -11,14 +11,14 @@ public class Day25 : AoCDay {
         var nodeList = new List<Node>();
         var nodesByName = new Dictionary<string, Node>();
         foreach (var line in input.GetLines()) {
-            var (c1, part1) = line.SplitSpan(": ");
+            var (c1, part1) = line.Split(": ");
             var c1Name = c1.ToString();
             if (!nodesByName.TryGetValue(c1Name, out var parentNode)) {
                 parentNode = new Node();
                 nodesByName.Add(c1Name, parentNode);
                 nodeList.Add(parentNode);
             }
-            foreach (var other in part1.SplitSpan(' ')) {
+            foreach (var other in part1.Split(' ')) {
                 var otherName = other.ToString();
                 if (!nodesByName.TryGetValue(otherName, out var childNode)) {
                     childNode = new Node();

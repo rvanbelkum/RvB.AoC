@@ -4,8 +4,8 @@ public class Day10 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateCharGrid(input);
-        var start = grid.Where(c => c.Value == 'S').First();
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange() );
+        var start = grid.First(c => c.Value == 'S');
 
         IEnumerable<(GridPos, int)> Neighbors(GridPos pos) {
             var value = grid[pos];
@@ -31,8 +31,8 @@ public class Day10 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateCharGrid(input);
-        var start = grid.Where(c => c.Value == 'S').First();
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
+        var start = grid.First(c => c.Value == 'S');
 
         IEnumerable<(GridPos, int)> Neighbors(GridPos pos) {
             var value = grid[pos];

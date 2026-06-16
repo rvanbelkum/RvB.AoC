@@ -1,7 +1,7 @@
 ﻿using static RvB.Utils.Display;
 using static System.Console;
 
-namespace RvB.AoC.Shared.Old;
+namespace RvB.AoC.Shared;
 
 public enum HandleOutput {
     None,

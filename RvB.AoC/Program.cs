@@ -1,7 +1,6 @@
 ﻿#pragma warning disable IDE0005
 global using System.Diagnostics;
 global using RvB.AoC.Shared;
-global using RvB.AoC.Shared.New;
 global using static RvB.Utils.Display;
 global using static System.Console;
 #pragma warning restore IDE0005
@@ -63,41 +62,22 @@ internal class Program {
             var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.AoC.Assets\{type}{year}\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
-            if (year <= 2024) {
-                Shared.Old.PuzzleInput input;
-                if (File.Exists(inputFileName)) {
-                    input = new Shared.Old.PuzzleInput(File.ReadAllText(inputFileName));
-                } else {
-                    input = new Shared.Old.PuzzleInput(string.Empty);
-                }
-                var @base = (Shared.Old.AoCDay?)Activator.CreateInstance(dayClass);
-                if (@base is null) {
-                    WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
-                    return (0, 0);
-                }
-                WriteLine($"{year} - {dayClass.Name}");
-                (var result1, part1) = @base.DoPart1(input, microSeconds, benchmark);
-                HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath, validationErrors);
-                (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
-                HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath, validationErrors);
+            PuzzleInput input;
+            if (File.Exists(inputFileName)) {
+                input = new PuzzleInput(File.ReadAllText(inputFileName));
             } else {
-                Shared.New.PuzzleInput input;
-                if (File.Exists(inputFileName)) {
-                    input = new Shared.New.PuzzleInput(File.ReadAllText(inputFileName));
-                } else {
-                    input = new Shared.New.PuzzleInput(string.Empty);
-                }
-                var @base = (Shared.New.AoCDay?)Activator.CreateInstance(dayClass);
-                if (@base is null) {
-                    WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
-                    return (0, 0);
-                }
-                WriteLine($"{year} - {dayClass.Name}");
-                (var result1, part1) = @base.DoPart1(input, microSeconds, benchmark);
-                HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath, validationErrors);
-                (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
-                HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath, validationErrors);
+                input = new PuzzleInput(string.Empty);
             }
+            var @base = (AoCDay?)Activator.CreateInstance(dayClass);
+            if (@base is null) {
+                WriteLine($"Cannot create {dayClass.Name} in {year}.", ConsoleColor.Red);
+                return (0, 0);
+            }
+            WriteLine($"{year} - {dayClass.Name}");
+            (var result1, part1) = @base.DoPart1(input, microSeconds, benchmark);
+            HandleResult(result1, year, dayClass.Name, "Part 1", assetsPath, validationErrors);
+            (var result2, part2) = @base.DoPart2(input, microSeconds, benchmark);
+            HandleResult(result2, year, dayClass.Name, "Part 2", assetsPath, validationErrors);
         }
         return (part1, part2);
     }

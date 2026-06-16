@@ -22,7 +22,7 @@ public class Day19 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var (section1, section2) = input.AsSections();
-        var towels = section1.AsSpan().SplitSpan(", ").ToArray();
+        var towels = section1.AsStringRange().Split(", ").Select(l => l.ToString()).ToArray();
 
         var cache = new Dictionary<string, bool>();
         var valid = 0;
@@ -54,7 +54,7 @@ public class Day19 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var (section1, section2) = input.AsSections();
-        var towels = section1.AsSpan().SplitSpan(", ").ToArray();
+        var towels = section1.AsStringRange().Split(", ").Select(l => l.ToString()).ToArray();
 
         var cache = new Dictionary<string, long>();
         var combinations = 0L;

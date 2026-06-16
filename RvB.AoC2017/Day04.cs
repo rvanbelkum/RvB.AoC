@@ -5,7 +5,7 @@ public class Day04 : AoCDay {
         var total = 0;
         var invalid = 0;
         foreach (var passphrase in input.GetLines()) {
-            var parts = passphrase.SplitSpan(' ').ToArray();
+            var parts = passphrase.Split(' ').ToArray();
             Array.Sort(parts);
             for (int i = 0; i < parts.Length - 1; i++) {
                 if (parts[i] == parts[i + 1]) {
@@ -22,7 +22,7 @@ public class Day04 : AoCDay {
         var total = 0;
         var invalid = 0;
         foreach (var passphrase in input.GetLines()) {
-            var parts = passphrase.SplitSpan(' ').ToArray();
+            var parts = passphrase.Split(' ').ToArray();
             List<string> sortedParts2 = [];
             foreach (var part in parts) {
                 var x = string.Join("", part.Order());

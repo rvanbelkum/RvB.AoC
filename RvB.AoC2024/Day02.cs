@@ -30,7 +30,7 @@ public class Day02 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var safeCount = 0;
         foreach (var line in input.GetLines()) {
-            var levels = line.SplitSpan(' ').ToNumberArray<int>();
+            var levels = line.Split(' ').ToNumberArray<int>();
             if (IsSafe(levels)) {
                 safeCount += 1;
             }
@@ -41,7 +41,7 @@ public class Day02 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var safeCount = 0;
         foreach (var line in input.GetLines()) {
-            var levels = line.SplitSpan(' ').ToNumberArray<int>();
+            var levels = line.Split(' ').ToNumberArray<int>();
             for (var skipLevel = -1; skipLevel < levels.Length; skipLevel++) {
                 if (IsSafe(levels, skipLevel)) {
                     safeCount += 1;

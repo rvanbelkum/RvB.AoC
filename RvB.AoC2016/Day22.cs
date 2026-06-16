@@ -6,7 +6,7 @@ public class Day22 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var nodes = new List<Node>(); //new Grid<Node>(31, 31);
         foreach (var node in input.GetLines().Skip(2)) {
-            var enumerator = node.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries);
+            var enumerator = node.Split(' ', SpanSplitOptions.RemoveEmptyEntries);
             enumerator.TryTake(out var name);
             var (sizeRaw, usedRaw, availRaw) = enumerator;
             var size = int.Parse(sizeRaw[..^1]);
@@ -32,9 +32,9 @@ public class Day22 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var grid = new Grid<Node>(31, 31);
         foreach (var node in input.GetLines().Skip(2)) {
-            var enumerator = node.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries);
+            var enumerator = node.Split(' ', SpanSplitOptions.RemoveEmptyEntries);
             enumerator.TryTake(out var name);
-            var (_, x, y) = name.SplitSpan('-');
+            var (_, x, y) = name.Split('-');
             var (sizeRaw, usedRaw, availRaw) = enumerator;
             var size = int.Parse(sizeRaw[..^1]);
             var used = int.Parse(usedRaw[..^1]);

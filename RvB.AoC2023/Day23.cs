@@ -66,7 +66,7 @@ public class Day23 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateEnumGrid(input, s_mapping);
+        var grid = GridFactory.CreateEnumGrid(input.AsStringRange(), s_mapping);
         var start = grid.GetRow(0).Where(c => c.Value == CellTypeDay23.Path).Select(c => (c.Col, 0)).First();
         var end = grid.GetRow(grid.Height - 1).Where(c => c.Value == CellTypeDay23.Path).Select(c => (c.Col, grid.Height - 1)).First();
 
@@ -76,7 +76,7 @@ public class Day23 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var startPos = grid.GetRow(0).Where(c => c.Value == '.').Select(c => (c.Col, 0)).First();
         var endPos = grid.GetRow(grid.Height - 1).Where(c => c.Value == '.').Select(c => (c.Col, grid.Height - 1)).First();
 

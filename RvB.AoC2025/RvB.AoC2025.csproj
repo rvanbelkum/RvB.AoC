@@ -8,14 +8,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Compile Include="..\RvB.AoC\GlobalsNew.cs" Link="Globals.cs" />
-		<Compile Include="..\RvB.AoC\GlobalsShared.cs" Link="GlobalsShared.cs" />
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
 		<None Include="..\RvB.AoC\BrandNewDay.ps1" Link="BrandNewDay.ps1" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="Assets\*.txt">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		<None Include="..\..\RvB.AoC.Assets\AoC2025\*.*">
+			<Link>Assets\%(FileName)%(Extension)</Link>
 		</None>
 	</ItemGroup>
 

@@ -59,7 +59,7 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var packages = input.GetLines().Reverse().ToNumberArray<int>();
+        var packages = input.GetLines().Reverse().Select(l => int.Parse(l)).ToArray();
         var groupSize = packages.Sum() / 3;
 
         var minSize = int.MaxValue;
@@ -78,7 +78,7 @@ public class Day24 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var packages = input.GetLines().Reverse().ToNumberArray<int>();
+        var packages = input.GetLines().Reverse().Select(l => int.Parse(l)).ToArray();
         var groupSize = packages.Sum() / 4;
 
         var minSize = int.MaxValue;

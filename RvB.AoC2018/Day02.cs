@@ -30,7 +30,7 @@ class Day02 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        string[] ids = input.GetLines().ToArray();
+        StringRange[] ids = input.GetLines().ToArray();
         int minDist = int.MaxValue;
         string minRemainder = "";
         for (int i = 0; i < ids.Length; ++i) {

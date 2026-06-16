@@ -5,7 +5,7 @@ public class Day01 : AoCDay {
         List<int> list1 = [];
         List<int> list2 = [];
         foreach (var line in input.GetLines()) {
-            _ = line.SplitSpan("   ").TryTake(out int n, out int m);
+            _ = line.Split("   ").TryTake(out int n, out int m);
             list1.Add(n);
             list2.Add(m);
         }
@@ -22,7 +22,7 @@ public class Day01 : AoCDay {
         List<int> list1 = [];
         Dictionary<int, int> dict2 = [];
         foreach (var line in input.GetLines()) {
-            _ = line.SplitSpan("   ").TryTake(out int n, out int m);
+            _ = line.Split("   ").TryTake(out int n, out int m);
             list1.Add(n);
             dict2.AddOrUpdate(m, 1);
         }

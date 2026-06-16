@@ -5,7 +5,7 @@ class Day15 : AoCDay {
         var indices = new int[rounds];
         int index = 1;
 
-        var numbers = input.AsSpan().SplitSpan(",").ToNumberArray<int>();
+        var numbers = input.AsStringRange().Split(",").ToNumberArray<int>();
         foreach (var number in numbers.SkipLast(1)) {
             indices[number] = index++;
         }

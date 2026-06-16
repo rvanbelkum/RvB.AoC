@@ -59,7 +59,7 @@ public class Day21 : AoCDay {
         var password = "abcdefgh".ToCharArray().AsSpan();
 
         foreach (var instruction in input.GetLines()) {
-            var enumerable = instruction.SplitSpan(' ');
+            var enumerable = instruction.Split(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {
                 enumerable.TryTake(out var which);
@@ -92,14 +92,14 @@ public class Day21 : AoCDay {
                 }
                 Rotate(password, r);
             } else if (operation.SequenceEqual("reverse")) {
-                enumerable = enumerable.Skip(1);
-                enumerable.TryTake(out int i1);
-                enumerable.Skip(1).TryTake(out int i2);
+                var enumerable1 = enumerable.Skip(1);
+                enumerable1.TryTake(out int i1);
+                enumerable1.Skip(1).TryTake(out int i2);
                 Reverse(password, i1, i2);
             } else { //move
-                enumerable = enumerable.Skip(1);
-                enumerable.TryTake(out int x);
-                enumerable.Skip(2).TryTake(out int y);
+                var enumerable1 = enumerable.Skip(1);
+                enumerable1.TryTake(out int x);
+                enumerable1.Skip(2).TryTake(out int y);
                 Move(password, x, y);
             }
         }
@@ -111,7 +111,7 @@ public class Day21 : AoCDay {
         int[] basedRotations = [-1, -1, -6, -2, -7, -3, 0, -4];
 
         foreach (var instruction in input.GetLines().Reverse()) {
-            var enumerable = instruction.SplitSpan(' ');
+            var enumerable = instruction.Split(' ');
             enumerable.TryTake(out var operation);
             if (operation.SequenceEqual("swap")) {
                 enumerable.TryTake(out var which);
@@ -141,14 +141,14 @@ public class Day21 : AoCDay {
                 }
                 Rotate(scrambledPassword, r);
             } else if (operation.SequenceEqual("reverse")) {
-                enumerable = enumerable.Skip(1);
-                enumerable.TryTake(out int i1);
-                enumerable.Skip(1).TryTake(out int i2);
+                var enumerable1 = enumerable.Skip(1);
+                enumerable1.TryTake(out int i1);
+                enumerable1.Skip(1).TryTake(out int i2);
                 Reverse(scrambledPassword, i1, i2);
             } else { //move
-                enumerable = enumerable.Skip(1);
-                enumerable.TryTake(out int x);
-                enumerable.Skip(2).TryTake(out int y);
+                var enumerable1 = enumerable.Skip(1);
+                enumerable1.TryTake(out int x);
+                enumerable1.Skip(2).TryTake(out int y);
                 Move(scrambledPassword, y, x);
             }
         }

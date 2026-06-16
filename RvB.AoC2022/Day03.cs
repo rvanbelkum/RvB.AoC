@@ -20,7 +20,7 @@ public class Day03 : AoCDay {
 
         var lines = input.GetLines();
         while (lines.TryTake(out var item1, out var item2, out var item3)) {
-            var badges = item1.Intersect(item2).Intersect(item3);
+            var badges = item1.Intersect(item2).Intersect(item3).ToArray();
             Debug.Assert(badges.Length == 1);
             result += (badges[0] <= 'Z') ? badges[0] - 'A' + 27 : badges[0] - 'a' + 1;
         }

@@ -14,13 +14,13 @@ public class Day13 : AoCDay {
         var tokens = 0L;
         foreach (var section in input.AsSections()) {
             var (buttonA, buttonB, prize) = section.GetLines();
-            var (dx, dy) = buttonA.SplitSpan(' ').Skip(2);
+            var (dx, dy) = buttonA.Split(' ').Skip(2);
             var dxA = int.Parse(dx[1..^1]);
             var dyA = int.Parse(dy[1..]);
-            (dx, dy) = buttonB.SplitSpan(' ').Skip(2);
+            (dx, dy) = buttonB.Split(' ').Skip(2);
             var dxB = int.Parse(dx[1..^1]);
             var dyB = int.Parse(dy[1..]);
-            (dx, dy) = prize.SplitSpan(' ').Skip(1);
+            (dx, dy) = prize.Split(' ').Skip(1);
             var xTarget = int.Parse(dx[2..^1]);
             var yTarget = int.Parse(dy[2..]);
 
@@ -37,13 +37,13 @@ public class Day13 : AoCDay {
         var tokens = 0L;
         foreach (var section in input.AsSections()) {
             var (buttonA, buttonB, prize) = section.GetLines();
-            var (dx, dy) = buttonA.SplitSpan(' ').Skip(2);
+            var (dx, dy) = buttonA.Split(' ').Skip(2);
             var dxA = int.Parse(dx[1..^1]);
             var dyA = int.Parse(dy[1..]);
-            (dx, dy) = buttonB.SplitSpan(' ').Skip(2);
+            (dx, dy) = buttonB.Split(' ').Skip(2);
             var dxB = int.Parse(dx[1..^1]);
             var dyB = int.Parse(dy[1..]);
-            (dx, dy) = prize.SplitSpan(' ').Skip(1);
+            (dx, dy) = prize.Split(' ').Skip(1);
             var xTarget = int.Parse(dx[2..^1]) + offset;
             var yTarget = int.Parse(dy[2..]) + offset;
 

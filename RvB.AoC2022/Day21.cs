@@ -34,7 +34,7 @@ public class Day21 : AoCDay {
         public Monkey? op2 = null;
         public IOperation? Op = null;
 
-        public Monkey(string name) => Name = name;
+        public Monkey(StringRange name) => Name = name.ToString();
 
         public long Value {
             get {
@@ -74,25 +74,26 @@ public class Day21 : AoCDay {
     public override object Part1(PuzzleInput input) {
         Dictionary<string, Monkey> monkeys = [];
         foreach (var monkeyLine in input.GetLines()) {
-            var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
+            var (nameSpan, expr) = monkeyLine.Split(": ");
             var name = nameSpan.ToString();
             var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));
-            var instruction = expr.SplitSpan(' ');
+            var instruction = expr.Split(' ');
 
-            if (instruction.TryTakeStrings(out string? part1, out string? part2, out string? part3)) {
-                monkey.op1 = monkeys.GetOrAdd(part1, () => new Monkey(part1));
-                monkey.op2 = monkeys.GetOrAdd(part3, () => new Monkey(part3));
-                switch (part2) {
-                    case "+":
+            if (instruction.Count() == 3) {
+                var (part1, part2, part3) = instruction;
+                monkey.op1 = monkeys.GetOrAdd(part1.ToString(), () => new Monkey(part1));
+                monkey.op2 = monkeys.GetOrAdd(part3.ToString(), () => new Monkey(part3));
+                switch (part2[0]) {
+                    case '+':
                         monkeys[name].Op = new Add();
                         break;
-                    case "-":
+                    case '-':
                         monkeys[name].Op = new Substract();
                         break;
-                    case "*":
+                    case '*':
                         monkeys[name].Op = new Multiply();
                         break;
-                    case "/":
+                    case '/':
                         monkeys[name].Op = new Divide();
                         break;
                 }
@@ -107,29 +108,30 @@ public class Day21 : AoCDay {
         Dictionary<string, Monkey> monkeys = [];
         var compares = new Monkey[2];
         foreach (var monkeyLine in input.GetLines()) {
-            var (nameSpan, expr) = monkeyLine.SplitSpan(": ");
+            var (nameSpan, expr) = monkeyLine.Split(": ");
             var name = nameSpan.ToString();
             var monkey = monkeys.GetOrAdd(name, () => new Monkey(name));
-            var instruction = expr.SplitSpan(' ');
+            var instruction = expr.Split(' ');
 
-            if (instruction.TryTakeStrings(out string? part1, out string? part2, out string? part3)) {
+            if (instruction.Count() == 3) {
+                var (part1, part2, part3) = instruction;
                 if (name.SequenceEqual("root")) {
-                    compares[0] = monkeys.GetOrAdd(part1, () => new Monkey(part1));
-                    compares[1] = monkeys.GetOrAdd(part3, () => new Monkey(part3));
+                    compares[0] = monkeys.GetOrAdd(part1.ToString(), () => new Monkey(part1));
+                    compares[1] = monkeys.GetOrAdd(part3.ToString(), () => new Monkey(part3));
                 } else {
-                    monkey.op1 = monkeys.GetOrAdd(part1, () => new Monkey(part1));
-                    monkey.op2 = monkeys.GetOrAdd(part3, () => new Monkey(part3));
-                    switch (part2) {
-                        case "+":
+                    monkey.op1 = monkeys.GetOrAdd(part1.ToString(), () => new Monkey(part1));
+                    monkey.op2 = monkeys.GetOrAdd(part3.ToString(), () => new Monkey(part3));
+                    switch (part2[0]) {
+                        case '+':
                             monkeys[name].Op = new Add();
                             break;
-                        case "-":
+                        case '-':
                             monkeys[name].Op = new Substract();
                             break;
-                        case "*":
+                        case '*':
                             monkeys[name].Op = new Multiply();
                             break;
-                        case "/":
+                        case '/':
                             monkeys[name].Op = new Divide();
                             break;
                     }

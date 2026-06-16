@@ -13,13 +13,13 @@ public class Day02 : AoCDay {
 
         foreach (var line in input.GetLines()) {
             var valid = true;
-            var (gameIdStr, turns) = line.SplitSpan(": ");
-            var gameId = int.Parse(gameIdStr.SplitSpan(" ").Last());
-            foreach (var turn in turns.SplitSpan("; ")) {
+            var (gameIdStr, turns) = line.Split(": ");
+            var gameId = int.Parse(gameIdStr.Split(" ").Last());
+            foreach (var turn in turns.Split("; ")) {
                 int[] colors = [0, 0, 0];
-                var cubes = turn.SplitSpan(", ");
+                var cubes = turn.Split(", ");
                 foreach (var cube in cubes) {
-                    var (part0, part1) = cube.SplitSpan(" ");
+                    var (part0, part1) = cube.Split(" ");
                     var count = int.Parse(part0);
                     var color = (int)Enum.Parse<CubeColors>(part1, true);
                     colors[color] += count;
@@ -40,14 +40,14 @@ public class Day02 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLines()) {
-            var (gamePart0, gamePart1) = line.SplitSpan(": ");
-            var gameId = int.Parse(gamePart0.SplitSpan(" ").Last());
-            var turns = gamePart1.SplitSpan("; ");
+            var (gamePart0, gamePart1) = line.Split(": ");
+            var gameId = int.Parse(gamePart0.Split(" ").Last());
+            var turns = gamePart1.Split("; ");
             int[] minColors = [0, 0, 0];
             foreach (var turn in turns) {
-                var cubes = turn.SplitSpan(", ");
+                var cubes = turn.Split(", ");
                 foreach (var cube in cubes) {
-                    var (part0, part1) = cube.SplitSpan(" ");
+                    var (part0, part1) = cube.Split(" ");
                     var count = int.Parse(part0);
                     var color = (int)Enum.Parse<CubeColors>(part1, true);
                     minColors[color] = Math.Max(minColors[color], count);

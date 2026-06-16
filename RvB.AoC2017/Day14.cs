@@ -8,7 +8,7 @@ public class Day14 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var bits = 0;
         foreach (var n in Enumerable.Range(0, 128)) {
-            var hash = Day10.CreateHashWithSuffix(Rounds, $"{input.AsSpan()}-{n}").AsSpan();
+            var hash = Day10.CreateHashWithSuffix(Rounds, $"{input.AsStringRange()}-{n}").AsSpan();
             for (var k = 0; k < hash.Length; k += 2) {
                 var bin = int.Parse(hash.Slice(k, 2), NumberStyles.HexNumber);
                 while (bin > 0) {
@@ -23,7 +23,7 @@ public class Day14 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         var grid = new Grid<bool>(128, 128);
         foreach (var row in Enumerable.Range(0, 128)) {
-            var hash = Day10.CreateHashWithSuffix(Rounds, $"{input.AsSpan()}-{row}").AsSpan();
+            var hash = Day10.CreateHashWithSuffix(Rounds, $"{input.AsStringRange()}-{row}").AsSpan();
             var col = 0;
             for (var k = 0; k < hash.Length; k += 2) {
                 var bin = int.Parse(hash.Slice(k, 2), NumberStyles.HexNumber);

@@ -4,7 +4,7 @@ public class Day25 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
 
         bool moved = true;
         int steps = 0;

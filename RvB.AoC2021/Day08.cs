@@ -6,8 +6,8 @@ public class Day08 : AoCDay {
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
         foreach (var line in input.GetLines()) {
-            _ = line.SplitSpan(" | ").TryTake(out var _, out var linePart);
-            result += linePart.SplitSpan(' ').Count(p => uniqueLengths.Contains(p.Length));
+            _ = line.Split(" | ").TryTake(out var _, out var linePart);
+            result += linePart.Split(' ').Count(p => uniqueLengths.Contains(p.Length));
         }
         return result;
     }
@@ -26,13 +26,13 @@ public class Day08 : AoCDay {
         var uniqueLengths = new int[] { 2, 3, 4, 7 };
 
         foreach (var line in input.GetLines()) {
-            var (signalsPart, numbersPart) = line.SplitSpan(" | ");
+            var (signalsPart, numbersPart) = line.Split(" | ");
 
             var segmentCandidates = new List<char>[7];
             for (int i = 0; i < segmentCandidates.Length; i++) {
                 segmentCandidates[i] = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
             }
-            var signals = signalsPart.SplitSpan(' ').Select(s => s.ToString());
+            var signals = signalsPart.Split(' ').Select(s => s.ToString());
             foreach (var s in signals) {
                 switch (s.Length) {
                     case 2:
@@ -128,7 +128,7 @@ public class Day08 : AoCDay {
             };
 
             var sum = 0;
-            foreach (var n in numbersPart.SplitSpan(' ')) {
+            foreach (var n in numbersPart.Split(' ')) {
                 var ns = string.Concat(n.ToString().OrderBy(c => c));
                 int i = digits.IndexOf(ns);
                 sum = 10 * sum + i;

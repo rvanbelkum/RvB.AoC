@@ -4,7 +4,7 @@ class Day13 : AoCDay {
     public override object Part1(PuzzleInput input) {
         var (time, bussesline) = input.GetLines();
         var targetTime = int.Parse(time);
-        var busses = bussesline.SplitAnySpan([",", "x"], SpanSplitOptions.RemoveEmptyEntries).ToNumberList<int>();
+        var busses = bussesline.SplitAny([",", "x"], SpanSplitOptions.RemoveEmptyEntries).ToNumberList<int>();
 
         int minBus = 0;
         int minTime = int.MaxValue;
@@ -51,7 +51,7 @@ class Day13 : AoCDay {
         var (_, bussesline) = input.GetLines();
         List<(long, long)> busRem = [];
         int i = 0;
-        foreach (var busItem in bussesline.SplitSpan(',')) {
+        foreach (var busItem in bussesline.Split(',')) {
             if (long.TryParse(busItem, out long bus)) {
                 long rem = bus - i;
                 busRem.Add((bus, rem));

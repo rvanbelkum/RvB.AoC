@@ -57,8 +57,8 @@ public class Day12 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLines()) {
-            var (pattern, arr) = line.SplitSpan(" ");
-            var arrangement = arr.SplitSpan(",").ToNumberArray<int>();
+            var (pattern, arr) = line.Split(" ");
+            var arrangement = arr.Split(",").ToNumberArray<int>();
 
             var n = GetOptionCount(pattern, arrangement);
             result += n;
@@ -71,8 +71,8 @@ public class Day12 : AoCDay {
         long result = 0;
 
         foreach (var line in input.GetLines()) {
-            var (pattern1, arr) = line.SplitSpan(" ");
-            var arrangement1 = arr.SplitSpan(",").ToNumberArray<int>();
+            var (pattern1, arr) = line.Split(" ");
+            var arrangement1 = arr.Split(",").ToNumberArray<int>();
 
             var pattern = string.Join('?', Enumerable.Repeat(pattern1.ToString(), 5));
             var arrangement = Enumerable.Repeat(arrangement1, 5).SelectMany(i => i);

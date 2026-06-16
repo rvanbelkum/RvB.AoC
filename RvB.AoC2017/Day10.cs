@@ -35,7 +35,7 @@ public class Day10 : AoCDay {
         return denseHash;
     }
 
-    public static string CreateHashWithSuffix(int rounds, ReadOnlySpan<char> numbers) {
+    public static string CreateHashWithSuffix(int rounds, StringRange numbers) {
         var lengths = numbers.Select(c => (int)c).ToList();
         lengths.AddRange([17, 31, 73, 47, 23]);
         var marks = Enumerable.Range(0, MaxSize).Select(n => (byte)n);
@@ -43,7 +43,7 @@ public class Day10 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var lengths = input.AsSpan().SplitSpan(",").ToNumberList<int>();
+        var lengths = input.AsStringRange().Split(",").ToNumberList<int>();
         var marks = Enumerable.Range(0, MaxSize).Select(n => (byte)n);
 
         var hash = CreateHash(1, lengths, marks);

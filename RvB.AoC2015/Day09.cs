@@ -7,7 +7,7 @@ public class Day09 : AoCDay {
         Dictionary<string, int> cityId = [];
         var distances = new int[CityCount, CityCount];
         foreach (var line in input.GetLines()) {
-            var e = line.SplitSpan(' ');
+            var e = line.Split(' ');
             var (c1, _, c2) = e;
             var d = int.Parse(e.Last());
             var id1 = GetCityId(c1.ToString());
@@ -40,7 +40,7 @@ public class Day09 : AoCDay {
         Dictionary<string, int> cityId = [];
         var distances = new int[CityCount, CityCount];
         foreach (var line in input.GetLines()) {
-            var e = line.SplitSpan(' ');
+            var e = line.Split(' ');
             var (c1, _, c2) = e;
             var d = int.Parse(e.Last());
             var id1 = GetCityId(c1.ToString());

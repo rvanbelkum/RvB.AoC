@@ -5,7 +5,7 @@ public class Day13 : AoCDay {
         Dictionary<string, int> personId = [];
         var happinessMap = new int[personCount, personCount];
         foreach (var item in input.GetLines()) {
-            var split = item.SplitSpan(' ');
+            var split = item.Split(' ');
             var (p1, _, lossGain, amount) = split;
             var p2 = split.Last()[..^1];
             var p1id = GetPersonId(p1.ToString());

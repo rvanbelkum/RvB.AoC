@@ -16,7 +16,7 @@ public class Day14 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateEnumGrid(input, s_mapping);
+        var grid = GridFactory.CreateEnumGrid(input.AsStringRange(), s_mapping);
         for (var col = 0; col < grid.Width; ++col) {
             int size = 0;
             var cellType = grid[col, 0];
@@ -108,7 +108,7 @@ public class Day14 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateEnumGrid(input, s_mapping);
+        var grid = GridFactory.CreateEnumGrid(input.AsStringRange(), s_mapping);
 
         var cubes = grid.Where(c => c.Value == CellTypeDay14.SquareRock).Select(c => c.Pos).ToArray();
         var rocks = grid.Where(c => c.Value == CellTypeDay14.RoundRock).Select(c => c.Pos).ToArray();

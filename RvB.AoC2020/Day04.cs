@@ -17,8 +17,8 @@ class Day04 : AoCDay {
         foreach (var section in input.AsSections()) {
             int fieldBits = 0;
             foreach (var part in section.GetLines()) {
-                foreach (var fieldValue in part.SplitSpan(' ')) {
-                    var (field, value) = fieldValue.SplitSpan(':');
+                foreach (var fieldValue in part.Split(' ')) {
+                    var (field, value) = fieldValue.Split(':');
                     var bit = Enum.Parse<Fields>(field, true);
                     switch (bit) {
                         case Fields.byr:
@@ -60,8 +60,8 @@ class Day04 : AoCDay {
         foreach (var section in input.AsSections()) {
             int fieldBits = 0;
             foreach (var part in section.GetLines()) {
-                foreach (var fieldValue in part.SplitSpan(' ')) {
-                    var (field, value) = fieldValue.SplitSpan(':');
+                foreach (var fieldValue in part.Split(' ')) {
+                    var (field, value) = fieldValue.Split(':');
                     var bit = Enum.Parse<Fields>(field);
                     switch (bit) {
                         case Fields.byr: {
@@ -89,10 +89,10 @@ class Day04 : AoCDay {
                         }
                         break;
                         case Fields.hgt: {
-                            if (value[^2..].Equals("in".AsSpan(), StringComparison.Ordinal) && int.TryParse(value[..^2], out var h) && h >= 59 && h <= 76) {
+                            if (value[^2..].AsSpan().Equals("in".AsSpan(), StringComparison.Ordinal) && int.TryParse(value[..^2], out var h) && h >= 59 && h <= 76) {
                                 fieldBits |= (int)bit;
                             }
-                            if (value[^2..].Equals("cm".AsSpan(), StringComparison.Ordinal) && int.TryParse(value[..^2], out h) && h >= 150 && h <= 193) {
+                            if (value[^2..].AsSpan().Equals("cm".AsSpan(), StringComparison.Ordinal) && int.TryParse(value[..^2], out h) && h >= 150 && h <= 193) {
                                 fieldBits |= (int)bit;
                             }
                         }

@@ -4,7 +4,7 @@ public class Day11 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateNumericGrid<int>(input);
+        var grid = GridFactory.CreateNumericGrid<int>(input.AsStringRange());
         for (var step = 0; step < 100; ++step) {
             var toFlash = new Queue<GridPos>();
 
@@ -36,7 +36,7 @@ public class Day11 : AoCDay {
     public override object Part2(PuzzleInput input) {
         long result = 0;
 
-        var grid = GridFactory.CreateNumericGrid<int>(input);
+        var grid = GridFactory.CreateNumericGrid<int>(input.AsStringRange());
         for (var step = 0; ; ++step) {
             var toFlash = new Queue<GridPos>();
 

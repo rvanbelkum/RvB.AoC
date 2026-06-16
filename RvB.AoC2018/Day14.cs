@@ -2,7 +2,7 @@
 
 class Day14 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        int warmup = int.Parse(input);
+        int warmup = int.Parse(input.AsStringRange());
 
         var recipes = new byte[warmup + 11];
         var recipeCount = 0;
@@ -22,10 +22,10 @@ class Day14 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var endSequence = input.AsSpan().Select(c => c - '0').ToArray();
+        var endSequence = input.AsStringRange().Select(c => c - '0').ToArray();
         int sequenceNr = 0;
 
-        var recipes = new int[int.Parse(input)];
+        var recipes = new int[int.Parse(input.AsStringRange())];
         var recipeCount = 0;
 
         bool AddRecipe(int recipe) {

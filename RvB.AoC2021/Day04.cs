@@ -15,7 +15,7 @@ public class Day04 : AoCDay {
             foreach (var row in p) {
                 _board[i] = new int[(1 + row.Length) / 3];
                 for (int j = 0; 3 * j < row.Length; j += 1)
-                    _board[i][j] = int.Parse(row.Substring(3 * j, 2));
+                    _board[i][j] = int.Parse(row.Slice(3 * j, 2));
                 ++i;
             }
         }
@@ -51,7 +51,7 @@ public class Day04 : AoCDay {
 
         var sections = input.AsSections();
         sections.TryTake(out var section1);
-        var draw = section1.AsSpan().SplitSpan(",").Select(n => int.Parse(n));
+        var draw = section1.AsStringRange().Split(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
         while (sections.TryTake(out var section)) {
             boards.Add(new Board(section));
@@ -70,7 +70,7 @@ public class Day04 : AoCDay {
 
         var sections = input.AsSections();
         sections.TryTake(out var section1);
-        var draw = section1.AsSpan().SplitSpan(",").Select(n => int.Parse(n));
+        var draw = section1.AsStringRange().Split(",").Select(n => int.Parse(n));
         var boards = new List<Board>();
         while (sections.TryTake(out var section)) {
             boards.Add(new Board(section));

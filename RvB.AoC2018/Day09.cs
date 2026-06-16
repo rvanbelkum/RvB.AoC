@@ -4,7 +4,7 @@ namespace RvB.AoC2018;
 
 class Day09 : AoCDay {
     public override object Part1(PuzzleInput input) {
-        var e = input.AsSpan().SplitSpan(' ');
+        var e = input.AsStringRange().Split(' ');
         _ = e.TryTake(out int nrOfPlayers);
         _ = e.Reverse().Skip(1).TryTake(out int lastMarble);
 
@@ -73,7 +73,7 @@ class Day09 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        var e = input.AsSpan().SplitSpan(' ');
+        var e = input.AsStringRange().Split(' ');
         _ = e.TryTake(out int nrOfPlayers);
         _ = e.Reverse().Skip(1).TryTake(out int lastMarble);
         lastMarble *= 100;

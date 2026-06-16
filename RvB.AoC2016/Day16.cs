@@ -13,7 +13,7 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var state1 = input.AsSpan().Select(c => c == '1').ToArray();
+        var state1 = input.AsStringRange().Select(c => c == '1').ToArray();
         var state2 = state1.Reverse().Select(c => !c).ToArray();
 
         int n = 272; // => 17 * 2^4 => 4 rounds for checksum
@@ -67,7 +67,7 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var state1 = input.AsSpan().Select(c => c == '1').ToArray();
+        var state1 = input.AsStringRange().Select(c => c == '1').ToArray();
         var state2 = state1.Reverse().Select(c => !c).ToArray();
 
         int n = 35_651_584; // => 17 * 2^21 (2_097_152) => 21 rounds for checksum

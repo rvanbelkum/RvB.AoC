@@ -43,7 +43,7 @@ public class Day07 : AoCDay {
                     folders.Add(newFolder);
                     currentFolder!.Children.Add(name, newFolder); ;
                 } else {
-                    currentFolder!.LocalSize += long.Parse(line.SplitSpan(' ').First());
+                    currentFolder!.LocalSize += long.Parse(line.Split(' ').First());
                 }
             }
         }
@@ -73,7 +73,7 @@ public class Day07 : AoCDay {
                     folders.Add(newFolder);
                     currentFolder!.Children.Add(name, newFolder); ;
                 } else {
-                    currentFolder!.LocalSize += long.Parse(line.SplitSpan(' ').First());
+                    currentFolder!.LocalSize += long.Parse(line.Split(' ').First());
                 }
             }
         }

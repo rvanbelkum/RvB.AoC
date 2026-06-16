@@ -2,7 +2,7 @@
 using RvB.Span;
 using RvBSplitEnumeratorNew = RvB.Span.Iterable<RvB.Span.Split, RvB.Span.StringRange>;
 
-namespace RvB.AoC.Shared.New;
+namespace RvB.AoC.Shared;
 
 public class PuzzleInput : IEnumerable<char> {
     private static readonly string[] s_newlineSeparators = ["\r\n", "\n"];
@@ -18,14 +18,14 @@ public class PuzzleInput : IEnumerable<char> {
         _text = new(text);
     }
 
-    public PuzzleSection AsSection(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
+    public PuzzleSection AsSection(SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
         => new(_text, splitOptions);
 
-    public PuzzleSections AsSections(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
+    public PuzzleSections AsSections(SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
         return new(_text, s_doubleNewlineSeparators, splitOptions);
     }
 
-    public RvBSplitEnumeratorNew GetLines(RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
+    public RvBSplitEnumeratorNew GetLines(SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None)
         => _text.SplitAny(s_newlineSeparators, splitOptions);
 
     public IEnumerator<char> GetEnumerator() => ((IEnumerable<char>)_text).GetEnumerator();
@@ -39,10 +39,10 @@ public class PuzzleInput : IEnumerable<char> {
 
 public ref struct PuzzleSection {
     private readonly StringRange _text;
-    private readonly RvB.Span.SpanSplitOptions _splitOptions;
+    private readonly SpanSplitOptions _splitOptions;
     private int? _length;
 
-    public PuzzleSection(StringRange text, RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
+    public PuzzleSection(StringRange text, SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
         _text = text;
         _splitOptions = splitOptions;
     }
@@ -78,10 +78,10 @@ public ref struct PuzzleSections {
     private int? _length;
     private StringRange _text;
     private readonly string[] _separators;
-    private readonly RvB.Span.SpanSplitOptions _splitOptions;
+    private readonly SpanSplitOptions _splitOptions;
     private SectionEnumerator _enumerator;
 
-    internal PuzzleSections(StringRange text, string[] separators, RvB.Span.SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
+    internal PuzzleSections(StringRange text, string[] separators, SpanSplitOptions splitOptions = RvB.Span.SpanSplitOptions.None) {
         _text = text;
         _separators = separators;
         _splitOptions = splitOptions;
@@ -188,7 +188,7 @@ public ref struct PuzzleSections {
     public ref struct SectionEnumerator {
         private RvBSplitEnumeratorNew _enumerator;
 
-        internal SectionEnumerator(StringRange text, string[] separators, RvB.Span.SpanSplitOptions splitOptions) : this() {
+        internal SectionEnumerator(StringRange text, string[] separators, SpanSplitOptions splitOptions) : this() {
             _enumerator = text.SplitAny(separators, splitOptions).GetEnumerator();
         }
 

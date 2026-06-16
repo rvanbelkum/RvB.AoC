@@ -14,13 +14,13 @@ public class Day22 : AoCDay {
     private static List<Cube> ReadCubes(PuzzleInput input) {
         List<Cube> cubes = [];
         foreach (var line in input.GetLines()) {
-            var (onOff, rest) = line.SplitSpan(" ");
-            var (xPart, yPart, zPart) = rest.SplitSpan(",");
-            var (x1, x2) = xPart.Slice(2).SplitSpan("..");
-            var (y1, y2) = yPart.Slice(2).SplitSpan("..");
-            var (z1, z2) = zPart.Slice(2).SplitSpan("..");
+            var (onOff, rest) = line.Split(" ");
+            var (xPart, yPart, zPart) = rest.Split(",");
+            var (x1, x2) = xPart.Slice(2).Split("..");
+            var (y1, y2) = yPart.Slice(2).Split("..");
+            var (z1, z2) = zPart.Slice(2).Split("..");
             cubes.Add(new() {
-                On = onOff.Equals("on".AsSpan(), StringComparison.Ordinal),
+                On = onOff.AsSpan().Equals("on", StringComparison.Ordinal),
                 x1 = int.Parse(x1), x2 = int.Parse(x2),
                 y1 = int.Parse(y1), y2 = int.Parse(y2),
                 z1 = int.Parse(z1), z2 = int.Parse(z2)

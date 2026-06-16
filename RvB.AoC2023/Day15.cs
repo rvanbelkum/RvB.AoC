@@ -14,8 +14,8 @@ public class Day15 : AoCDay {
     public override object Part1(PuzzleInput input) {
         long result = 0;
 
-        var instructions = input.AsSpan();
-        foreach (var instruction in instructions.SplitSpan(",")) {
+        var instructions = input.AsStringRange();
+        foreach (var instruction in instructions.Split(",")) {
             result += Hash(instruction);
         }
         return result;
@@ -35,9 +35,9 @@ public class Day15 : AoCDay {
             boxes[i] = new();
         }
 
-        var instructions = input.AsSpan();
-        foreach (var instruction in instructions.SplitSpan(",")) {
-            var (lbl, value) = instruction.SplitAnySpan(["=", "-"]);
+        var instructions = input.AsStringRange();
+        foreach (var instruction in instructions.Split(",")) {
+            var (lbl, value) = instruction.SplitAny(["=", "-"]);
             var label = lbl.ToString();
             var box = Hash(label);
             if (value.Length == 0) {

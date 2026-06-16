@@ -5,7 +5,7 @@ public class Day06 : AoCDay {
         long result = 0;
 
         Queue<char> queue = new();
-        var text = input.AsSpan();
+        var text = input.AsStringRange();
         for (int i = 0; i < text.Length; i++) {
             char c = text[i];
             if (queue.Count == 4) {
@@ -25,7 +25,7 @@ public class Day06 : AoCDay {
         long result = 0;
 
         Queue<char> queue = new();
-        var text = input.AsSpan();
+        var text = input.AsStringRange();
         for (int i = 0; i < text.Length; i++) {
             char c = text[i];
             if (queue.Count == 14) {

@@ -2,7 +2,7 @@ namespace RvB.AoC2017;
 
 public class Day17 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var stepCount = int.Parse(input);
+        var stepCount = int.Parse(input.AsStringRange());
         var list = new LinkedList<int>();
         var node = list.AddFirst(0);
         var n = 1;
@@ -21,7 +21,7 @@ public class Day17 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         const int Rounds = 50_000_000;
 
-        var stepCount = int.Parse(input);
+        var stepCount = int.Parse(input.AsStringRange());
         var n = 1;
         var index = 0;
         var result = 0;

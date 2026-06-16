@@ -21,19 +21,19 @@ class Day16 : AoCDay {
         List<FieldType> fieldTypes = [];
 
         foreach (var line in section1) {
-            var (name, rest) = line.SplitSpan(": ");
+            var (name, rest) = line.Split(": ");
             FieldType type = new FieldType(name.ToString());
-            var (range1, range2) = rest.SplitSpan(" or ");
-            _ = range1.SplitSpan('-').TryTake(out int start, out int end);
+            var (range1, range2) = rest.Split(" or ");
+            _ = range1.Split('-').TryTake(out int start, out int end);
             type.ranges.Add(new Range(start, end));
-            _ = range2.SplitSpan('-').TryTake(out start, out end);
+            _ = range2.Split('-').TryTake(out start, out end);
             type.ranges.Add(new Range(start, end));
             fieldTypes.Add(type);
         }
 
         long sum = 0;
         foreach (var line in section3.GetLines().Skip(1)) {
-            var values = line.SplitSpan(',').ToNumberArray<int>();
+            var values = line.Split(',').ToNumberArray<int>();
             foreach (var value in values) {
                 if (fieldTypes.All(ft => !ft.IsFit(value))) {
                     sum += value;
@@ -48,18 +48,18 @@ class Day16 : AoCDay {
         List<FieldType> fieldTypes = new List<FieldType>();
 
         foreach (var line in section1) {
-            var (name, rest) = line.SplitSpan(": ");
+            var (name, rest) = line.Split(": ");
             FieldType type = new FieldType(name.ToString());
-            var (range1, range2) = rest.SplitSpan(" or ");
-            _ = range1.SplitSpan('-').TryTake(out int start, out int end);
+            var (range1, range2) = rest.Split(" or ");
+            _ = range1.Split('-').TryTake(out int start, out int end);
             type.ranges.Add(new Range(start, end));
-            _ = range2.SplitSpan('-').TryTake(out start, out end);
+            _ = range2.Split('-').TryTake(out start, out end);
             type.ranges.Add(new Range(start, end));
             fieldTypes.Add(type);
         }
 
         var (_, valuesLine) = section2.GetLines();
-        int[] myValues = valuesLine.SplitSpan(',').ToNumberArray<int>();
+        int[] myValues = valuesLine.Split(',').ToNumberArray<int>();
 
         var candidates = new Dictionary<int, List<FieldType>>();
         for (int j = 0; j < myValues.Length; ++j) {
@@ -69,7 +69,7 @@ class Day16 : AoCDay {
         }
 
         foreach (var line in section3.GetLines().Skip(1)) {
-            var values = line.SplitSpan(',').ToNumberArray<int>();
+            var values = line.Split(',').ToNumberArray<int>();
             bool validValues = true;
             foreach (var value in values) {
                 if (fieldTypes.All(ft => !ft.IsFit(value))) {

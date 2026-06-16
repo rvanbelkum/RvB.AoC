@@ -3,7 +3,7 @@ namespace RvB.AoC2015;
 public class Day12 : AoCDay {
     private string _ignoreValue = string.Empty;
 
-    private ReadOnlySpan<char> ParseValue(ReadOnlySpan<char> json, out int value, out bool ignore) {
+    private StringRange ParseValue(StringRange json, out int value, out bool ignore) {
         value = 0;
         ignore = false;
         if (json[0] == '"') {
@@ -37,7 +37,7 @@ public class Day12 : AoCDay {
         return json;
     }
 
-    private ReadOnlySpan<char> ParseKeyAndValue(ReadOnlySpan<char> json, out int value, out bool ignore) {
+    private StringRange ParseKeyAndValue(StringRange json, out int value, out bool ignore) {
         if (json[0] != '"') {
             throw new ArgumentException();
         }
@@ -52,7 +52,7 @@ public class Day12 : AoCDay {
         return ParseValue(json.Slice(1), out value, out ignore);
     }
 
-    private ReadOnlySpan<char> ParseObject(ReadOnlySpan<char> json, out int sum) {
+    private StringRange ParseObject(StringRange json, out int sum) {
         if (json[0] != '{') {
             throw new ArgumentException();
         }
@@ -77,7 +77,7 @@ public class Day12 : AoCDay {
         return json.Slice(1);
     }
 
-    private ReadOnlySpan<char> ParseArray(ReadOnlySpan<char> json, out int sum) {
+    private StringRange ParseArray(StringRange json, out int sum) {
         if (json[0] != '[') {
             throw new ArgumentException();
         }
@@ -93,7 +93,7 @@ public class Day12 : AoCDay {
         return json.Slice(1);
     }
 
-    private ReadOnlySpan<char> Parse(ReadOnlySpan<char> json, out int sum) {
+    private StringRange Parse(StringRange json, out int sum) {
         if (json[0] == '[') {
             json = ParseArray(json, out sum);
         } else if (json[0] == '{') {

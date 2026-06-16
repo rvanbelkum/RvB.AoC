@@ -15,14 +15,14 @@ public class Day16 : AoCDay {
     }
 
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         (GridPos Pos, GridPos Dir) start = (grid.Where(c => c.Value == 'S').Select(c => c.Pos).First(), Neighbors.East);
 
         return Dijkstra.CalcMinimalDistance(start, n => grid[n.Pos] == 'E', n => GetNext(grid, n), 0);
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var startEnd = grid.Where(c => c.Value == 'S' | c.Value == 'E').ToArray();
         var startIndex = startEnd[0].Value == 'S' ? 0 : 1;
         var start = (startEnd[startIndex].Pos, Neighbors.East);

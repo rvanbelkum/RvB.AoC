@@ -52,10 +52,10 @@ public class Day14 : AoCDay {
     private RockMap BuildRockMap(PuzzleInput input) {
         var map = new RockMap();
         foreach (var rock in input.GetLines()) {
-            var rocks = rock.SplitSpan(" -> ");
-            rocks.First().SplitSpan(',').TryTake(out int x1, out int y1);
+            var rocks = rock.Split(" -> ");
+            rocks.First().Split(',').TryTake(out int x1, out int y1);
             foreach (var coord in rocks) {
-                _ = coord.SplitSpan(',').TryTake(out int x2, out int y2);
+                _ = coord.Split(',').TryTake(out int x2, out int y2);
                 if (x2 == x1) {
                     if (y1 < y2)
                         map.AddVSegment((x2, y1, y2));

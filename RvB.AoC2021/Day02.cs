@@ -6,8 +6,8 @@ public class Day02 : AoCDay {
         foreach (var line in input.GetLines()) {
             if (line.Length == 0)
                 continue;
-            var (dir, len) = line.SplitSpan(' ');
-            switch (dir) {
+            var (dir, len) = line.Split(' ');
+            switch (dir.ToString()) {
                 case "forward":
                     h += int.Parse(len);
                     break;
@@ -27,8 +27,8 @@ public class Day02 : AoCDay {
         foreach (var line in input.GetLines()) {
             if (line.Length == 0)
                 continue;
-            var (dir, len) = line.SplitSpan(' ');
-            switch (dir) {
+            var (dir, len) = line.Split(' ');
+            switch (dir.ToString()) {
                 case "forward":
                     var l = int.Parse(len);
                     h += l;

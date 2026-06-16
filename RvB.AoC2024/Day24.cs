@@ -10,13 +10,13 @@ public class Day24 : AoCDay {
         Dictionary<string, bool> resolved = [];
         var (section1, section2) = input.AsSections();
         foreach (var item in section1.GetLines()) {
-            var (name, value) = item.SplitSpan(": ");
+            var (name, value) = item.Split(": ");
             resolved[name.ToString()] = value[0] == '1';
         }
         var rules = new Dictionary<(string, string), List<(Operator, string)>>();
         foreach (var item in section2.GetLines()) {
-            var (expr, output) = item.SplitSpan(" -> ");
-            var (i1, op, i2) = expr.SplitSpan(' ');
+            var (expr, output) = item.Split(" -> ");
+            var (i1, op, i2) = expr.Split(' ');
             rules.AddOrUpdate((i1.ToString(), i2.ToString()), (Enum.Parse<Operator>(op.ToString()), output.ToString()));
         }
         while (rules.Count > 0) {
@@ -75,8 +75,8 @@ public class Day24 : AoCDay {
         List<Node> nodes = [];
         int maxX = 0, maxY = 0, maxZ = 0;
         foreach (var item in section2.GetLines()) {
-            var (expr, output) = item.SplitSpan(" -> ");
-            var (i1, op, i2) = expr.SplitSpan(' ');
+            var (expr, output) = item.Split(" -> ");
+            var (i1, op, i2) = expr.Split(' ');
             var outputName = output.ToString();
             var node = new Node(outputName, i1.ToString(), i2.ToString(), Enum.Parse<Operator>(op));
             nodes.Add(node);

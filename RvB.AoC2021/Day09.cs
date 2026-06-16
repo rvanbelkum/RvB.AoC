@@ -21,7 +21,7 @@ public class Day09 : AoCDay {
         return result;
     }
 
-    static int LowNeighbors(string[] lines, (int, int) start) {
+    static int LowNeighbors(StringRange[] lines, (int, int) start) {
         var processed = new List<(int, int)>();
         var toProcess = new Queue<(int, int)>();
         toProcess.Enqueue(start);

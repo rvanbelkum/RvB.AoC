@@ -115,7 +115,7 @@ class Day23 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var testInput = "389125467".AsSpan();
-        testInput = input.AsSpan();
+        testInput = input.AsStringRange();
 
         CircularList<int> list = [];
         foreach (var card in testInput) {
@@ -168,7 +168,7 @@ class Day23 : AoCDay {
         const int NR_OF_MOVES = 10_000_000;
 
         var testInput = "389125467".AsSpan();
-        testInput = input.AsSpan();
+        testInput = input.AsStringRange();
 
         // Zero based vector container the successors
         // n => next[n] => next[next[n]] ...

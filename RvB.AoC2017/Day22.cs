@@ -2,7 +2,7 @@ namespace RvB.AoC2017;
 
 public class Day22 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateSparseGrid(input, c => c == '#');
+        var grid = GridFactory.CreateSparseGrid(input.AsStringRange(), c => c == '#');
         GridPos pos = (grid.Width / 2, grid.Height / 2);
         GridPos dir = (0, -1);
 
@@ -29,7 +29,7 @@ public class Day22 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateSparseGrid(input, c => c == '#' ? State.Infected : State.Clean);
+        var grid = GridFactory.CreateSparseGrid(input.AsStringRange(), c => c == '#' ? State.Infected : State.Clean);
         GridPos pos = (grid.Width / 2, grid.Height / 2);
         GridPos dir = (0, -1);
 

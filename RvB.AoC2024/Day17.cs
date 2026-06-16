@@ -61,10 +61,10 @@ public class Day17 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var (registerSection, programSection) = input.AsSections();
         var (regASpan, regBSpan, regCSpan) = registerSection.GetLines();
-        regASpan.SplitSpan(": ").Skip(1).TryTake(out long regA);
-        regBSpan.SplitSpan(": ").Skip(1).TryTake(out long regB);
-        regCSpan.SplitSpan(": ").Skip(1).TryTake(out long regC);
-        var program = programSection.AsSpan().SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
+        regASpan.Split(": ").Skip(1).TryTake(out long regA);
+        regBSpan.Split(": ").Skip(1).TryTake(out long regB);
+        regCSpan.Split(": ").Skip(1).TryTake(out long regC);
+        var program = programSection.AsStringRange().Split(": ").Skip(1).First().Split(",").ToNumberArray<int>();
 
         return string.Join(',', RunProgram(program, regA, regB, regC));
     }
@@ -80,9 +80,9 @@ public class Day17 : AoCDay {
          */
         var (registerSection, programSection) = input.AsSections();
         var (_, regBSpan, regCSpan) = registerSection.GetLines();
-        regBSpan.SplitSpan(": ").Skip(1).TryTake(out long regB);
-        regCSpan.SplitSpan(": ").Skip(1).TryTake(out long regC);
-        var program = programSection.AsSpan().SplitSpan(": ").Skip(1).First().SplitSpan(",").ToNumberArray<int>();
+        regBSpan.Split(": ").Skip(1).TryTake(out long regB);
+        regCSpan.Split(": ").Skip(1).TryTake(out long regC);
+        var program = programSection.AsStringRange().Split(": ").Skip(1).First().Split(",").ToNumberArray<int>();
 
         var expected = new List<int>();
         List<long> possibleRegA = [0];

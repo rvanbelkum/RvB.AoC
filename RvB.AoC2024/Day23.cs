@@ -4,7 +4,7 @@ public class Day23 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         var graph = new Graph<string>(GraphType.Undirected);
         foreach (var connection in input.GetLines()) {
-            var (s, e) = connection.SplitSpan('-');
+            var (s, e) = connection.Split('-');
             graph.AddEdge(s.ToString(), e.ToString());
         }
         HashSet<string> visited = [];
@@ -63,7 +63,7 @@ public class Day23 : AoCDay {
         HashSet<int> edges = [];
         var lookup = nodeName2Id.GetAlternateLookup<ReadOnlySpan<char>>();
         foreach (var connection in input.GetLines()) {
-            var (s, e) = connection.SplitSpan('-');
+            var (s, e) = connection.Split('-');
             if (!lookup.TryGetValue(s, out var sId)) {
                 sId = nodeName2Id.Count + 1;
                 lookup[s] = sId;

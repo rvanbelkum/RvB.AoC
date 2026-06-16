@@ -5,7 +5,7 @@ public class Day13 : AoCDay {
         Dictionary<int, int> scanners = [];
         var maxDepth = 0;
         foreach (var item in input.GetLines()) {
-            _ = item.SplitSpan(": ").TryTake<int>(out var depth, out var range);
+            _ = item.Split(": ").TryTake<int>(out var depth, out var range);
             maxDepth = depth;
             scanners.Add(depth, range);
         }
@@ -26,7 +26,7 @@ public class Day13 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         Dictionary<int, int> scanners = [];
         foreach (var item in input.GetLines()) {
-            _ = item.SplitSpan(": ").TryTake<int>(out var depth, out var range);
+            _ = item.Split(": ").TryTake<int>(out var depth, out var range);
             scanners.Add(depth, 2 * (range - 1));
         }
 

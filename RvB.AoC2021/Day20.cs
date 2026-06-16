@@ -5,14 +5,14 @@ public class Day20 : AoCDay {
         const int margin = 1;
 
         var (algo, inputImage) = input.AsSections();
-        var algorithm = algo.AsSpan();
+        var algorithm = algo.AsStringRange();
 
         /* If algorithm[0] == '#' && algorithm[^1] == '.', all "outerspace" will toggle on and off on each pass.
          * After each odd number of passes, all outerspace equals '#'
          * This is handled by "if (algorithm[0] == '#' && pass % 2 == 1)"
          */
 
-        var inputGrid = GridFactory.Create(inputImage, c => c switch { '#' => true, _ => false });
+        var inputGrid = GridFactory.Create(inputImage.AsStringRange(), c => c switch { '#' => true, _ => false });
         foreach (var pass in Enumerable.Range(0, passes)) {
             var outputGrid = new Grid<bool>(inputGrid.Width + 2 * margin, inputGrid.Height + 2 * margin);
             for (var outputRow = 0; outputRow < outputGrid.Height; outputRow++) {

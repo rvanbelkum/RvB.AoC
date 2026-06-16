@@ -5,10 +5,10 @@ class Day21 : AoCDay {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
         foreach (var line in input.GetLines()) {
-            var (part1,part2) = line.SplitSpan(" (contains ");
-            var ingredients = part1.SplitSpan(' ').ToList();
+            var (part1, part2) = line.Split(" (contains ");
+            var ingredients = part1.Split(' ').Select(l => l.ToString()).ToList();
             foods.Add(ingredients);
-            var allergens = part2[..^1].SplitSpan(", ");
+            var allergens = part2[..^1].Split(", ");
             foreach (var a in allergens) {
                 var name = a.ToString();
                 if (!allergen.ContainsKey(name))
@@ -45,10 +45,10 @@ class Day21 : AoCDay {
         var foods = new List<List<string>>();
         var allergen = new Dictionary<string, List<List<string>>>();
         foreach (var line in input.GetLines()) {
-            var (part1, part2) = line.SplitSpan(" (contains ");
-            var ingredients = part1.SplitSpan(' ').ToList();
+            var (part1, part2) = line.Split(" (contains ");
+            var ingredients = part1.Split(' ').Select(l => l.ToString()).ToList();
             foods.Add(ingredients);
-            var allergens = part2[..^1].SplitSpan(", ");
+            var allergens = part2[..^1].Split(", ");
             foreach (var a in allergens) {
                 var name = a.ToString();
                 if (!allergen.ContainsKey(name))

@@ -2,7 +2,7 @@ namespace RvB.AoC2024;
 
 public class Day12 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var processed = new HashSet<GridPos>();
         var (col, row) = (0, 0);
         var price = 0;
@@ -42,7 +42,7 @@ public class Day12 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var processed = new HashSet<GridPos>();
         var (col, row) = (0, 0);
         var price = 0;

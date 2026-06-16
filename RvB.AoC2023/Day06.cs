@@ -12,8 +12,8 @@ public class Day06 : AoCDay {
 
     public override object Part1(PuzzleInput input) {
         var (time, dist) = input.GetLines();
-        time.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int t1, out int t2, out int t3, out int t4);
-        dist.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int d1, out int d2, out int d3, out int d4);
+        time.Split(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int t1, out int t2, out int t3, out int t4);
+        dist.Split(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1).TryTake(out int d1, out int d2, out int d3, out int d4);
 
         List<(int Time, int Dist)> set = [(t1, d1), (t2, d2), (t3, d3), (t4, d4)];
 
@@ -27,8 +27,8 @@ public class Day06 : AoCDay {
 
     public override object Part2(PuzzleInput input) {
         var (time, dist) = input.GetLines();
-        var (t1, t2, t3, t4) = time.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1);
-        var (d1, d2, d3, d4) = dist.SplitSpan(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1);
+        var (t1, t2, t3, t4) = time.Split(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1);
+        var (d1, d2, d3, d4) = dist.Split(' ', SpanSplitOptions.RemoveEmptyEntries).Skip(1);
         return GetWinCount(long.Parse($"{t1}{t2}{t3}{t4}"), long.Parse($"{d1}{d2}{d3}{d4}"));
     }
 }

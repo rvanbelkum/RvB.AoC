@@ -103,9 +103,9 @@ class Day21 : AoCDay {
 
         int idx = 1;
         while (idx >= 1 && idx < items.Length) {
-            string instruction = items[idx];
-            string[] parts = instruction.Split(" ");
-            comp.Execute(parts[0], int.Parse(parts[1]), int.Parse(parts[2]), int.Parse(parts[3]));
+            var instruction = items[idx];
+            var parts = instruction.Split(" ");
+            comp.Execute(parts[0].ToString(), int.Parse(parts[1]), int.Parse(parts[2]), int.Parse(parts[3]));
             comp.Register[idxReg]++;
             if (comp.Register[idxReg] == 28) {
                 result = comp.Register[1];

@@ -9,9 +9,9 @@ public class Day14 : AoCDay {
         var speeds = new List<(int X, int Y)>();
 
         foreach (var line in input.GetLines()) {
-            var (pos, speed) = line.SplitSpan(' ');
-            _ = pos[2..].SplitSpan(',').TryTake(out int px, out int py);
-            _ = speed[2..].SplitSpan(',').TryTake(out int vx, out int vy);
+            var (pos, speed) = line.Split(' ');
+            _ = pos[2..].Split(',').TryTake(out int px, out int py);
+            _ = speed[2..].Split(',').TryTake(out int vx, out int vy);
             positions.Add((px, py));
             speeds.Add((vx, vy));
         }
@@ -50,9 +50,9 @@ public class Day14 : AoCDay {
         var speeds = new List<(int X, int Y)>();
 
         foreach (var line in input.GetLines()) {
-            var (pos, speed) = line.SplitSpan(' ');
-            _ = pos[2..].SplitSpan(',').TryTake(out int px, out int py);
-            _ = speed[2..].SplitSpan(',').TryTake(out int vx, out int vy);
+            var (pos, speed) = line.Split(' ');
+            _ = pos[2..].Split(',').TryTake(out int px, out int py);
+            _ = speed[2..].Split(',').TryTake(out int vx, out int vy);
             positions.Add((px, py));
             speeds.Add((vx, vy));
         }

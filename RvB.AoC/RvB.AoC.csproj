@@ -10,17 +10,14 @@
 
 	<ItemGroup>
 		<Compile Remove="Day00.cs" />
-		<Compile Remove="Day00New.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="Day00New.cs" />
 		<None Include="Day00.cs" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\RvB.Common\RvB.CommandLine\RvB.CommandLine.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Spans\RvB.Spans.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Utils\RvB.Utils.csproj" />
 		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
 		<ProjectReference Include="..\RvB.AoC2015\RvB.AoC2015.csproj" />

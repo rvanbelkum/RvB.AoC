@@ -43,9 +43,9 @@ public class Day21 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var (h, d, a) = input.GetLines();
-        h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
-        d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
-        a.SplitSpan(": ").Skip(1).TryTake(out int boosArmor);
+        h.Split(": ").Skip(1).TryTake(out int bossHitPoints);
+        d.Split(": ").Skip(1).TryTake(out int bossDamage);
+        a.Split(": ").Skip(1).TryTake(out int boosArmor);
 
         var minCost = int.MaxValue;
         foreach (var (weaponCost, weaponDamage, weaponArmor) in _weapons) {
@@ -79,9 +79,9 @@ public class Day21 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var (h, d, a) = input.GetLines();
-        h.SplitSpan(": ").Skip(1).TryTake(out int bossHitPoints);
-        d.SplitSpan(": ").Skip(1).TryTake(out int bossDamage);
-        a.SplitSpan(": ").Skip(1).TryTake(out int boosArmor);
+        h.Split(": ").Skip(1).TryTake(out int bossHitPoints);
+        d.Split(": ").Skip(1).TryTake(out int bossDamage);
+        a.Split(": ").Skip(1).TryTake(out int boosArmor);
 
         var maxCost = int.MinValue;
         foreach (var (weaponCost, weaponDamage, weaponArmor) in _weapons) {

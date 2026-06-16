@@ -4,7 +4,7 @@ public class Day25 : AoCDay {
     public override object? Part1(PuzzleInput input) {
         List<int[]> points = [];
         foreach (var line in input.GetLines()) {
-            var point = line.SplitSpan(",").ToNumberArray<int>();
+            var point = line.Split(",").ToNumberArray<int>();
             points.Add(point);
         }
 

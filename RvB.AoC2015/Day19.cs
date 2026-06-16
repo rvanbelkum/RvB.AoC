@@ -14,11 +14,11 @@ public class Day19 : AoCDay {
 
     public override object? Part1(PuzzleInput input) {
         var (rules, m) = input.AsSections();
-        var mol = m.AsSpan();
+        var mol = m.AsStringRange();
 
         HashSet<string> mutations = [];
         foreach (var rule in rules.GetLines()) {
-            var (l, r) = rule.SplitSpan(" => ");
+            var (l, r) = rule.Split(" => ");
             var i = mol.IndexOf(l);
             while (i != -1 && i < mol.Length) {
                 var j = mol.Slice(i).IndexOf(l);
@@ -36,12 +36,12 @@ public class Day19 : AoCDay {
 
     public override object? Part2(PuzzleInput input) {
         var (rules, m) = input.AsSections();
-        var mol = m.AsSpan();
+        var mol = m.AsStringRange();
         var molecule = Reverse(mol);
 
         Dictionary<string, string> reps = [];
         foreach (var rule in rules.GetLines()) {
-            var (l, r) = rule.SplitSpan(" => ");
+            var (l, r) = rule.Split(" => ");
             reps.Add(Reverse(r), Reverse(l));
         }
 

@@ -8,8 +8,8 @@ public class Day20 : AoCDay {
         var i = 0;
         var result = 0;
         foreach (var particle in input.GetLines()) {
-            var (_, _, a) = particle.SplitSpan(", ");
-            (int ax, int ay, int az) = a[3..^1].SplitSpan(',').ToNumberArray<int>();
+            var (_, _, a) = particle.Split(", ");
+            (int ax, int ay, int az) = a[3..^1].Split(',').ToNumberArray<int>();
             var da = Math.Abs(ax) + Math.Abs(ay) + Math.Abs(az);
             if (da < minDa) {
                 minDa = da;
@@ -23,10 +23,10 @@ public class Day20 : AoCDay {
     public override object? Part2(PuzzleInput input) {
         List<(Vec P, Vec V, Vec A)> particles = [];
         foreach (var particle in input.GetLines()) {
-            var (p, v, a) = particle.SplitSpan(", ");
-            (int px, int py, int pz) = p[3..^1].SplitSpan(',').ToNumberArray<int>();
-            (int vx, int vy, int vz) = v[3..^1].SplitSpan(',').ToNumberArray<int>();
-            (int ax, int ay, int az) = a[3..^1].SplitSpan(',').ToNumberArray<int>();
+            var (p, v, a) = particle.Split(", ");
+            (int px, int py, int pz) = p[3..^1].Split(',').ToNumberArray<int>();
+            (int vx, int vy, int vz) = v[3..^1].Split(',').ToNumberArray<int>();
+            (int ax, int ay, int az) = a[3..^1].Split(',').ToNumberArray<int>();
             particles.Add(((px, py, pz), (vx, vy, vz), (ax, ay, az)));
         }
         /*

@@ -4,7 +4,7 @@ namespace RvB.AoC2016;
 
 public class Day14 : AoCDay {
     public override object? Part1(PuzzleInput input) {
-        var salt = input.AsSpan();
+        var salt = input.AsStringRange();
 
         var index = 0;
         var triplets = new char[1000];
@@ -47,7 +47,7 @@ public class Day14 : AoCDay {
     }
 
     public override object? Part2(PuzzleInput input) {
-        var salt = input.AsString();
+        var salt = input.AsStringRange();
 
         int[] hexChars = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
         var byteToHexByte = new (byte, byte)[256];

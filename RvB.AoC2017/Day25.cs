@@ -6,7 +6,7 @@ public class Day25 : AoCDay {
         sections.TryTake(out var prolog);
         var (stateLine, stepLine) = prolog.GetLines();
         var currState = stateLine[^2];
-        stepLine.SplitSpan(' ').Reverse().Skip(1).TryTake<int>(out var stepCount);
+        stepLine.Split(' ').Reverse().Skip(1).TryTake<int>(out var stepCount);
 
         Dictionary<char, (int Value, int Move, char NextState)[]> states = [];
         foreach (var section in sections) {

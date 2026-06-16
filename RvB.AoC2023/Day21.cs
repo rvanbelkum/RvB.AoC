@@ -22,7 +22,7 @@ public class Day21 : AoCDay {
 
         int steps = 64;
 
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var start = grid.Where(c => c.Value == 'S').First();
         grid[start.Pos] = '.';
 
@@ -66,7 +66,7 @@ public class Day21 : AoCDay {
 
         int n = 26_501_365;
 
-        var grid = GridFactory.CreateCharGrid(input);
+        var grid = GridFactory.CreateCharGrid(input.AsStringRange());
         var start = grid.First(c => c.Value == 'S');
         grid[start.Pos] = '.';
 
