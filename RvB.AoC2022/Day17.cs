@@ -180,7 +180,7 @@ public class Day17 : AoCDay {
         int[] diffs = [11, 7, 8, 9, 6, 6, 6];
 
         var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.AoC.Assets\AoC2022\");
-        diffs = File.ReadAllLines(Path.Combine(assetsPath, "Day17Pattern.txt")).Select(l => int.Parse(l)).ToArray();
+        diffs = [.. File.ReadAllLines(Path.Combine(assetsPath, "Day17Pattern.txt")).Select(int.Parse)];
         int diffIndex = 0;
 
         long diffSum = diffs.Sum();
