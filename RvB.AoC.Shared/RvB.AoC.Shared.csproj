@@ -15,7 +15,7 @@
 		<ProjectReference Include="..\..\RvB.Common\RvB.Collections\RvB.Collections.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Span\RvB.Span.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Linq\RvB.Linq.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Utils\RvB.Utils.csproj" />
 	</ItemGroup>
 

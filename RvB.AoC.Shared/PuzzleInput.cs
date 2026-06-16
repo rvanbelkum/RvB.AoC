@@ -1,5 +1,5 @@
 ﻿using System.Collections;
-using SplitEnumerator = RvB.Span.Iterable<RvB.Span.Split, RvB.Span.StringRange>;
+using SplitEnumerator = RvB.Linq.Iterable<RvB.Linq.Split, RvB.Linq.StringRange>;
 
 namespace RvB.AoC.Shared;
 

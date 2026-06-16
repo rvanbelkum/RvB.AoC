@@ -6,8 +6,8 @@
     <Project Path="../RvB.Common/RvB.Graphics/RvB.Graphics.csproj" Id="6c8c4e77-1e8d-4077-b74d-af70ec403c50" />
     <Project Path="../RvB.Common/RvB.Graphs/RvB.Graphs.csproj" />
     <Project Path="../RvB.Common/RvB.Grids/RvB.Grids.csproj" />
+    <Project Path="../RvB.Common/RvB.Linq/RvB.Linq.csproj" />
     <Project Path="../RvB.Common/RvB.Numerics/RvB.Numerics.csproj" />
-    <Project Path="../RvB.Common/RvB.Span/RvB.Span.csproj" />
     <Project Path="../RvB.Common/RvB.Spans/RvB.Spans.csproj" />
     <Project Path="../RvB.Common/RvB.Trees/RvB.Trees.csproj" />
     <Project Path="../RvB.Common/RvB.Utils/RvB.Utils.csproj" />

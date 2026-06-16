@@ -1,4 +1,4 @@
-using RvB.Span.Linq;
+using RvB.Linq.Linq;
 
 namespace RvB.AoC2025;
 

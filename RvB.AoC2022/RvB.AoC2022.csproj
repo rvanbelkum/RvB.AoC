@@ -22,7 +22,7 @@
 		<ProjectReference Include="..\..\RvB.Common\RvB.Graphs\RvB.Graphs.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Grids\RvB.Grids.csproj" />
 		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Span\RvB.Span.csproj" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Linq\RvB.Linq.csproj" />
 		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
 	</ItemGroup>
 

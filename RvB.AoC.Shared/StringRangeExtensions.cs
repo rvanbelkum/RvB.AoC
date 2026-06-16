@@ -1,4 +1,4 @@
-﻿using RvB.Span;
+﻿using RvB.Linq;
 using System.Numerics;
 
 namespace RvB.AoC.Shared;
