@@ -14,8 +14,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="Assets\*.txt">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		<None Include="..\..\RvB.AoC.Assets\Infi2025\*.*">
+			<Link>Assets\%(FileName)%(Extension)</Link>
 		</None>
 	</ItemGroup>
 

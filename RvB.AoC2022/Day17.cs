@@ -179,7 +179,7 @@ public class Day17 : AoCDay {
         long maxN = 1_000_000_000_000;
         int[] diffs = [11, 7, 8, 9, 6, 6, 6];
 
-        var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.AoC2022\Assets\");
+        var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.AoC.Assets\AoC2022\");
         diffs = File.ReadAllLines(Path.Combine(assetsPath, "Day17Pattern.txt")).Select(l => int.Parse(l)).ToArray();
         int diffIndex = 0;
 

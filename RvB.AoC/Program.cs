@@ -60,7 +60,7 @@ internal class Program {
         long? part1 = 0;
         long? part2 = 0;
         if (dayClass is not null) {
-            var assetsPath = Path.GetFullPath($@"..\..\..\..\RvB.{type}{year}\Assets\");
+            var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.AoC.Assets\{type}{year}\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
             if (year <= 2024) {
