@@ -1,7 +1,7 @@
 namespace RvB.AoC2015;
 
 public class Day24 : AoCDay {
-    private IEnumerable<List<int>> EnumerateSubsets(bool[,] dp, int[] set, int i, int sum, List<int> p) {
+    private static IEnumerable<List<int>> EnumerateSubsets(bool[,] dp, int[] set, int i, int sum, List<int> p) {
         if (i == 0 && sum == set[i]) {
             p.Add(set[i]);
             yield return p;
@@ -26,7 +26,7 @@ public class Day24 : AoCDay {
         }
     }
 
-    IEnumerable<List<int>> EnumerateSubsets(int[] set, int sum) {
+    static IEnumerable<List<int>> EnumerateSubsets(int[] set, int sum) {
         var n = set.Length;
         if (n == 0 || sum < 0)
             yield break;

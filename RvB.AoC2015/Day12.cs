@@ -7,24 +7,24 @@ public class Day12 : AoCDay {
         value = 0;
         ignore = false;
         if (json[0] == '"') {
-            json = json.Slice(1);
+            json = json[1..];
             int i = 0;
             while (json[i] != '"') {
                 i += 1;
             }
-            if (_ignoreValue.Length > 0 && json.Slice(0, i).SequenceEqual(_ignoreValue)) {
+            if (_ignoreValue.Length > 0 && json[..i].SequenceEqual(_ignoreValue)) {
                 ignore = true;
             }
-            json = json.Slice(i + 1);
+            json = json[(i + 1)..];
         } else if (char.IsDigit(json[0]) || json[0] == '-') {
             var sign = 1;
             if (json[0] == '-') {
-                json = json.Slice(1);
+                json = json[1..];
                 sign = -1;
             }
             while (char.IsDigit(json[0])) {
                 value = 10 * value + (json[0] - '0');
-                json = json.Slice(1);
+                json = json[1..];
             }
             value *= sign;
         } else if (json[0] == '{') {
@@ -32,32 +32,32 @@ public class Day12 : AoCDay {
         } else if (json[0] == '[') {
             json = ParseArray(json, out value);
         } else {
-            throw new ArgumentException();
+            throw new ArgumentException($"Invalid character: {json[0]}");
         }
         return json;
     }
 
     private StringRange ParseKeyAndValue(StringRange json, out int value, out bool ignore) {
         if (json[0] != '"') {
-            throw new ArgumentException();
+            throw new ArgumentException("Expected '\"'");
         }
-        json = json.Slice(1);
+        json = json[1..];
         while (json[0] != '"') {
-            json = json.Slice(1);
+            json = json[1..];
         }
-        json = json.Slice(1);
+        json = json[1..];
         if (json[0] != ':') {
-            throw new ArgumentException();
+            throw new ArgumentException("Expcted: ':'");
         }
-        return ParseValue(json.Slice(1), out value, out ignore);
+        return ParseValue(json[1..], out value, out ignore);
     }
 
     private StringRange ParseObject(StringRange json, out int sum) {
         if (json[0] != '{') {
-            throw new ArgumentException();
+            throw new ArgumentException("Expected: '{'");
         }
         var subSum = 0;
-        json = json.Slice(1);
+        json = json[1..];
         var ignoreObject = false;
         while (json[0] != '}') {
             json = ParseKeyAndValue(json, out var value, out var ignore);
@@ -65,7 +65,7 @@ public class Day12 : AoCDay {
                 ignoreObject = true;
             }
             if (json[0] == ',') {
-                json = json.Slice(1);
+                json = json[1..];
             }
             subSum += value;
         }
@@ -74,23 +74,23 @@ public class Day12 : AoCDay {
         } else {
             sum = subSum;
         }
-        return json.Slice(1);
+        return json[1..];
     }
 
     private StringRange ParseArray(StringRange json, out int sum) {
         if (json[0] != '[') {
-            throw new ArgumentException();
+            throw new ArgumentException("Expected: '['");
         }
         sum = 0;
-        json = json.Slice(1);
+        json = json[1..];
         while (json[0] != ']') {
             json = ParseValue(json, out var value, out _);
             if (json[0] == ',') {
-                json = json.Slice(1);
+                json = json[1..];
             }
             sum += value;
         }
-        return json.Slice(1);
+        return json[1..];
     }
 
     private StringRange Parse(StringRange json, out int sum) {
@@ -99,7 +99,7 @@ public class Day12 : AoCDay {
         } else if (json[0] == '{') {
             json = ParseObject(json, out sum);
         } else {
-            throw new ArgumentException();
+            throw new ArgumentException("Expected '[' or '{'");
         }
         return json;
     }

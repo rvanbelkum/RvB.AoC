@@ -1,7 +1,7 @@
 namespace RvB.AoC2015;
 
 public class Day11 : AoCDay {
-    private char[] GetNextPassword(char[] password) {
+    private static char[] GetNextPassword(char[] password) {
         while (true) {
             var n = password.Length - 1;
             while (password[n] == 'z') {

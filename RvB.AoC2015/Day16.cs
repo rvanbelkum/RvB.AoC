@@ -14,13 +14,13 @@ public class Day16 : AoCDay {
         { "perfumes", 1 }
     };
 
-    private static Dictionary<string, int>.AlternateLookup<ReadOnlySpan<char>> s_matchLookup;
+    private static readonly Dictionary<string, int>.AlternateLookup<ReadOnlySpan<char>> s_matchLookup;
 
     static Day16() {
         s_matchLookup = s_match.GetAlternateLookup<ReadOnlySpan<char>>();
     }
 
-    private int Solve(PuzzleInput input, Func<StringRange, bool> matchFunc) {
+    private static int Solve(PuzzleInput input, Func<StringRange, bool> matchFunc) {
         var result = 0;
         foreach (var sue in input.GetLines()) {
             var (p01, attrib2, attrib3) = sue.Split(", ");

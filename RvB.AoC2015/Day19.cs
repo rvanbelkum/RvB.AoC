@@ -21,7 +21,7 @@ public class Day19 : AoCDay {
             var (l, r) = rule.Split(" => ");
             var i = mol.IndexOf(l);
             while (i != -1 && i < mol.Length) {
-                var j = mol.Slice(i).IndexOf(l);
+                var j = mol[i..].IndexOf(l);
                 if (j == -1) {
                     break;
                 }

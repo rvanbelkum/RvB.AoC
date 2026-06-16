@@ -43,7 +43,7 @@ public class Day05 : AoCDay {
                 if (!hasPair) {
                     buf[0] = line[i - 1];
                     buf[1] = line[i];
-                    if (line.Slice(i + 1).IndexOf(buf) >= 0) {
+                    if (line[(i + 1)..].IndexOf(buf) >= 0) {
                         hasPair = true;
                     }
                 }
