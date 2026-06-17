@@ -83,7 +83,7 @@ internal class Program {
     }
 
     class CmdLine : DefaultOptions {
-        [Option('y', "Years", MinValues = 1, MaxValues = 10, Delimiter = ',')]
+        [Option('y', "Years", MinValues = 1, MaxValues = 100, Delimiter = ',')]
         public int[]? Years { get; set; }
 
         [Option('d', "Days", IsRequired = true, MinValues = 1, MaxValues = 25, Delimiter = ',', SetNames = "Days")]
