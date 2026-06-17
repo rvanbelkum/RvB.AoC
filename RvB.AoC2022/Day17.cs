@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace RvB.AoC2022;
 
 public class Day17 : AoCDay {
@@ -7,7 +9,7 @@ public class Day17 : AoCDay {
         // .#.
         // ###
         // .#.
-        [(1, 0), (0, 1), (1, 1), (2, 1), (1, 2)],
+        [(1, 0), (0, 1), /*(1, 1),*/ (2, 1), (1, 2)], // Don't need the inner one
         // ..#
         // ..#
         // ###
@@ -22,17 +24,12 @@ public class Day17 : AoCDay {
         [(0, 0), (1, 0), (0, 1), (1, 1)]
     ];
 
-    [Flags]
-    private enum Touch {
-        None = 0,
-        Left = 1,
-        Right = 2,
-        Bottom = 4
-    }
-
     private class Area {
+        private const int Width = 7;
+
         private readonly HashSet<(int x, int y)> _area = [];
-        private int[] _heights = new int[7];
+        private readonly int[] _heights = new int[Width];
+
         private int _height = 0;
 
         public int Height => _height;
@@ -42,26 +39,38 @@ public class Day17 : AoCDay {
             return _heights.Aggregate(0L, (x, y) => 256 * x + y - min);
         }
 
-        public Touch Touches((int x, int y)[] block, int x, int y) {
-            Touch touch = Touch.None;
+        public bool CanMoveLeft((int x, int y)[] block, int x, int y) {
             foreach (var point in block) {
-                if (x + point.x + 1 >= 7 || _area.Contains((x + point.x + 1, point.y + y))) {
-                    touch |= Touch.Right;
-                }
-                if (x + point.x - 1 < 0 || _area.Contains((x + point.x - 1, point.y + y))) {
-                    touch |= Touch.Left;
-                }
-                if (point.y + y - 1 < 0 || _area.Contains((x + point.x, point.y + y - 1))) {
-                    touch |= Touch.Bottom;
+                if (x + point.x < 1 || _area.Contains((x + point.x - 1, point.y + y))) {
+                    return false;
                 }
             }
-            return touch;
+            return true;
+        }
+
+        public bool CanMoveRight((int x, int y)[] block, int x, int y) {
+            foreach (var point in block) {
+                if (x + point.x + 1 >= Width || _area.Contains((x + point.x + 1, point.y + y))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public bool CanMoveDown((int x, int y)[] block, int x, int y) {
+            foreach (var point in block) {
+                if (point.y + y < 1 || _area.Contains((x + point.x, point.y + y - 1))) {
+                    return false;
+                }
+            }
+            return true;
         }
 
         public void PlaceBlock((int x, int y)[] block, int x, int y) {
             foreach (var point in block) {
-                _height = Math.Max(_height, y + point.y + 1);
-                _heights[x] = Math.Max(_heights[x], _height);
+                var height = y + point.y + 1;
+                _height = Math.Max(_height, height);
+                _heights[x] = Math.Max(_heights[x], height);
                 _area.Add((x + point.x, y + point.y));
             }
         }
@@ -77,24 +86,16 @@ public class Day17 : AoCDay {
             int bottomY = area.Height + 3;
             int leftX = 2;
             while (true) {
-                var touch = area.Touches(block, leftX, bottomY);
-                bool moved = false;
                 if (winds[windIndex] == '>') {
-                    if (!touch.HasFlag(Touch.Right)) {
+                    if (area.CanMoveRight(block, leftX, bottomY)) {
                         leftX += 1;
-                        moved = true;
                     }
-                } else {
-                    if (!touch.HasFlag(Touch.Left)) {
-                        leftX -= 1;
-                        moved = true;
-                    }
+                } else if (area.CanMoveLeft(block, leftX, bottomY)) {
+                    leftX -= 1;
                 }
                 windIndex = (windIndex + 1) % winds.Length;
 
-                if (moved)
-                    touch = area.Touches(block, leftX, bottomY);
-                if (touch.HasFlag(Touch.Bottom)) {
+                if (!area.CanMoveDown(block, leftX, bottomY)) {
                     area.PlaceBlock(block, leftX, bottomY);
                     break;
                 }
@@ -128,24 +129,16 @@ public class Day17 : AoCDay {
             int bottomY = area.Height + 3;
             int leftX = 2;
             while (true) {
-                var touch = area.Touches(block, leftX, bottomY);
-                bool moved = false;
                 if (winds[windIndex] == '>') {
-                    if (!touch.HasFlag(Touch.Right)) {
+                    if (area.CanMoveRight(block, leftX, bottomY)) {
                         leftX += 1;
-                        moved = true;
                     }
-                } else {
-                    if (!touch.HasFlag(Touch.Left)) {
-                        leftX -= 1;
-                        moved = true;
-                    }
+                } else if (area.CanMoveLeft(block, leftX, bottomY)) {
+                    leftX -= 1;
                 }
                 windIndex = (windIndex + 1) % winds.Length;
 
-                if (moved)
-                    touch = area.Touches(block, leftX, bottomY);
-                if (touch.HasFlag(Touch.Bottom)) {
+                if (!area.CanMoveDown(block, leftX, bottomY)) {
                     area.PlaceBlock(block, leftX, bottomY);
                     break;
                 }
@@ -159,15 +152,15 @@ public class Day17 : AoCDay {
                     WindIndex = windIndex,
                     BlockNr = (int)(blockCount % 5)
                 };
-                if (states.TryGetValue(state, out var data)) {
-                    var cycleHeight = area.Height - states[state].Height;
-                    var blocksInCycle = blockCount - states[state].BlockCount;
+                ref var data = ref CollectionsMarshal.GetValueRefOrAddDefault(states, state, out var exists);
+                if (exists) {
+                    var blocksInCycle = blockCount - data.BlockCount;
                     var skippedCycles = (MaxBlockCount - blockCount) / blocksInCycle;
-                    skippedHeight = skippedCycles * cycleHeight;
+                    skippedHeight = skippedCycles * (area.Height - data.Height);
                     blockCount += skippedCycles * blocksInCycle;
                     foundCycle = true;
                 } else {
-                    states[state] = (area.Height, (int)blockCount);
+                    data = (area.Height, (int)blockCount);
                 }
             }
         }
