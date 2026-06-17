@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace RvB.AoC2025;
 
 public class Day10 : AoCDay {
@@ -25,62 +27,53 @@ public class Day10 : AoCDay {
 
 
     // From: https://old.reddit.com/r/adventofcode/comments/1pk87hl/2025_day_10_part_2_bifurcate_your_way_to_victory/
-    private static Dictionary<ValueArray<int>, int> Patterns(int[][] buttons, int valueCount) {
-        var result = new Dictionary<ValueArray<int>, int> {
-            { new ValueArray<int>(valueCount), 0 }
-        };
-        var num_buttons = buttons.Length;
+    private static int GetMinButtonPresses(int[][] buttons, int[] target) {
+        const int Infinite = 1_000_000;
 
-        foreach (var pattern_len in Enumerable.Range(1, num_buttons)) {
-            foreach (var buttonSubset in SetsV2.SubsetsOrderInsensitive(Enumerable.Range(0, num_buttons), pattern_len)) {
-                var pattern = new ValueArray<int>(valueCount);
-                foreach (var button in buttonSubset) {
-                    for (int i = 0; i < buttons[button].Length; i++) {
-                        pattern[buttons[button][i]] += 1;
-                    }
+        var effect = new Dictionary<BitSet32, ValueArray<int>>();
+        var patterns = new Dictionary<BitSet32, List<BitSet32>>();
+        var max = MathEx.Pow(2, buttons.Length);
+        for (var pressedValue = 0L; pressedValue < max; pressedValue += 1) {
+            var pressedButtons = new BitSet32((uint)pressedValue);
+            var jolt = new ValueArray<int>(target.Length);
+            foreach (var button in pressedButtons) {
+                foreach (var targetIndex in buttons[button]) {
+                    jolt[targetIndex] += 1;
                 }
-                if (!result.ContainsKey(pattern)) {
-                    result[pattern] = pattern_len;
-                }
+            }
+            effect[pressedButtons] = jolt;
+            var lights = new BitSet32(jolt.Select(j => j % 2 == 1));
+            ref var item = ref CollectionsMarshal.GetValueRefOrAddDefault(patterns, lights, out var exists);
+            if (exists) {
+                item!.Add(pressedButtons);
+            } else {
+                item = [pressedButtons];
             }
         }
-        return result;
-    }
+        var cache = new Dictionary<ValueArray<int>, int>(128);
+        return GetMinButtonPressesRecusive(new(target));
 
-    private static int SolveSingle(int[][] buttons, int[] goal) {
-        var patternCosts = Patterns(buttons, goal.Length);
-        var cache = new Dictionary<ValueArray<int>, int?>();
-
-        int? SolveSingleCached(ValueArray<int> goal) {
-            if (goal.All(i => i == 0))
-                return 0;
-            if (cache.TryGetValue(goal, out var clickCount))
-                return clickCount;
-            clickCount = null;
-            foreach (var (pattern, cost) in patternCosts) {
-                if (TryHalving(pattern, goal, out var subGoal)) {
-                    var subClickCount = SolveSingleCached(subGoal);
-                    if (subClickCount is not null) {
-                        clickCount = int.Min(clickCount ?? int.MaxValue, cost + 2 * subClickCount.Value);
+        int GetMinButtonPressesRecusive(ValueArray<int> target) {
+            if (cache.TryGetValue(target, out var total)) {
+                return total;
+            }
+            if (target.All(t => t == 0)) {
+                total = 0;
+            } else if (target.Any(t => t < 0)) {
+                total = Infinite;
+            } else {
+                total = Infinite;
+                var lights = new BitSet32(target.Select(t => t % 2 == 1));
+                if (patterns.TryGetValue(lights, out var presses)) {
+                    foreach (var pressed in presses) {
+                        var change = effect[pressed];
+                        var newTarget = new ValueArray<int>(change.Zip(target).Select(z => (z.Second - z.First) / 2));
+                        total = Math.Min(total, pressed.Count + 2 * GetMinButtonPressesRecusive(newTarget));
                     }
                 }
             }
-            cache[goal] = clickCount;
-            return clickCount;
-        }
-        return SolveSingleCached(new(goal))!.Value;
-
-        bool TryHalving(ValueArray<int> pattern, ValueArray<int> goal, out ValueArray<int> result) {
-            result = new(pattern.Length);
-            for (int i = 0; i < pattern.Length; i += 1) {
-                var p = pattern[i];
-                var g = goal[i];
-                if (p > g || p % 2 != g % 2) {
-                    return false;
-                }
-                result[i] = (g - p) / 2;
-            }
-            return true;
+            cache[target] = total;
+            return total;
         }
     }
 
@@ -88,12 +81,13 @@ public class Day10 : AoCDay {
         var totalClicks = 0;
         foreach (var line in input.GetLines()) {
             var iterator = line.Split(' ');
+            var targetValues = iterator.Last()[1..^1].Split(',').Select(n => int.Parse(n)).ToArray();
             var targetPattern = iterator.First()[1..^1];
             var buttons = iterator.Skip(1).SkipLast(1)
                 .Select(b => b[1..^1].Split(',').Select(n => int.Parse(n)).ToArray())
                 .ToArray();
-            var targetValues = iterator.Last()[1..^1].Split(',').Select(n => int.Parse(n)).ToArray();
-            var clicks = SolveSingle(buttons, targetValues);
+
+            var clicks = GetMinButtonPresses(buttons, targetValues);
             totalClicks += clicks;
         }
         return totalClicks;
