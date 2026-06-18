@@ -1,142 +1,114 @@
-using System.Text.RegularExpressions;
+using System.Runtime.InteropServices;
 
 namespace RvB.AoC2019;
 
 public class Day25 : AoCDay {
-    enum State {
-        None,
-        Command,
-        Doors,
-        Items
-    }
-
-    enum Door {
-        None = 0,
-        south = 1,
-        north = 2,
-        west = 4,
-        east = 5
+    enum Door {  // Opposite = 3 - current
+        south = 0,
+        north = 3,
+        west = 1,
+        east = 2
     }
 
     public override object? Part1(PuzzleInput input) {
         var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         //string[] forbiddenItems = ["molten lava", "infinite loop", "photons", "giant electromagnet", "escape pod"];
-        string[] allPossibleItemsToTake = ["easter egg", "manifold", "hologram", "weather machine", "antenna", "astrolabe", "fuel cell", "space law space brochure"];
+        string[] itemsById = ["easter egg", "manifold", "hologram", "weather machine", "antenna", "astrolabe", "fuel cell", "space law space brochure"];
+        var itemsByName = itemsById.Index().ToDictionary(i => i.Item, i => i.Index);
+        var itemsByNameSpanLookup = itemsByName.GetAlternateLookup<ReadOnlySpan<char>>();
 
-        List<string> itemsToTake = [];
-        for (int i = 1; i < (1 << allPossibleItemsToTake.Length); i += 1) {
-            itemsToTake.Clear();
-            for (var b = 0; b < allPossibleItemsToTake.Length; b += 1) {
-                if ((i & (1 << b)) != 0) {
-                    itemsToTake.Add(allPossibleItemsToTake[b]);
-                }
-            }
-            Dictionary<string, HashSet<Door>> visited = [];
-            var roomName = string.Empty;
-            var state = State.None;
-            List<Door> path = [];
-            List<string> collectedItems = [];
-            List<Door> availableDoors = [];
-            List<string> availableItems = [];
+        for (int items = 1; items < (1 << itemsByName.Count); items += 1) {
+            var itemsToTake = new BitSet32((uint)items);
+            Dictionary<string, BitSet32> visited = [];
+            var visitedSpanLookup = visited.GetAlternateLookup<ReadOnlySpan<char>>();
+            List<int> path = [];
+            BitSet32 availableDoors = 0;
+            BitSet32 availableItems = 0;
 
+            ReadOnlySpan<char> roomName = [];
             var comp = new IntcodeInterpreter(code);
             CancellationTokenSource tokenSource = new();
-            string result = string.Empty;
-            var intcodeResult = comp.Execute((_, lastItem) => lastItem == '\n', tokenSource.Token);
-            while (intcodeResult != IntcodeResult.Finished && intcodeResult != IntcodeResult.Cancelled) {
-                if (intcodeResult == IntcodeResult.OutputProvided) {
-                    var text = comp.GetOutputAsText();
-                    //Console.Write(text);
-                    ProcessOutput(text, tokenSource.Token);
+            var result = ExecuteCode();
+            while (result != IntcodeResult.Finished && result != IntcodeResult.Cancelled) {
+                if (result == IntcodeResult.OutputProvided) {
+                    var text = comp.GetOutputAsText().AsSpan()[..^1];
+                    switch (text) {
+                        case "Doors here lead:": {
+                            var door = GetNextOutput();
+                            while (door.Length > 0) {
+                                var d = Enum.Parse<Door>(door[2..]);
+                                availableDoors.Add((int)d);
+                                door = GetNextOutput();
+                            }
+                            break;
+                        }
+                        case "Items here:": {
+                            var item = GetNextOutput();
+                            while (item.Length > 0) {
+                                if (itemsByNameSpanLookup.TryGetValue(item[2..], out var i)) {
+                                    availableItems.Add(i);
+                                }
+                                item = GetNextOutput();
+                            }
+                            break;
+                        }
+                        case ReadOnlySpan<char> span when span.StartsWith("=="):
+                            roomName = text;
+                            availableDoors = 0;
+                            availableItems = 0;
+                            break;
+                        case ReadOnlySpan<char> span when span.StartsWith("\"Oh, hello!"):
+                            //"Oh, hello! You should be able to get in by typing XXXX on the keypad at the main airlock."
+                            return int.Parse(text[51..^36]);
+                    }
                 } else {
-                    var text = GetCommand(tokenSource.Token);
-                    //Console.Write(text);
+                    var text = GetCommand(roomName);
                     foreach (var c in text) {
                         comp.AddInput(c);
                     }
                 }
-                intcodeResult = comp.Execute((_, lastItem) => lastItem == '\n', tokenSource.Token);
+                result = ExecuteCode();
             }
 
-            if (result.Contains("airlock")) {
-                //"Oh, hello! You should be able to get in by typing XXXX on the keypad at the main airlock."
-                var regEx = new Regex("Oh, hello! You should be able to get in by typing (\\d+) on the keypad at the main airlock.");
-                var match = regEx.Match(result);
-                return match.Groups[1].Value;
+            IntcodeResult ExecuteCode() => comp.Execute((_, lastItem) => lastItem == '\n', tokenSource.Token);
+
+            ReadOnlySpan<char> GetNextOutput() {
+                if (ExecuteCode() != IntcodeResult.OutputProvided)
+                    throw new NotSupportedException();
+                return comp.GetOutputAsText().AsSpan()[..^1];
             }
 
-            string GetCommand(CancellationToken token) {
-                string commandText = string.Empty;
-                availableItems = availableItems.Where(itemsToTake.Contains).ToList();
+            string GetCommand(ReadOnlySpan<char> roomName) {
+                availableItems = availableItems.Intersect(itemsToTake);
                 if (availableItems.Count > 0) {
-                    var item = availableItems[0];
-                    collectedItems.Add(item);
-                    commandText = "take " + item.ToString() + '\n';
-                    availableItems = [];
-                    state = State.None;
+                    var item = availableItems.First();
+                    availableItems = 0;
+                    return $"take {itemsById[item]}\n";
                 }
-                if (availableDoors.Count > 0 && commandText.Length == 0) {
-                    if (!visited.TryGetValue(roomName, out var usedDoors)) {
-                        usedDoors = [];
-                        visited[roomName] = usedDoors;
-                    }
-                    Door door = Door.None;
-                    var unusedDoors = availableDoors.Where(d => !usedDoors.Contains(d)).ToList();
-                    if (unusedDoors.Count == 0) {
-                        if (path.Count > 0) {
-                            var lastDoor = path[^1];
-                            door = lastDoor switch {
-                                Door.north => Door.south,
-                                Door.south => Door.north,
-                                Door.east => Door.west,
-                                Door.west => Door.east,
-                                _ => throw new NotImplementedException()
-                            };
-                            if (!availableDoors.Contains(door)) {
-                                tokenSource.Cancel();
-                                return "\n";
-                            }
-                            path = path[..^1];
-                        } else {
+                ref var usedDoors = ref CollectionsMarshal.GetValueRefOrAddDefault(visitedSpanLookup, roomName, out var exists);
+                int nextDoor = 0;
+                var unusedDoors = availableDoors.Subtract(usedDoors);
+                if (unusedDoors == 0) {
+                    if (path.Count > 0) {
+                        var lastDoor = path[^1];
+                        nextDoor = 3 - lastDoor;
+                        if (!availableDoors.Contains(nextDoor)) {
                             tokenSource.Cancel();
                             return "\n";
                         }
+                        path.RemoveAt(path.Count - 1);
                     } else {
-                        door = unusedDoors[0];
-                        path.Add(door);
+                        tokenSource.Cancel();
+                        return "\n";
                     }
-                    usedDoors.Add(door);
-                    commandText = door.ToString() + '\n';
-                    state = State.None;
-                    availableDoors = [];
-                }
-                return commandText;
-            }
-            void ProcessOutput(string text, CancellationToken token) {
-                text = text[..^1];
-                if (text.Length == 0) {
-                    state = State.None;
                 } else {
-                    if (state == State.Doors) {
-                        Enum.TryParse<Door>(text[2..], true, out var door);
-                        availableDoors.Add(door);
-                    } else if (state == State.Items) {
-                        availableItems.Add(text[2..]);
-                    } else if (text == "Command?") {
-                        state = State.Command;
-                    } else if (text == "Doors here lead:") {
-                        state = State.Doors;
-                    } else if (text == "Items here:") {
-                        state = State.Items;
-                    } else if (text.StartsWith("==")) {
-                        roomName = text;
-                        availableDoors = [];
-                        availableItems = [];
-                    } else if (roomName == "== Pressure-Sensitive Floor ==") {
-                        result = text;
-                    }
+                    nextDoor = unusedDoors.First();
+                    path.Add(nextDoor);
                 }
+                usedDoors.Add(nextDoor);
+                availableDoors = 0;
+                return $"{(Door)nextDoor}\n";
             }
         }
         return null;

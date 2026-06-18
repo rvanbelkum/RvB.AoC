@@ -34,10 +34,11 @@ internal class IntcodeInterpreter {
 
     private readonly long[] _intcode;
     private readonly Dictionary<long, long> _data = [];
+    private readonly Queue<long> _inputBuffer = [];
+    private readonly Queue<long> _outputBuffer = [];
+
     private long _currentAddress;
     private long _relativeBase = 0;
-    private Queue<long> _inputBuffer = [];
-    private Queue<long> _outputBuffer = [];
     Func<int, long, bool>? _bufferedOutputCondition = null;
 
     public long GetIntcode(int index) => GetValue(index);
