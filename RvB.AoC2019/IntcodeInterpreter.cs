@@ -32,14 +32,34 @@ internal class IntcodeInterpreter {
 
     const int MAXPARAMS = 3;
 
-    private readonly long[] _intcode;
-    private readonly Dictionary<long, long> _data = [];
+    private long[] _intcode;
     private readonly Queue<long> _inputBuffer = [];
     private readonly Queue<long> _outputBuffer = [];
+    private Dictionary<long, long> _data = [];
 
     private long _currentAddress;
     private long _relativeBase = 0;
     Func<int, long, bool>? _bufferedOutputCondition = null;
+
+    internal class State {
+        public required long[] Intcode;
+        public required Dictionary<long, long> Data;
+        public required long Address;
+        public required long Base;
+    }
+
+    public State SaveState() {
+        Debug.Assert(_inputBuffer.Count == 0 && _outputBuffer.Count == 0);
+        return new() { Intcode = (long[])_intcode.Clone(), Data = new(_data), Address = _currentAddress, Base = _relativeBase };
+    }
+
+    public void RestoreState(State state) {
+        Debug.Assert(_inputBuffer.Count == 0 && _outputBuffer.Count == 0);
+        _intcode = (long[])state.Intcode.Clone();
+        _data = new(state.Data);
+        _currentAddress = state.Address;
+        _relativeBase = state.Base;
+    }
 
     public long GetIntcode(int index) => GetValue(index);
 
@@ -149,78 +169,78 @@ internal class IntcodeInterpreter {
             var paramModes = s_paramModes[modes];
             switch ((Opcode)opcode) {
                 case Opcode.Add: {
-                        SetParamValue(3, GetParamValue(1) + GetParamValue(2));
-                        _currentAddress += 4;
-                        break;
-                    }
+                    SetParamValue(3, GetParamValue(1) + GetParamValue(2));
+                    _currentAddress += 4;
+                    break;
+                }
                 case Opcode.Multiply: {
-                        SetParamValue(3, GetParamValue(1) * GetParamValue(2));
-                        _currentAddress += 4;
-                        break;
-                    }
+                    SetParamValue(3, GetParamValue(1) * GetParamValue(2));
+                    _currentAddress += 4;
+                    break;
+                }
                 case Opcode.ReadInput: {
-                        if (inputAsync is null && input == null && _inputBuffer.Count == 0) {
-                            return IntcodeResult.InputRequested;
-                        }
-                        var read = await ReadAsync(inputAsync, input, cancellationToken);
-                        SetParamValue(1, read);
-                        _currentAddress += 2;
-                        break;
+                    if (inputAsync is null && input == null && _inputBuffer.Count == 0) {
+                        return IntcodeResult.InputRequested;
                     }
+                    var read = await ReadAsync(inputAsync, input, cancellationToken);
+                    SetParamValue(1, read);
+                    _currentAddress += 2;
+                    break;
+                }
                 case Opcode.WriteOutput: {
-                        var outputValue = GetParamValue(1);
-                        await WriteAsync(outputValue, outputAsync, output, cancellationToken);
-                        _currentAddress += 2;
-                        if (outputAsync is null && output is null) {
-                            if (_bufferedOutputCondition is not null) {
-                                if (_bufferedOutputCondition(_outputBuffer.Count, outputValue)) {
-                                    return IntcodeResult.OutputProvided;
-                                }
-                            } else {
+                    var outputValue = GetParamValue(1);
+                    await WriteAsync(outputValue, outputAsync, output, cancellationToken);
+                    _currentAddress += 2;
+                    if (outputAsync is null && output is null) {
+                        if (_bufferedOutputCondition is not null) {
+                            if (_bufferedOutputCondition(_outputBuffer.Count, outputValue)) {
                                 return IntcodeResult.OutputProvided;
                             }
+                        } else {
+                            return IntcodeResult.OutputProvided;
                         }
-                        break;
                     }
+                    break;
+                }
                 case Opcode.JumpIfTrue: {
-                        if (GetParamValue(1) != 0) {
-                            _currentAddress = GetParamValue(2);
-                        } else {
-                            _currentAddress += 3;
-                        }
-                        break;
+                    if (GetParamValue(1) != 0) {
+                        _currentAddress = GetParamValue(2);
+                    } else {
+                        _currentAddress += 3;
                     }
+                    break;
+                }
                 case Opcode.JumpIfFalse: {
-                        if (GetParamValue(1) == 0) {
-                            _currentAddress = GetParamValue(2);
-                        } else {
-                            _currentAddress += 3;
-                        }
-                        break;
+                    if (GetParamValue(1) == 0) {
+                        _currentAddress = GetParamValue(2);
+                    } else {
+                        _currentAddress += 3;
                     }
+                    break;
+                }
                 case Opcode.LessThan: {
-                        if (GetParamValue(1) < GetParamValue(2)) {
-                            SetParamValue(3, 1);
-                        } else {
-                            SetParamValue(3, 0);
-                        }
-                        _currentAddress += 4;
-                        break;
+                    if (GetParamValue(1) < GetParamValue(2)) {
+                        SetParamValue(3, 1);
+                    } else {
+                        SetParamValue(3, 0);
                     }
+                    _currentAddress += 4;
+                    break;
+                }
                 case Opcode.Equals: {
-                        if (GetParamValue(1) == GetParamValue(2)) {
-                            SetParamValue(3, 1);
-                        } else {
-                            SetParamValue(3, 0);
-                        }
-                        _currentAddress += 4;
-                        break;
+                    if (GetParamValue(1) == GetParamValue(2)) {
+                        SetParamValue(3, 1);
+                    } else {
+                        SetParamValue(3, 0);
                     }
+                    _currentAddress += 4;
+                    break;
+                }
                 case Opcode.AdjustRelativeBase: {
-                        _relativeBase += GetParamValue(1);
-                        _currentAddress += 2;
-                        break;
-                    }
+                    _relativeBase += GetParamValue(1);
+                    _currentAddress += 2;
+                    break;
+                }
                 case Opcode.Halt:
                     outputAsync?.Complete();
                     return IntcodeResult.Finished;
