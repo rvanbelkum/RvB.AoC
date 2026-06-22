@@ -1,7 +1,5 @@
 namespace RvB.AoC2023;
 
-using Segment = (GridPos Start, GridPos End);
-
 public class Day23 : AoCDay {
     private enum CellTypeDay23 : byte {
         Path,
@@ -81,15 +79,22 @@ public class Day23 : AoCDay {
         var endPos = grid.GetRow(grid.Height - 1).Where(c => c.Value == '.').Select(c => (c.Col, grid.Height - 1)).First();
 
         var junctions = grid
-            .Where(c => c.Value != '#' && grid.GetCardinalNeighbors(c.Pos).Where(n => grid[n] != '#').Count() > 2)
+            .Where(c => c.Value != '#' && grid.GetCardinalNeighbors(c.Pos).Count(n => grid[n] != '#') > 2)
             .Select(c => c.Pos)
             .ToHashSet();
         junctions.Add(startPos);
         junctions.Add(endPos);
 
-        Dictionary<Segment, int> segmentLengths = [];
+        var junctionIds = junctions.Index().ToDictionary(j => j.Item, j => 1L << j.Index);
+
+        var segmentsByStart = new Dictionary<long, List<(long End, int Length)>>(64);
+
+        long endJunctionId = 0;
+        int endSegmentLen = 0;
+
         Queue<(GridPos Pos, HashSet<GridPos> Path)> toDo = [];
         foreach (var junction in junctions.Where(j => j != endPos)) {
+            var segments = new List<(long End, int Length)>();
             toDo.Clear();
             toDo.Enqueue((junction, [junction]));
             while (toDo.TryDequeue(out var item)) {
@@ -97,58 +102,54 @@ public class Day23 : AoCDay {
                 foreach (var neighbor in grid.GetCardinalNeighbors(pos)) {
                     if (grid[neighbor] == '#' || path.Contains(neighbor))
                         continue;
-                    if (pos != neighbor && neighbor != startPos && junctions.Contains(neighbor)) {
-                        var segment = (junction, neighbor);
-                        if (!segmentLengths.TryGetValue(segment, out var distance) || path.Count > distance) {
-                            segmentLengths[segment] = path.Count;
+                    if (neighbor != startPos && junctions.Contains(neighbor)) {
+                        segments.Add((junctionIds[neighbor], path.Count));
+                        if (neighbor == endPos) {
+                            endJunctionId = junctionIds[junction];
+                            endSegmentLen = path.Count;
                         }
                         continue;
                     }
                     toDo.Enqueue((neighbor, [neighbor, .. path]));
                 }
             }
+            segmentsByStart[junctionIds[junction]] = segments;
         }
 
-        var segmentsByStart = new Dictionary<int, (long Bit, HashSet<(int End, int Length)> Segments)>(64);
-        long nextBit = 1;
-        foreach (var segment in segmentLengths.Keys) {
-            var start = GridPosToInt(segment.Start);
-            if (!segmentsByStart.TryGetValue(start, out var s)) {
-                s = (nextBit, []);
-                nextBit <<= 1;
-                segmentsByStart[start] = s;
+        // Prune segements, see: https://www.reddit.com/r/adventofcode/comments/18oy4pc/2023_day_23_solutions/kfyvp2g
+        var startId = junctionIds[startPos];
+        var visited = new HashSet<long>();
+        Queue<long> toDo2 = [];
+        toDo2.Enqueue(startId);
+        while (toDo2.TryDequeue(out var item)) {
+            if (!visited.Add(item))
+                continue;
+            Debug.Assert(segmentsByStart[item].Count <= 3);
+            foreach (var (end, length) in segmentsByStart[item]) {
+                if (segmentsByStart.TryGetValue(end, out var segments)) {
+                    if (segments.Count <= 3) {
+                        segments.Remove((item, length));
+                        toDo2.Enqueue(end);
+                    }
+                }
             }
-            s.Segments.Add((GridPosToInt(segment.End), segmentLengths[segment]));
         }
-
-        var endSegment = segmentLengths.Keys.First(s => s.End == endPos);
-        var endSegmentStart = GridPosToInt(endSegment.Start);
-        var endSegmentLen = segmentLengths[endSegment];
-
-        List<(int Pos, long PathBits, int Distance)> queue = new(1 << 26) {
-            (GridPosToInt(startPos), 0, 0)
-        };
 
         long result = 0;
-        int idx = 0;
-        int maxL = 0;
-        while (idx < queue.Count) {
-            maxL = Math.Max(maxL, queue.Count);
-            var (pos, path, dist) = queue[idx++];
-            if (pos == endSegmentStart) {
+        Queue<(long JunctionId, long PathJunctionIds, int Distance)> queue = new(1 << 10);
+        queue.Enqueue((junctionIds[startPos], 0, 0));
+        while (queue.TryDequeue(out var item)) {
+            var (junctionId, path, dist) = item;
+            if (junctionId == endJunctionId) {
                 result = Math.Max(result, dist + endSegmentLen);
             } else {
-                var (bit, segments) = segmentsByStart[pos];
-                if ((path & bit) != 0) {
-                    continue;
-                }
-                foreach (var (end, length) in segments) {
-                    queue.Add((end, path | bit, dist + length));
+                foreach (var (endId, length) in segmentsByStart[junctionId]) {
+                    if ((path & endId) == 0) {
+                        queue.Enqueue((endId, path | endId, dist + length));
+                    }
                 }
             }
         }
         return result;
-
-        static int GridPosToInt(GridPos pos) => pos.Col << 16 | pos.Row;
     }
 }
