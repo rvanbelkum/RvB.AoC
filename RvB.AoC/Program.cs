@@ -83,16 +83,15 @@ internal class Program {
     }
 
     class CmdLine : DefaultOptions {
-        [Option('y', "Years", MinValues = 1, MaxValues = 100, Delimiter = ',')]
+        [Option('y', "Years", MaxValues = 100, Delimiter = ',')]
         public int[]? Years { get; set; }
 
-        [Option('d', "Days", IsRequired = true, MinValues = 1, MaxValues = 25, Delimiter = ',', SetNames = "Days")]
+        [Option('d', "Days", MaxValues = 25, Delimiter = ',')]
         public int[]? Days { get; set; }
 
-        [Option('l', "Latest", IsRequired = true, IsSwitch = true, SetNames = "Latest")]
+        [Option('l', "Latest", IsSwitch = true)]
         public bool Latest { get; set; } = false;
 
-        [Option('a', "Alldays", IsSwitch = true, IsRequired = true, SetNames = "AllDays")]
         public bool AllDays { get; set; } = false;
 
         [Option('w', "Validate", IsSwitch = true)]
@@ -120,7 +119,14 @@ internal class Program {
         }
         var parsedArgs = parseResult.Parameters;
         if (parsedArgs.Years is null || parsedArgs.Years.Length == 0) {
-            return;
+            var prefix = $"RvB.AoC";
+            var postfix = ".dll";
+
+            parsedArgs.Years = Directory.EnumerateFiles(Environment.CurrentDirectory)
+                .Select(f => Path.GetFileName(f))
+                .Where(f => f.Length == prefix.Length + 4 + postfix.Length && f.StartsWith(prefix) && f.EndsWith(postfix) && int.TryParse(f[prefix.Length..^postfix.Length], out _))
+                .Select(f => int.Parse(f[prefix.Length..^postfix.Length]))
+                .ToArray();
         }
         List<string> validationErrors = [];
         if (parsedArgs.Validate) {
@@ -133,9 +139,7 @@ internal class Program {
                 .Where(t => t.Name.Length >= 5 && t.Name.StartsWith("Day"))
                 .OrderBy(t => int.Parse(t.Name.AsSpan()[3..]));
 
-            if (parsedArgs.AllDays) {
-                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(parsedArgs.Type, year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
-            } else if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
+            if (parsedArgs.Days is not null && parsedArgs.Days.Length > 0) {
                 foreach (var day in parsedArgs.Days) {
                     var dayClass = dayClasses.FirstOrDefault(d => d.Name == $"Day{day:00}");
                     if (dayClass is not null) {
@@ -147,6 +151,8 @@ internal class Program {
                 if (dayClass is not null) {
                     timings.Add((year, dayClass.Name, RunDay(parsedArgs.Type, year, dayClass, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors)));
                 }
+            } else {
+                dayClasses.ForEach(d => timings.Add((year, d.Name, RunDay(parsedArgs.Type, year, d, parsedArgs.Microseconds, parsedArgs.Benchmark, validationErrors))));
             }
         }
         if (timings.Count > 1) {
