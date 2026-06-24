@@ -4,17 +4,21 @@
       "commandName": "Project",
       "commandLineArgs": "-y 2025 -l -b 1"
     },
-    "RvB.AoC.2025": {
+    "RvB.AoC.Single": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2024 -a -w -b 1"
+      "commandLineArgs": "-y 2023 -d 21 -w -b 5"
     },
     "RvB.AoC.All.1": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025 -a -w -b 1"
+      "commandLineArgs": "-a -w -b 1"
     },
     "RvB.AoC.All.5": {
       "commandName": "Project",
       "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025 -a -w -b 5"
+    },
+    "Everybody Codes": {
+      "commandName": "Project",
+      "commandLineArgs": "-t EC -y 2024 -l"
     },
     "Infi": {
       "commandName": "Project",
