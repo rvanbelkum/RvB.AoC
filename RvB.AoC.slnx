@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/RvB.Common/">
     <Project Path="../RvB.Common/RvB.Collections/RvB.Collections.csproj" />
-    <Project Path="../RvB.Common/RvB.CommandLine/RvB.CommandLine.csproj" />
+    <Project Path="../RvB.CommandLine/RvB.CommandLine.csproj" />
     <Project Path="../RvB.Common/RvB.Encryption/RvB.Encryption.csproj" />
     <Project Path="../RvB.Common/RvB.Graphics/RvB.Graphics.csproj" Id="6c8c4e77-1e8d-4077-b74d-af70ec403c50" />
     <Project Path="../RvB.Common/RvB.Graphs/RvB.Graphs.csproj" />
