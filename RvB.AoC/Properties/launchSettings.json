@@ -16,10 +16,6 @@
       "commandName": "Project",
       "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025 -a -w -b 5"
     },
-    "Everybody Codes": {
-      "commandName": "Project",
-      "commandLineArgs": "-t EC -y 2024 -l"
-    },
     "Infi": {
       "commandName": "Project",
       "commandLineArgs": "-t Infi -y 2025 -w -b 1 -d 17"
