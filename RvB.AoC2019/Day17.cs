@@ -1,4 +1,3 @@
-using RvB.Numerics;
 using System.Buffers;
 using Location = (int X, int Y);
 
@@ -132,7 +131,7 @@ public class Day17 : AoCDay {
                             return true;
                         }
                     } else {
-                        if (replace.ContainsOnly("X,") && replace.Length <= 20) {
+                        if (replace.All("X,".Contains) && replace.Length <= 20) {
                             sequences.Add(seqStr);
                             return true;
                         }

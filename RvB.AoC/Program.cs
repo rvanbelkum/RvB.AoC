@@ -1,13 +1,12 @@
 ﻿#pragma warning disable IDE0005
 global using System.Diagnostics;
-global using RvB.AoC.Shared;
-global using static RvB.Utils.Display;
+global using RvB.Puzzles.Shared;
+global using static RvB.Puzzles.Shared.Display;
 global using static System.Console;
 #pragma warning restore IDE0005
 
 using System.Reflection;
 using RvB.CommandLine;
-using RvB.Utils;
 
 namespace RvB.AoC;
 
@@ -59,7 +58,7 @@ internal class Program {
         long? part1 = 0;
         long? part2 = 0;
         if (dayClass is not null) {
-            var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.AoC.Assets\{type}{year}\");
+            var assetsPath = Path.GetFullPath($@"..\..\..\..\..\RvB.Puzzles.Assets\{type}{year}\");
             var inputFileName = Path.Combine(assetsPath, $"{dayClass.Name}.txt");
 
             PuzzleInput input;

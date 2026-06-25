@@ -1,24 +1,28 @@
 {
   "profiles": {
-    "RvB.AoC": {
+    "AoC.Latest": {
       "commandName": "Project",
       "commandLineArgs": "-y 2025 -l -b 1"
     },
-    "RvB.AoC.Single": {
+    "AoC.Single": {
       "commandName": "Project",
       "commandLineArgs": "-y 2016 -d 24 -w -b 5"
     },
-    "RvB.AoC.All.1": {
+    "AoC.All.Verify.1": {
       "commandName": "Project",
       "commandLineArgs": "-w -b 1"
     },
-    "RvB.AoC.All.5": {
+    "AoC.All.Verify.5": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025 -w -b 5"
+      "commandLineArgs": "-w -b 5"
     },
-    "Infi": {
+    "Infi.Lastest": {
       "commandName": "Project",
-      "commandLineArgs": "-t Infi -y 2025 -w -b 1 -d 17"
+      "commandLineArgs": "-t Infi -y 2025 -l -b 1"
+    },
+    "Infi.All.Verify.1": {
+      "commandName": "Project",
+      "commandLineArgs": "-t Infi -y 2025 -w -b 1"
     }
   }
 }

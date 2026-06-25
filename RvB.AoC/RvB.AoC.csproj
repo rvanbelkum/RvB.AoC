@@ -18,8 +18,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\RvB.CommandLine\RvB.CommandLine.csproj" />
-		<ProjectReference Include="..\..\RvB.Common\RvB.Utils\RvB.Utils.csproj" />
-		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
 		<ProjectReference Include="..\RvB.AoC2015\RvB.AoC2015.csproj" />
 		<ProjectReference Include="..\RvB.AoC2016\RvB.AoC2016.csproj" />
 		<ProjectReference Include="..\RvB.AoC2017\RvB.AoC2017.csproj" />

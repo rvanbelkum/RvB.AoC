@@ -13,18 +13,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\..\RvB.AoC.Assets\AoC2025\*.*">
+		<None Include="..\..\RvB.Puzzles.Assets\AoC2025\*.*">
 			<Link>Assets\%(FileName)%(Extension)</Link>
 		</None>
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
 		<ProjectReference Include="..\..\RvB.Collections\RvB.Collections.csproj" />
 		<ProjectReference Include="..\..\RvB.Linq\RvB.Linq.csproj" />
 		<ProjectReference Include="..\..\RvB.Graphs\RvB.Graphs.csproj" />
 		<ProjectReference Include="..\..\RvB.Grids\RvB.Grids.csproj" />
-		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
 	</ItemGroup>
 
 </Project>

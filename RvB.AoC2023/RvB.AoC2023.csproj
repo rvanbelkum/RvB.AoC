@@ -12,7 +12,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\..\RvB.AoC.Assets\AoC2023\*.*">
+		<None Include="..\..\RvB.Puzzles.Assets\AoC2023\*.*">
 			<Link>Assets\%(FileName)%(Extension)</Link>
 		</None>
 	</ItemGroup>
@@ -23,7 +23,7 @@
 		<ProjectReference Include="..\..\RvB.Linq\RvB.Linq.csproj" />
 		<ProjectReference Include="..\..\RvB.Graphs\RvB.Graphs.csproj" />
 		<ProjectReference Include="..\..\RvB.Grids\RvB.Grids.csproj" />
-		<ProjectReference Include="..\RvB.AoC.Shared\RvB.AoC.Shared.csproj" />
+		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
 	</ItemGroup>
 
 </Project>

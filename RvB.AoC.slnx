@@ -9,11 +9,10 @@
     <Project Path="../RvB.Linq/RvB.Linq.csproj" />
     <Project Path="../RvB.Common/RvB.Numerics/RvB.Numerics.csproj" />
     <Project Path="../RvB.Common/RvB.Spans/RvB.Spans.csproj" />
-    <Project Path="../RvB.Common/RvB.Trees/RvB.Trees.csproj" />
-    <Project Path="../RvB.Common/RvB.Utils/RvB.Utils.csproj" />
+    <Project Path="../RvB.Trees/RvB.Trees.csproj" />
   </Folder>
-  <Project Path="../RvB.AoC.Assets/RvB.AoC.Assets.csproj" />
-  <Project Path="RvB.AoC.Shared/RvB.AoC.Shared.csproj" />
+  <Project Path="../RvB.Puzzles.Assets/RvB.Puzzles.Assets.csproj" />
+  <Project Path="../RvB.Puzzles.Shared/RvB.Puzzles.Shared.csproj" />
   <Project Path="RvB.AoC/RvB.AoC.csproj" />
   <Project Path="RvB.AoC2015/RvB.AoC2015.csproj" />
   <Project Path="RvB.AoC2016/RvB.AoC2016.csproj" />
