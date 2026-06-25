@@ -59,7 +59,7 @@ public class Day21 : AoCDay {
                         minCost = cost + ringCost;
                     }
                 }
-                foreach (var rings in SetsV2.SubsetsOrderInsensitive(_rings, 2)) {
+                foreach (var rings in Sets.SubsetsOrderInsensitive(_rings, 2)) {
                     if (cost + rings[0].Cost + rings[1].Cost < minCost && Win(weaponDamage + armorDamage + rings[0].Damage + rings[1].Damage, weaponArmor + armorArmor + rings[0].Armor + rings[1].Armor)) {
                         minCost = cost + rings[0].Cost + rings[1].Cost;
                     }
@@ -95,7 +95,7 @@ public class Day21 : AoCDay {
                         maxCost = cost + ringCost;
                     }
                 }
-                foreach (var rings in SetsV2.SubsetsOrderInsensitive(_rings, 2)) {
+                foreach (var rings in Sets.SubsetsOrderInsensitive(_rings, 2)) {
                     if (cost + rings[0].Cost + rings[1].Cost > maxCost && Lose(weaponDamage + armorDamage + rings[0].Damage + rings[1].Damage, weaponArmor + armorArmor + rings[0].Armor + rings[1].Armor)) {
                         maxCost = cost + rings[0].Cost + rings[1].Cost;
                     }

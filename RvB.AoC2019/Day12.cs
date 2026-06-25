@@ -5,7 +5,7 @@ using Velocity = Point3D<int>;
 
 public class Day12 : AoCDay {
     private void SimulateStep(List<(Position P, Velocity V)> moons) {
-        foreach (var pair in SetsV2.SubsetsOrderInsensitive(Enumerable.Range(0, moons.Count), 2)) {
+        foreach (var pair in Sets.SubsetsOrderInsensitive(Enumerable.Range(0, moons.Count), 2)) {
             var (p1, v1) = moons[pair[0]];
             var (p2, v2) = moons[pair[1]];
             var delta = new Position(

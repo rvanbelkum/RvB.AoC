@@ -7,7 +7,7 @@ public class Day07 : AoCDay {
         var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         long maxSignal = int.MinValue;
-        foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([0, 1, 2, 3, 4], 5)) {
+        foreach (var phaseSettings in Sets.SubsetsOrderSensitive([0, 1, 2, 3, 4], 5)) {
             long ampInputOutput = 0;
             for (var amp = 0; amp < 5; ++amp) {
                 int read = 0;
@@ -33,7 +33,7 @@ public class Day07 : AoCDay {
         var code = input.AsStringRange().Split(",").ToNumberArray<long>();
 
         long maxSignal = int.MinValue;
-        foreach (var phaseSettings in SetsV2.SubsetsOrderSensitive([5, 6, 7, 8, 9], 5)) {
+        foreach (var phaseSettings in Sets.SubsetsOrderSensitive([5, 6, 7, 8, 9], 5)) {
             var amps = new IntcodeInterpreter[5];
             var channels = new Channel<long>[5];
             for (var amp = 0; amp < 5; ++amp) {

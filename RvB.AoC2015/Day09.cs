@@ -16,7 +16,7 @@ public class Day09 : AoCDay {
             distances[id2, id1] = d;
         }
         var minDistance = int.MaxValue;
-        foreach (var subset in SetsV2.SubsetsOrderSensitive(Enumerable.Range(0, CityCount), CityCount)) {
+        foreach (var subset in Sets.SubsetsOrderSensitive(Enumerable.Range(0, CityCount), CityCount)) {
             var distance = 0;
             for (int i = 1; i < subset.Length; i += 1) {
                 distance += distances[subset[i - 1], subset[i]];
@@ -49,7 +49,7 @@ public class Day09 : AoCDay {
             distances[id2, id1] = d;
         }
         var maxDistance = int.MinValue;
-        foreach (var subset in SetsV2.SubsetsOrderSensitive(Enumerable.Range(0, CityCount), CityCount)) {
+        foreach (var subset in Sets.SubsetsOrderSensitive(Enumerable.Range(0, CityCount), CityCount)) {
             var distance = 0;
             for (int i = 1; i < subset.Length; i += 1) {
                 distance += distances[subset[i - 1], subset[i]];

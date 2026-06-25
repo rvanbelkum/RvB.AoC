@@ -154,7 +154,7 @@ public class Day19 : AoCDay {
         var scanners = ReadAndInitScanners(input);
 
         int maxDiff = 0;
-        foreach (var (s1, s2) in SetsV2.SubsetsOrderInsensitive(scanners, 2)) {
+        foreach (var (s1, s2) in Sets.SubsetsOrderInsensitive(scanners, 2)) {
             var diff =
                 Math.Abs(s1.Position!.Value.X - s2.Position!.Value.X) +
                 Math.Abs(s1.Position.Value.Y - s2.Position.Value.Y) +

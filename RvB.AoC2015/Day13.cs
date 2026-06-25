@@ -17,7 +17,7 @@ public class Day13 : AoCDay {
             happinessMap[p1id, p2id] = amountNr;
         }
         int maxHappiness = int.MinValue;
-        foreach (var subset in SetsV2.SubsetsOrderSensitive(Enumerable.Range(0, personCount), personCount)) {
+        foreach (var subset in Sets.SubsetsOrderSensitive(Enumerable.Range(0, personCount), personCount)) {
             var happiness = 0;
             for (int i = 1; i < subset.Length; i += 1) {
                 happiness += happinessMap[subset[i - 1], subset[i]];

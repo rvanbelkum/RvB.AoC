@@ -6,7 +6,7 @@ public class Day17 : AoCDay {
 
         var count = 0;
         for (var n = 1; n <= containerSizes.Length; n += 1) {
-            foreach (var subset in SetsV2.SubsetsOrderInsensitive(containerSizes, n)) {
+            foreach (var subset in Sets.SubsetsOrderInsensitive(containerSizes, n)) {
                 var size = 0;
                 foreach (var s in subset) {
                     size += s;
@@ -24,7 +24,7 @@ public class Day17 : AoCDay {
 
         var count = 0;
         for (var n = 1; n <= containerSizes.Length; n += 1) {
-            foreach (var subset in SetsV2.SubsetsOrderInsensitive(containerSizes, n)) {
+            foreach (var subset in Sets.SubsetsOrderInsensitive(containerSizes, n)) {
                 var size = 0;
                 foreach (var s in subset) {
                     size += s;
