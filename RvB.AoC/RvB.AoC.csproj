@@ -17,7 +17,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\RvB.CommandLine\RvB.CommandLine.csproj" />
+		<PackageReference Include="RvB.CommandLine" Version="1.0.0" />
 		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
 		<ProjectReference Include="..\RvB.AoC2015\RvB.AoC2015.csproj" />
 		<ProjectReference Include="..\RvB.AoC2016\RvB.AoC2016.csproj" />

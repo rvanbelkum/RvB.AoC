@@ -1,15 +1,7 @@
 <Solution>
   <Folder Name="/RvB.Common/">
-    <Project Path="../RvB.Collections/RvB.Collections.csproj" />
-    <Project Path="../RvB.CommandLine/RvB.CommandLine.csproj" />
     <Project Path="../RvB.Common/RvB.Encryption/RvB.Encryption.csproj" />
-    <Project Path="../RvB.Common/RvB.Graphics/RvB.Graphics.csproj" Id="6c8c4e77-1e8d-4077-b74d-af70ec403c50" />
-    <Project Path="../RvB.Graphs/RvB.Graphs.csproj" />
-    <Project Path="../RvB.Grids/RvB.Grids.csproj" />
-    <Project Path="../RvB.Linq/RvB.Linq.csproj" />
     <Project Path="../RvB.Common/RvB.Numerics/RvB.Numerics.csproj" />
-    <Project Path="../RvB.Common/RvB.Spans/RvB.Spans.csproj" />
-    <Project Path="../RvB.Trees/RvB.Trees.csproj" />
   </Folder>
   <Project Path="../RvB.Puzzles.Assets/RvB.Puzzles.Assets.csproj" />
   <Project Path="../RvB.Puzzles.Shared/RvB.Puzzles.Shared.csproj" />
