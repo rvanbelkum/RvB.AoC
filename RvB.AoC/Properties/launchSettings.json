@@ -6,7 +6,7 @@
     },
     "AoC.Single": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2016 -d 24 -w -b 5"
+      "commandLineArgs": "-y 2015 -d 24 -w -b 5"
     },
     "AoC.All.Verify.1": {
       "commandName": "Project",
