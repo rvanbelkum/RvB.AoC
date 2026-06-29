@@ -1,4 +1,3 @@
-using RvB.Numerics;
 using Vec = (long X, long Y, long Z);
 
 namespace RvB.AoC2023;
@@ -148,14 +147,14 @@ public class Day24 : AoCDay {
         var a = stones[0];
         var b = stones[1];
 
-        var ma = new BigRational(a.Vel.Y - ry, a.Vel.X - rx);
-        var mb = new BigRational(b.Vel.Y - ry, b.Vel.X - rx);
+        var ma = new Rational(a.Vel.Y - ry, a.Vel.X - rx);
+        var mb = new Rational(b.Vel.Y - ry, b.Vel.X - rx);
         var ca = a.Pos.Y - ma * a.Pos.X;
         var cb = b.Pos.Y - mb * b.Pos.X;
 
         var xPos = (long)((cb - ca) / (ma - mb));
         var yPos = (long)(ma * xPos + ca);
-        var time = new BigRational(xPos - a.Pos.X, a.Vel.X - rx);
+        var time = new Rational(xPos - a.Pos.X, a.Vel.X - rx);
         var zPos = (long)(a.Pos.Z + (a.Vel.Z - rz) * time);
 
         result = xPos + yPos + zPos;
