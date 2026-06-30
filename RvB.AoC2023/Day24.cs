@@ -53,8 +53,6 @@ public class Day24 : AoCDay {
     }
 
     public override object Part2(PuzzleInput input) {
-        long result = 0;
-
         List<(Vec Pos, Vec Vel)> stones = [];
         foreach (var line in input.GetLines()) {
             var (part0, part1) = line.Split(" @ ");
@@ -86,7 +84,6 @@ public class Day24 : AoCDay {
         HashSet<long> pY = [];
         HashSet<long> pZ = [];
 
-        Dictionary<(int, int), (double, double)> intersections = [];
         for (int i = 0; i < stones.Count; i++) {
             var s1 = stones[i];
             for (int j = i + 1; j < stones.Count; j++) {
@@ -157,8 +154,6 @@ public class Day24 : AoCDay {
         var time = new Rational(xPos - a.Pos.X, a.Vel.X - rx);
         var zPos = (long)(a.Pos.Z + (a.Vel.Z - rz) * time);
 
-        result = xPos + yPos + zPos;
-
-        return result;
+        return xPos + yPos + zPos;
     }
 }
