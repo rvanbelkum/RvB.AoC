@@ -2,11 +2,11 @@
   "profiles": {
     "AoC.Latest": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2025 -l -b 1"
+      "commandLineArgs": "-y 2026 -l -b 1"
     },
     "AoC.Single": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2015 -d 24 -w -b 5"
+      "commandLineArgs": "-y 2023 -d 24 -w -b 5"
     },
     "AoC.All.Verify.1": {
       "commandName": "Project",
