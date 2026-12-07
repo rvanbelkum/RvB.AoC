@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="..\RvB.AoC\Globals.cs" Link="Globals.cs" />
+		<None Include="..\RvB.AoC\BrandNewDay.ps1" Link="BrandNewDay.ps1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\RvB.Puzzles.Assets\AoC2026\*.*">
+			<Link>Assets\%(FileName)%(Extension)</Link>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="RvB.Collections" Version="1.0.2" />
+		<PackageReference Include="RvB.Grids" Version="1.0.0" />
+		<PackageReference Include="RvB.Graphs" Version="1.0.0" />
+		<PackageReference Include="RvB.Linq" Version="1.0.1" />
+		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
