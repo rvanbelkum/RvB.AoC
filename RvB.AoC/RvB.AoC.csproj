@@ -30,6 +30,7 @@
 		<ProjectReference Include="..\RvB.AoC2023\RvB.AoC2023.csproj" />
 		<ProjectReference Include="..\RvB.AoC2024\RvB.AoC2024.csproj" />
 		<ProjectReference Include="..\RvB.AoC2025\RvB.AoC2025.csproj" />
+		<ProjectReference Include="..\RvB.AoC2026\RvB.AoC2026.csproj" />
 		<ProjectReference Include="..\RvB.Infi2025\RvB.Infi2025.csproj" />
 	</ItemGroup>
 
