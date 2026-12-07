@@ -7,6 +7,6 @@ $next = ($last + 1).ToString("00")
 
 (Get-Content -Path "$rootPath\Day00.cs").Replace("`$day",$next).Replace("`$year",$year) | Out-File -FilePath "$YearPath\Day$next.cs"
 
-$assetsPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($PSScriptRoot, "..\..\RvB.AoC.Assets\AoC$year"))
+$assetsPath = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($PSScriptRoot, "..\..\RvB.Puzzles.Assets\AoC$year"))
 [System.IO.Directory]::CreateDirectory($assetsPath)
-[System.IO.File]::WriteAllText("$YearPath\Day$next.txt", "")
+[System.IO.File]::WriteAllText("$assetsPath\Day$next.txt", "")
