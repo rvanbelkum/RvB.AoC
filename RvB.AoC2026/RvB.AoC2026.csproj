@@ -23,6 +23,7 @@
 		<PackageReference Include="RvB.Grids" Version="1.0.0" />
 		<PackageReference Include="RvB.Graphs" Version="1.0.0" />
 		<PackageReference Include="RvB.Linq" Version="1.0.1" />
+		<ProjectReference Include="..\..\RvB.Common\RvB.Numerics\RvB.Numerics.csproj" />
 		<ProjectReference Include="..\..\RvB.Puzzles.Shared\RvB.Puzzles.Shared.csproj" />
 	</ItemGroup>
 
